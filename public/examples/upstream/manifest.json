@@ -1,0 +1,111 @@
+{
+  "repository": "https://github.com/pathrise-eng/pathrise-python-tutor",
+  "ref": "master",
+  "licenseBlob": "e394c030db25315edc9b93e9dd0f8a3e6724defa",
+  "license": "/licenses/python-tutor-MIT.txt",
+  "examples": [
+    {
+      "language": "python",
+      "title": "Factorial recursion",
+      "source": "v3/example-code/fact.txt",
+      "upstreamBlob": "a6b6f446f8da72d0cf1983347e0036046f32782c",
+      "file": "/examples/upstream/python/fact.txt",
+      "expectedStdout": "720\n",
+      "code": "# dumb recursive factorial\ndef fact(n):\n    if (n <= 1):\n        return 1\n    else:\n        return n * fact(n - 1)\n\nprint(fact(6))\n"
+    },
+    {
+      "language": "python",
+      "title": "Nested tuple aliasing",
+      "source": "v3/example-code/aliasing/aliasing1.txt",
+      "upstreamBlob": "f6d9efea881e524ebf571d8fa4d43284c45f5ae4",
+      "file": "/examples/upstream/python/aliasing1.txt",
+      "expectedStdout": "",
+      "code": "a = (1, (2, (3, None)))\nb = a[1]\n"
+    },
+    {
+      "language": "python",
+      "title": "Shared tuple references",
+      "source": "v3/example-code/aliasing/aliasing2.txt",
+      "upstreamBlob": "57984f2ffecf7e858506c190f14fb49fba156b8e",
+      "file": "/examples/upstream/python/aliasing2.txt",
+      "expectedStdout": "",
+      "code": "c = (1, (2, None))\nd = (1, c)\n"
+    },
+    {
+      "language": "python",
+      "title": "Closure capture",
+      "source": "v3/example-code/closures/closure1.txt",
+      "upstreamBlob": "1b784657b6f8747ced7dbe63b251ef86640f7e43",
+      "file": "/examples/upstream/python/closure1.txt",
+      "expectedStdout": "",
+      "code": "def foo(y):\n    def bar(x):\n        return x + y\n    return bar\n\nb = foo(1)\nb(2)\n"
+    },
+    {
+      "language": "python",
+      "title": "Independent closures",
+      "source": "v3/example-code/closures/closure2.txt",
+      "upstreamBlob": "dd036ff92485cc699d1eedc616dd299486e491dd",
+      "file": "/examples/upstream/python/closure2.txt",
+      "expectedStdout": "",
+      "code": "def foo(y):\n    def bar(x):\n        return x + y\n    return bar\n\ndef foo_deux(y):\n    def bar_deux(x):\n        return x + y\n    return bar_deux\n\nb = foo(1)\nb_deux = foo_deux(1000)\n\nb(2)    \nb_deux(2000)\n"
+    },
+    {
+      "language": "python",
+      "title": "Nonlocal variables",
+      "source": "v3/example-code/nonlocal.txt",
+      "upstreamBlob": "4bd1567626172d7944a6c60ccaf1261dff2c6a47",
+      "file": "/examples/upstream/python/nonlocal.txt",
+      "expectedStdout": "inner: 2 2\nouter: 2\n",
+      "code": "# 'nonlocal' keyword is only in Python 3\ndef outer():\n    x = 1\n    def inner():\n        nonlocal x\n        x = 2\n        y = x\n        print(\"inner:\", x, y)\n    inner()\n    print(\"outer:\", x)\n\nouter()\n"
+    },
+    {
+      "language": "java",
+      "title": "Variables and swapping",
+      "source": "v3/java-example-code/Variables.java",
+      "upstreamBlob": "6d95fb638a8df31b65fdc7820a1dc529ed1fa335",
+      "file": "/examples/upstream/java/Variables.java",
+      "code": "public class Variables {\n   public static void main(String[] args) {\n      String me = \"me\";\n      String you = \"you\";\n      String tmp = me;\n      me = you;\n      you = tmp;\n\n      int x = 5;\n      int y = 10;\n      int t = x;\n      x = y;\n      y = t;\n   }\n}"
+    },
+    {
+      "language": "java",
+      "title": "Recursion",
+      "source": "v3/java-example-code/Recursion.java",
+      "upstreamBlob": "031da5d12457971cad7016c370266ec5eee41548",
+      "file": "/examples/upstream/java/Recursion.java",
+      "code": "public class Recursion {\n   public static void ruler(int n) {\n      if (n>0) ruler(n-1);\n      System.out.println(n);\n      if (n>0) ruler(n-1);\n   }\n   public static void main(String[] args) {\n      ruler(2);\n   }\n}"
+    },
+    {
+      "language": "javascript",
+      "title": "Factorial",
+      "source": "v3/js-example-code/fact.js",
+      "upstreamBlob": "1c156a0d1600a29b197f33be8c2a2171f29b7e76",
+      "file": "/examples/upstream/javascript/fact.js",
+      "code": "function fact(n) {\n  if (n == 0) {\n    return 1;\n  }\n  else {\n    return n * fact(n-1);\n  }\n}\n\nfact(3);\nfact(3);\n"
+    },
+    {
+      "language": "javascript",
+      "title": "Closure",
+      "source": "v3/js-example-code/closure1.js",
+      "upstreamBlob": "2606e1859e4c2ce2732bf2cbc4e5d03cac6c5bab",
+      "file": "/examples/upstream/javascript/closure1.js",
+      "code": "var globalZ = 10;\n\nfunction foo(y) {\n    function bar(x) {\n        globalZ += 100;\n        return x + y + globalZ;\n    }\n    return bar;\n}\n\nvar b = foo(1);\nb(2);\n"
+    },
+    {
+      "language": "c",
+      "title": "Global variables",
+      "source": "v3/c-example-code/globals.c",
+      "upstreamBlob": "95c954c17eae8efce4281e568668acddb3eeb4b6",
+      "file": "/examples/upstream/c/globals.c",
+      "code": "// Example C code for OPT\n// adapted from pg's meng thesis\n\nint globalInt = 42;\nchar* globalStr = \"hello\\nworld\\tagain!\\n\\n\\n\";\nchar globalChar = 'x';\ndouble globalDouble = 3.14159;\nint globalIntArray[7];\n\nint main() {\n  int *a = &globalInt;\n  char* aliasGlobalStr = globalStr;\n\n  globalIntArray[0] = 100;\n  globalIntArray[2] = 200;\n  globalIntArray[4] = 300;\n  globalIntArray[6] = 400;\n\n  // increment it!\n  aliasGlobalStr++;\n  aliasGlobalStr++;\n  aliasGlobalStr++;\n  aliasGlobalStr++;\n  aliasGlobalStr++;\n\n  return 0;\n}\n"
+    },
+    {
+      "language": "cpp",
+      "title": "Pass by reference",
+      "source": "v3/cpp-example-code/cpp-pass-by-ref.cpp",
+      "upstreamBlob": "6d054b21f13e27788cd4276c94723592c5a451c0",
+      "file": "/examples/upstream/cpp/cpp-pass-by-ref.cpp",
+      "code": "// Example C++ code for OPT\n// From: http://www.inference.phy.cam.ac.uk/teaching/comput/C++/examples/SortReference2.shtml\n\n// SortReference2.cc\n// Program to sort two numbers using call by reference. \n// Smallest number is output first.\n\n#include <iostream>\nusing namespace std;\n\n// Function prototype for call by reference using pointers\n// see http://www-h.eng.cam.ac.uk/help/tpl/languages/C++/argsC++.html\n// for further advice.\nvoid swap(float &x, float &y);\nvoid swap2(float *px, float *py);\nvoid swap2b(float *px, float *py);\n\nint main()\n{\n   float a, b;\n\n   a = 2.71;\n   b = 3.14;\n   \n   swap(a, b);\n   swap2(&a, &b);\n   swap2b(&a, &b);\n\n   return 0;\n}\n\n// A function definition for call by reference\n// The variables x and y will have their values changed.\n\nvoid swap(float &x, float &y)\n// Swaps x and y data of calling function\n{\n   float temp;\n\n   temp = x;\n   x = y;\n   y = temp;\n}\n\nvoid swap2(float *px, float *py) // Here the arguments are pointers\n// Swaps x and y data of calling function\n{\n   float temp;\n\n   temp = *px;  // to find the value associated with the pointer px, use *px\n   *px = *py;\n   *py = temp;\n}\n\nvoid swap2b(float *px, float *py)\n// Swaps x and y data of calling function\n{\n   float temp;\n\n   temp = px[0];  // A synonym for *px is px[0]\n   px[0] = py[0];\n   py[0] = temp;\n}\n"
+    }
+  ],
+  "missing": []
+}

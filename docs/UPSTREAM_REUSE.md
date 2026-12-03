@@ -1,0 +1,2 @@
+# Licensed source provenance
+User confirmed permission for recreation. Historical MIT-style license verified directly from pathrise-eng/pathrise-python-tutor master; full notice retained. 12 source examples copied byte-for-byte as returned by GitHub, with source path and blob hash. Java examples credited to David Pritchard in the historical example catalog. The historical archive is not the current 2026 source; do not claim it is. No full runtime migrated yet. See public/examples/upstream/manifest.json. Failed retrievals: [].
