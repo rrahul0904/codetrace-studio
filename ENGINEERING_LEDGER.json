@@ -439,7 +439,7 @@
       "visualParity": "UNVERIFIED",
       "evidence": "Optional snapshot-derived matrix view with aliased and ragged rows implemented; exact revision tests pending",
       "blockers": "",
-      "nextAction": "Verify both live engines and shared options; Java/native integration still pending",
+      "nextAction": "Verify exact revision; C++ reference sampling correction and matrix browser checks; live service remains blocked",
       "implementationFiles": [
         "public/graph.js",
         "public/app.js",
@@ -870,10 +870,13 @@
       "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
       "implementationFiles": [
         "native/java/TraceFixture.java",
-        "scripts/java_trace_fixture.py"
+        "scripts/java_trace_fixture.py",
+        "public/native-replay.html",
+        "public/native-replay.js"
       ],
       "tests": [
-        "tests/test_java_trace.py"
+        "tests/test_java_trace.py",
+        "tests/native_replay_browser.py"
       ]
     },
     {
@@ -896,10 +899,13 @@
       "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
       "implementationFiles": [
         "native/java/TraceFixture.java",
-        "scripts/java_trace_fixture.py"
+        "scripts/java_trace_fixture.py",
+        "public/native-replay.html",
+        "public/native-replay.js"
       ],
       "tests": [
-        "tests/test_java_trace.py"
+        "tests/test_java_trace.py",
+        "tests/native_replay_browser.py"
       ]
     },
     {
@@ -922,10 +928,13 @@
       "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
       "implementationFiles": [
         "native/java/TraceFixture.java",
-        "scripts/java_trace_fixture.py"
+        "scripts/java_trace_fixture.py",
+        "public/native-replay.html",
+        "public/native-replay.js"
       ],
       "tests": [
-        "tests/test_java_trace.py"
+        "tests/test_java_trace.py",
+        "tests/native_replay_browser.py"
       ]
     },
     {
@@ -948,10 +957,13 @@
       "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
       "implementationFiles": [
         "native/java/TraceFixture.java",
-        "scripts/java_trace_fixture.py"
+        "scripts/java_trace_fixture.py",
+        "public/native-replay.html",
+        "public/native-replay.js"
       ],
       "tests": [
-        "tests/test_java_trace.py"
+        "tests/test_java_trace.py",
+        "tests/native_replay_browser.py"
       ]
     },
     {
@@ -974,10 +986,13 @@
       "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
       "implementationFiles": [
         "native/java/TraceFixture.java",
-        "scripts/java_trace_fixture.py"
+        "scripts/java_trace_fixture.py",
+        "public/native-replay.html",
+        "public/native-replay.js"
       ],
       "tests": [
-        "tests/test_java_trace.py"
+        "tests/test_java_trace.py",
+        "tests/native_replay_browser.py"
       ]
     },
     {
@@ -1209,10 +1224,13 @@
       "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
       "implementationFiles": [
         "native/cpp/trace_fixture.py",
-        "scripts/native_trace_fixture.py"
+        "scripts/native_trace_fixture.py",
+        "public/native-replay.html",
+        "public/native-replay.js"
       ],
       "tests": [
-        "tests/test_native_trace.py"
+        "tests/test_native_trace.py",
+        "tests/native_replay_browser.py"
       ]
     },
     {
@@ -1235,10 +1253,13 @@
       "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
       "implementationFiles": [
         "native/cpp/trace_fixture.py",
-        "scripts/native_trace_fixture.py"
+        "scripts/native_trace_fixture.py",
+        "public/native-replay.html",
+        "public/native-replay.js"
       ],
       "tests": [
-        "tests/test_native_trace.py"
+        "tests/test_native_trace.py",
+        "tests/native_replay_browser.py"
       ]
     },
     {
@@ -1258,13 +1279,16 @@
       "visualParity": "UNVERIFIED",
       "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
+      "nextAction": "Verify exact revision; C++ reference sampling correction and matrix browser checks; live service remains blocked",
       "implementationFiles": [
         "native/cpp/trace_fixture.py",
-        "scripts/native_trace_fixture.py"
+        "scripts/native_trace_fixture.py",
+        "public/native-replay.html",
+        "public/native-replay.js"
       ],
       "tests": [
-        "tests/test_native_trace.py"
+        "tests/test_native_trace.py",
+        "tests/native_replay_browser.py"
       ]
     },
     {
@@ -1284,13 +1308,16 @@
       "visualParity": "UNVERIFIED",
       "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
+      "nextAction": "Verify exact revision; C++ reference sampling correction and matrix browser checks; live service remains blocked",
       "implementationFiles": [
         "native/cpp/trace_fixture.py",
-        "scripts/native_trace_fixture.py"
+        "scripts/native_trace_fixture.py",
+        "public/native-replay.html",
+        "public/native-replay.js"
       ],
       "tests": [
-        "tests/test_native_trace.py"
+        "tests/test_native_trace.py",
+        "tests/native_replay_browser.py"
       ]
     },
     {
@@ -1332,10 +1359,13 @@
       "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
       "implementationFiles": [
         "native/cpp/trace_fixture.py",
-        "scripts/native_trace_fixture.py"
+        "scripts/native_trace_fixture.py",
+        "public/native-replay.html",
+        "public/native-replay.js"
       ],
       "tests": [
-        "tests/test_native_trace.py"
+        "tests/test_native_trace.py",
+        "tests/native_replay_browser.py"
       ]
     },
     {
@@ -1396,10 +1426,13 @@
       "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
       "implementationFiles": [
         "native/cpp/trace_fixture.py",
-        "scripts/native_trace_fixture.py"
+        "scripts/native_trace_fixture.py",
+        "public/native-replay.html",
+        "public/native-replay.js"
       ],
       "tests": [
-        "tests/test_native_trace.py"
+        "tests/test_native_trace.py",
+        "tests/native_replay_browser.py"
       ]
     },
     {
@@ -1555,10 +1588,13 @@
       "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
       "implementationFiles": [
         "native/cpp/trace_fixture.py",
-        "scripts/native_trace_fixture.py"
+        "scripts/native_trace_fixture.py",
+        "public/native-replay.html",
+        "public/native-replay.js"
       ],
       "tests": [
-        "tests/test_native_trace.py"
+        "tests/test_native_trace.py",
+        "tests/native_replay_browser.py"
       ]
     },
     {
@@ -1616,13 +1652,16 @@
       "visualParity": "UNVERIFIED",
       "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
+      "nextAction": "Verify exact revision; C++ reference sampling correction and matrix browser checks; live service remains blocked",
       "implementationFiles": [
         "native/cpp/trace_fixture.py",
-        "scripts/native_trace_fixture.py"
+        "scripts/native_trace_fixture.py",
+        "public/native-replay.html",
+        "public/native-replay.js"
       ],
       "tests": [
-        "tests/test_native_trace.py"
+        "tests/test_native_trace.py",
+        "tests/native_replay_browser.py"
       ]
     },
     {
@@ -2741,6 +2780,12 @@
       "revision": "2d79dde18be2d5b1be406c817e04c10485ce2016",
       "unit": "69 Python, 20 Node passed; six Java JDI checks",
       "browser": "Both Chromium suites passed",
+      "release": "NO-GO"
+    },
+    {
+      "revision": "445826729c1e9e108022b87a9d7cf14c032195f3",
+      "unit": "75 passed, 1 failed: C++ reference relationship; test job failed",
+      "browser": "Pending at time of next candidate",
       "release": "NO-GO"
     }
   ]

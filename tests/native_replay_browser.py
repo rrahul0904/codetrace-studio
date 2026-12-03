@@ -1,0 +1,36 @@
+import functools,pathlib,threading,json
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from playwright.sync_api import sync_playwright,expect
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(SimpleHTTPRequestHandler,directory=str(ROOT/'public')))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url=f'http://127.0.0.1:{server.server_port}/native-replay.html'
+try:
+ with sync_playwright() as p:
+  browser=p.chromium.launch();page=browser.new_page();page.goto(url)
+  traces=ROOT/'artifacts/native-traces'
+  for lesson,output in [('java-array','9'),('java-method','24'),('java-object','3'),('c-pointer','9'),('c-array','18'),('c-struct','15'),('cpp-reference','15')]:
+   file=traces/(lesson+'.json');assert file.is_file(),file
+   receipt=json.loads(file.read_text());assert receipt['error'] is None
+   page.locator('#trace-file').set_input_files(str(file))
+   expect(page.locator('#trace-status')).to_contain_text('Recorded trace loaded')
+   expect(page.locator('#native-output')).to_contain_text(output)
+   expect(page.locator('#native-source')).to_contain_text(receipt['fixture']['source'].splitlines()[0])
+   page.locator('#native-last').click();expect(page.locator('#native-next')).to_be_disabled()
+   if lesson=='java-array':
+    assert page.locator('#native-svg [data-node]').count()>0
+    expect(page.locator('#native-java-graph')).to_be_visible()
+   if lesson=='c-pointer':
+    expect(page.locator('#native-memory-table')).to_contain_text('stock')
+    expect(page.locator('#native-address-relations')).to_contain_text('validity unknown')
+    page.locator('#native-bytes').uncheck();expect(page.locator('#native-memory-table')).not_to_contain_text('Raw bytes')
+    page.locator('#native-bytes').check()
+   page.locator('#native-first').click();expect(page.locator('#native-prev')).to_be_disabled()
+  page.locator('#trace-file').set_input_files({'name':'invalid.json','mimeType':'application/json','buffer':b'{"language":"cpp","steps":[]}'})
+  expect(page.locator('#trace-status')).to_contain_text('Cannot load trace')
+  expect(page.locator('#native-replay')).not_to_be_visible()
+  page.locator('#trace-file').set_input_files(str(traces/'c-pointer.json'));expect(page.locator('#trace-status')).to_contain_text('Recorded trace loaded')
+  page.locator('#native-last').click();page.screenshot(path='native-replay.png')
+  page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  browser.close();print('Native replay: seven actual debugger receipts, controls, invalid input and mobile passed.')
+finally:server.shutdown()

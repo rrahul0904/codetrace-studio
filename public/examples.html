@@ -188,7 +188,9 @@ int main(void) {
     return 0;
 }</pre><p><strong>Predict:</strong> Does view copy the parcel?</p><details><summary>Explanation and expected output</summary><p>No, it points to p.</p><pre>15
 </pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="cpp-reference" data-language="cpp" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Pass by reference</div><h2>Adjust a total</h2><pre>#include &lt;iostream&gt;
-void add_fee(int&amp; total) { total += 4; }
+void add_fee(int&amp; total) {
+    total += 4;
+}
 int main() {
     int price = 11;
     add_fee(price);

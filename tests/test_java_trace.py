@@ -1,4 +1,4 @@
-import pathlib,sys,unittest,shutil
+import pathlib,sys,unittest,shutil,json,os
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 from java_trace_fixture import run_fixture
@@ -7,6 +7,9 @@ class JavaTraceTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
   cls.traces={k:run_fixture(k) for k in ("java-array","java-method","java-object")}
+  if os.getenv("CT_TRACE_ARTIFACT_DIR"):
+   dest=pathlib.Path(os.environ["CT_TRACE_ARTIFACT_DIR"]);dest.mkdir(parents=True,exist_ok=True)
+   for k,r in cls.traces.items():(dest/(k+".json")).write_text(json.dumps(r,ensure_ascii=False))
  def test_real_output_and_trace(self):
   for k,expected in (("java-array","9\n"),("java-method","24\n"),("java-object","3\n")):
    r=self.traces[k];self.assertIsNone(r["error"],r);self.assertEqual(r["exitCode"],0);self.assertEqual(r["stdout"],expected);self.assertGreater(len(r["steps"]),2)

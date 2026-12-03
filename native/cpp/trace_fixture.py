@@ -113,7 +113,12 @@ try:
    _,locations=gdb.decode_line(str(source)+":"+str(line))
    for loc in locations or []:
     if loc.pc is not None and loc.symtab is not None and pathlib.Path(loc.symtab.fullname()).resolve()==source and loc.pc not in pcs:
-     gdb.Breakpoint("*"+hex(loc.pc),internal=True);pcs.add(loc.pc)
+     # Source breakpoints permit GDB's prologue adjustment, unlike a raw PC.
+     gdb.Breakpoint(str(source)+":"+str(line),internal=True);pcs.add(loc.pc)
+     table=loc.symtab.linetable()
+     for entry in table or []:
+      if entry.line==line and entry.pc not in pcs:
+       gdb.Breakpoint("*"+hex(entry.pc),internal=True);pcs.add(entry.pc)
   except gdb.error:pass
  if not pcs:raise RuntimeError("No source breakpoints resolved")
  gdb.execute("run > "+shlex.quote(str(stdout)),to_string=True)

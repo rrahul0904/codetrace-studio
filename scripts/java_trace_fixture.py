@@ -20,7 +20,9 @@ def run_fixture(lesson_id):
         subprocess.run(["javac","-g","-d",str(program),str(program/"Main.java")],check=True,capture_output=True,timeout=20)
         subprocess.run(["javac","--add-modules","jdk.jdi","-d",str(tracer),str(ROOT/"native/java/TraceFixture.java")],check=True,capture_output=True,timeout=20)
         r = subprocess.run(["java","--add-modules","jdk.jdi","-cp",str(tracer),"TraceFixture",str(program)],check=True,capture_output=True,text=True,timeout=25)
-        return json.loads(r.stdout)
+        receipt = json.loads(r.stdout)
+        receipt["fixture"] = {"id":lesson_id,"title":lesson["title"],"source":lesson["code"],"kind":"trusted-curriculum"}
+        return receipt
 if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("lesson",choices=sorted(TRUSTED))

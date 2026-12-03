@@ -1,2 +1,2 @@
 # Verified baseline
-2d79dde18be2d5b1be406c817e04c10485ce2016: CI 47190116079 both jobs passed, 69 Python tests including six real JDI tests, 20 Node tests and both Chromium suites. Current candidate adds GDB fixture and matrix tests. Exact-revision CI pending. Independent live deployment acceptance remains unverified.
+2d79dde18be2d5b1be406c817e04c10485ce2016: CI 47190116079 both jobs passed; 69 Python tests, 20 Node tests, both Chromium suites. 44582672: test job failed on C++ reference address match; 75/76 Python tests passed. Native sampling and original C++ lesson source formatting corrected without changing semantics. Candidate also adds browser replay of actual fixture receipts, not a hosted execution service. Exact-revision CI required.

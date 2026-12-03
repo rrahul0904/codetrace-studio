@@ -385,7 +385,7 @@
       "title": "Adjust a total",
       "level": "Beginner",
       "concept": "Pass by reference",
-      "code": "#include <iostream>\nvoid add_fee(int& total) { total += 4; }\nint main() {\n    int price = 11;\n    add_fee(price);\n    std::cout << price << '\\n';\n}",
+      "code": "#include <iostream>\nvoid add_fee(int& total) {\n    total += 4;\n}\nint main() {\n    int price = 11;\n    add_fee(price);\n    std::cout << price << '\\n';\n}",
       "expectedStdout": "15\n",
       "question": "Why does price change in main?",
       "answer": "The parameter is a reference to price.",

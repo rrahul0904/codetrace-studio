@@ -1,0 +1,61 @@
+(function(root){
+'use strict';
+const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const requireThat=(ok,message)=>{if(!ok)throw Error(message)};
+const str=(v,n=1000)=>typeof v==='string'&&v.length<=n;
+const id=(v,p)=>str(v,20)&&new RegExp('^'+p+'[0-9]+$').test(v);
+const hex=v=>typeof v==='string'&&/^0x[0-9a-f]{1,32}$/i.test(v);
+const integer=(v,low,high)=>Number.isInteger(v)&&v>=low&&v<=high;
+function validate(doc){
+ requireThat(record(doc)&&['java','c','cpp'].includes(doc.language),'Unsupported trace language.');
+ const java=doc.language==='java';
+ requireThat(doc.schemaVersion===(java?'1.0':'native-observation-1'),'Unsupported trace schema.');
+ requireThat(Array.isArray(doc.steps)&&doc.steps.length>0&&doc.steps.length<=350,'Trace must contain 1–350 steps.');
+ requireThat(str(doc.stdout,10000),'Invalid final output.');
+ requireThat(doc.error===null||str(doc.error,1000),'Invalid error field.');
+ if(doc.fixture!==undefined)requireThat(record(doc.fixture)&&str(doc.fixture.id,100)&&str(doc.fixture.title,200)&&str(doc.fixture.source,50000),'Invalid source receipt.');
+ for(const [i,s] of doc.steps.entries()){
+  requireThat(record(s)&&s.step===i+1&&s.language===doc.language&&integer(s.line,1,200000)&&Array.isArray(s.frames)&&s.frames.length<=80,'Invalid step '+(i+1));
+  const frameIds=new Set();
+  for(const f of s.frames){requireThat(record(f)&&id(f.id,'f')&&!frameIds.has(f.id)&&str(f.name,500)&&record(f.vars)&&Object.keys(f.vars).length<=80,'Invalid frame');frameIds.add(f.id);}
+  if(java){
+   requireThat(record(s.heap)&&Object.keys(s.heap).length<=150&&record(s.cells)&&Object.keys(s.cells).length===0&&Array.isArray(s.references)&&s.references.length<=12000,'Invalid Java graph.');
+   const objects=new Set(Object.keys(s.heap));const all=new Set([...frameIds,...objects]);
+   function value(v,depth=0){requireThat(depth<=3,'Nested value limit');if(str(v,1000)||v===null||typeof v==='number'||typeof v==='boolean')return;if(Array.isArray(v)){requireThat(v.length<=2,'Invalid object field');v.forEach(x=>value(x,depth+1));return;}requireThat(record(v)&&Object.keys(v).length===1&&objects.has(v.ref),'Invalid Java reference value.');}
+   for(const f of s.frames)for(const v of Object.values(f.vars))value(v);
+   for(const [k,o] of Object.entries(s.heap)){requireThat(id(k,'o')&&record(o)&&['array','instance'].includes(o.type)&&str(o.name,500)&&integer(o.length,0,100000000)&&Array.isArray(o.items)&&o.items.length<=40,'Invalid object.');o.items.forEach(x=>value(x));}
+   for(const e of s.references)requireThat(record(e)&&all.has(e.source)&&all.has(e.target)&&str(e.label,500)&&['caller','reference'].includes(e.kind),'Invalid graph edge.');
+  }else{
+   requireThat(s.initializationKnown===false&&s.stdoutComplete===false&&Array.isArray(s.addressRelations)&&s.addressRelations.length<=4000,'Unsupported native validity model.');
+   let count=0;
+   function observed(v,depth=0){requireThat(record(v)&&depth<=4&&++count<=8000&&str(v.type,1000)&&v.initialization==='unknown','Invalid native observation.');if(v.address!==undefined&&v.address!==null)requireThat(hex(v.address),'Invalid storage address.');if(v.targetAddress!==undefined&&v.targetAddress!==null)requireThat(hex(v.targetAddress),'Invalid target address.');if(v.value!==undefined)requireThat(v.value===null||str(v.value,1000),'Invalid observed value.');if(v.bytesHex!==undefined)requireThat(str(v.bytesHex,128)&&/^(?:[0-9a-f]{2})*$/i.test(v.bytesHex),'Invalid byte data.');for(const k of ['items','fields'])if(v[k]!==undefined){requireThat(Array.isArray(v[k])&&v[k].length<=40,'Invalid members.');v[k].forEach(x=>{if(k==='fields')requireThat(str(x?.name,500),'Invalid field name.');observed(x,depth+1);});}}
+   for(const f of s.frames)for(const v of Object.values(f.vars))observed(v);
+   for(const e of s.addressRelations)requireThat(record(e)&&frameIds.has(e.sourceFrame)&&frameIds.has(e.targetFrame)&&str(e.sourcePath,1000)&&str(e.targetPath,1000)&&hex(e.address)&&integer(e.byteOffset,0,100000000)&&e.validity==='unknown','Invalid address relation.');
+  }
+ }
+ return doc;
+}
+if(typeof module==='object'&&module.exports){module.exports={validate};return;}
+const $=id=>document.getElementById(id);
+let trace=null,index=0,slots=null;
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n;}
+function display(v){if(record(v)&&v.ref)return '→ '+v.ref;if(Array.isArray(v))return v.map(display).join(': ');return String(v);}
+function render(){
+ const s=trace.steps[index],java=trace.language==='java';
+ $('native-position').textContent='Step '+(index+1)+' / '+trace.steps.length+' · line '+s.line;
+ $('native-step').value=index;$('native-first').disabled=$('native-prev').disabled=index===0;$('native-next').disabled=$('native-last').disabled=index===trace.steps.length-1;
+ $('native-source').replaceChildren();const src=trace.fixture?.source;
+ if(src){src.split('\n').forEach((line,i)=>$('native-source').append(el('div',(i+1)+'  '+line,i+1===s.line?'active':'')));}else $('native-source').append(el('p','Source was not included in this receipt.'));
+ $('native-frames').replaceChildren();for(const f of s.frames){const card=el('div',undefined,'native-frame');card.append(el('strong',f.name+' · '+f.id));if(java)for(const [k,v] of Object.entries(f.vars))card.append(el('div',k+': '+display(v)));else card.append(el('div',Object.keys(f.vars).join(', ')||'No captured variables','native-label'));$('native-frames').append(card);}
+ $('native-java-graph').hidden=!java;$('native-memory').hidden=java;
+ if(java){TraceGraph.draw($('native-svg'),$('native-java-refs'),s,slots,null,()=>{});return;}
+ const wrap=el('div',undefined,'native-table-scroll'),table=el('table',undefined,'native-table'),head=el('thead'),tr=el('tr');for(const h of ['Frame / variable','Type','Observed value','Storage address','Target address',...($('native-bytes').checked?['Raw bytes (unknown definedness)']:[])])tr.append(el('th',h));head.append(tr);table.append(head);const body=el('tbody');
+ function row(fid,name,v){const tr=el('tr');const values=[fid+' · '+name,v.type,v.value??v.kind??'Not captured',v.address??'Not captured',v.targetAddress??'—'];for(const x of values)tr.append(el('td',x));if($('native-bytes').checked){const bytes=v.bytesHex;const binary=bytes?bytes.match(/../g).map(x=>parseInt(x,16).toString(2).padStart(8,'0')).join(' '):'';tr.append(el('td',bytes?bytes+' · '+binary:'Not captured','native-bytes'));}body.append(tr);(v.items||[]).forEach((item,i)=>row(fid,name+'['+i+']',item));(v.fields||[]).forEach(field=>row(fid,name+'.'+field.name,field));}
+ for(const f of s.frames)for(const [k,v] of Object.entries(f.vars))row(f.id,k,v);table.append(body);wrap.append(table);$('native-memory-table').replaceChildren(wrap);
+ $('native-address-relations').replaceChildren(...s.addressRelations.map(e=>el('li',e.sourceFrame+'.'+e.sourcePath+' → '+e.targetFrame+'.'+e.targetPath+' ('+e.address+', offset '+e.byteOffset+' bytes; validity unknown)')));if(!s.addressRelations.length)$('native-address-relations').append(el('li','No address match was captured at this step.'));
+}
+function move(n){if(!trace)return;index=Math.max(0,Math.min(trace.steps.length-1,n));render();}
+$('trace-file').onchange=async()=>{const file=$('trace-file').files[0];trace=null;slots=null;$('native-replay').hidden=true;if(!file)return;try{requireThat(file.size<=5000000,'Trace file exceeds 5 MB.');const candidate=validate(JSON.parse(await file.text()));trace=candidate;index=0;slots=trace.language==='java'?TraceGraph.slots(trace.steps):null;$('trace-title').textContent=trace.fixture?.title||'Imported '+trace.language+' trace';$('trace-metadata').textContent=trace.language.toUpperCase()+' · '+(trace.runtimeVersion||trace.debugger||'Runtime version unavailable')+' · '+trace.steps.length+' events · exit '+String(trace.exitCode??'unknown');$('native-output').textContent=trace.stdout+(trace.error?'\nRecorded error: '+trace.error:'');$('native-step').max=trace.steps.length-1;$('native-replay').hidden=false;render();$('trace-status').textContent='Recorded trace loaded. No source executed.';}catch(e){trace=null;slots=null;$('native-replay').hidden=true;$('trace-status').textContent='Cannot load trace: '+String(e.message||e);}};
+$('native-first').onclick=()=>move(0);$('native-prev').onclick=()=>move(index-1);$('native-next').onclick=()=>move(index+1);$('native-last').onclick=()=>move(trace.steps.length-1);$('native-step').oninput=()=>move(Number($('native-step').value));$('native-bytes').onchange=()=>{if(trace)render();};
+document.addEventListener('keydown',e=>{if(!trace||e.target.closest('input,button,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(index+(e.key==='ArrowRight'?1:-1));}});
+})(typeof globalThis!=='undefined'?globalThis:this);

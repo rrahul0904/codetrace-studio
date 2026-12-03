@@ -17,6 +17,8 @@ def run_fixture(lesson_id):
   try:log,err=proc.communicate(timeout=20)
   except subprocess.TimeoutExpired:os.killpg(proc.pid,signal.SIGKILL);proc.communicate();raise
   if not out.exists():raise RuntimeError("No debugger receipt: "+(log+err)[-3000:])
-  return json.loads(out.read_text())
+  receipt=json.loads(out.read_text())
+  receipt["fixture"]={"id":lesson_id,"title":lesson["title"],"source":lesson["code"],"kind":"trusted-curriculum"}
+  return receipt
 if __name__=="__main__":
  p=argparse.ArgumentParser(description=__doc__);p.add_argument("lesson",choices=sorted(TRUSTED));print(json.dumps(run_fixture(p.parse_args().lesson)))

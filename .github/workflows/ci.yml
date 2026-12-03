@@ -20,11 +20,20 @@ jobs:
       - name: Ensure trusted native fixture debugger is available
         run: command -v gdb || (sudo apt-get update && sudo apt-get install -y gdb)
       - run: python -m unittest discover -s tests -v
+        env:
+          CT_TRACE_ARTIFACT_DIR: artifacts/native-traces
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-debugger-receipts
+          path: artifacts/native-traces
+          if-no-files-found: error
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npm run build
-      - run: node --check public/js-engine.js && node --check public/js-worker.js && node --check public/app.js && node --check public/worker.js && node --check public/graph.js && node --check public/library.js
+      - run: node --check public/js-engine.js && node --check public/js-worker.js && node --check public/app.js && node --check public/worker.js && node --check public/graph.js && node --check public/library.js && node --check public/native-replay.js
       - run: node --test tests/*.test.cjs
   browser:
+    needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -41,6 +50,11 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_smoke.py
       - run: python tests/js_browser.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-debugger-receipts
+          path: artifacts/native-traces
+      - run: python tests/native_replay_browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -48,4 +62,5 @@ jobs:
           path: |
             browser-smoke.png
             js-browser.png
+            native-replay.png
 
