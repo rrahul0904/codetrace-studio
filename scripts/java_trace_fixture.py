@@ -5,7 +5,7 @@ No web endpoint, arbitrary file path, or external learner source is accepted.
 """
 import argparse, json, pathlib, subprocess, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-TRUSTED = {"java-array", "java-method", "java-object"}
+TRUSTED = {"java-array", "java-method", "java-object", "java-static"}
 def run_fixture(lesson_id):
     if lesson_id not in TRUSTED:
         raise ValueError("Only trusted checked-in Java fixtures are supported")
@@ -17,7 +17,7 @@ def run_fixture(lesson_id):
         program.mkdir()
         tracer.mkdir()
         (program/"Main.java").write_text(lesson["code"])
-        subprocess.run(["javac","-g","-d",str(program),str(program/"Main.java")],check=True,capture_output=True,timeout=20)
+        subprocess.run(["javac","-g","-d",str(program),str(program/"Main.java"),str(ROOT/"native/java/TraceLauncher.java")],check=True,capture_output=True,timeout=20)
         subprocess.run(["javac","--add-modules","jdk.jdi","-d",str(tracer),str(ROOT/"native/java/TraceFixture.java")],check=True,capture_output=True,timeout=20)
         r = subprocess.run(["java","--add-modules","jdk.jdi","-cp",str(tracer),"TraceFixture",str(program)],check=True,capture_output=True,text=True,timeout=25)
         receipt = json.loads(r.stdout)

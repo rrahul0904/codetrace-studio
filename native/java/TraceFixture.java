@@ -22,6 +22,25 @@ public final class TraceFixture {
  static String trim(String s,int limit){return s.length()>limit?s.substring(0,limit):s;}
  static final class Capture {
   final Map<String,Object> heap=new LinkedHashMap<>();boolean truncated=false;
+  Object encodeClass(ReferenceType t,int depth){
+   if(!isLearner(t))return "<library class>";
+   String id=objectIds.computeIfAbsent(t.classObject().uniqueID(),k->"o"+(objectIds.size()+1));
+   if(heap.containsKey(id))return m("ref",id);
+   if(depth>=6||heap.size()>=OBJECT_LIMIT){truncated=true;return "<class limit>";}
+   List<Object> items=new ArrayList<>();
+   Map<String,Object> node=m("type","class","name",t.name(),"items",items,"length",0,"baseRefs",new ArrayList<>());
+   heap.put(id,node);
+   List<Field> fields=t.fields().stream().filter(f->f.isStatic()&&!f.isSynthetic()).toList();
+   node.put("length",fields.size());
+   if(fields.size()>FIELD_LIMIT){node.put("truncated",true);truncated=true;}
+   for(Field f:fields.subList(0,Math.min(FIELD_LIMIT,fields.size()))){
+    Object value;
+    try{value=encode(t.getValue(f),depth+1);}catch(Exception e){value="<unavailable>";truncated=true;}
+    items.add(Arrays.asList(f.name(),value));
+   }
+   if(t instanceof ClassType ct&&ct.superclass()!=null&&isLearner(ct.superclass()))node.put("baseRefs",List.of(encodeClass(ct.superclass(),depth+1)));
+   return m("ref",id);
+  }
   Object encode(Value v,int depth){
    if(v==null)return "null";
    if(v instanceof StringReference sr){String t=sr.value();if(t.length()>400)truncated=true;return q(trim(t,400));}
@@ -32,7 +51,7 @@ public final class TraceFixture {
    if(depth>=6||heap.size()>=OBJECT_LIMIT){truncated=true;return "<object limit>";}
    List<Object> items=new ArrayList<>();Map<String,Object> node=m("type",o instanceof ArrayReference?"array":"instance","name",o.referenceType().name(),"items",items,"length",0);heap.put(id,node);
    if(o instanceof ArrayReference arr){node.put("length",arr.length());if(arr.length()>FIELD_LIMIT)truncated=true;for(Value el:arr.getValues(0,Math.min(FIELD_LIMIT,arr.length())))items.add(encode(el,depth+1));}
-   else if(isLearner(o.referenceType())){List<Field> fields=o.referenceType().allFields().stream().filter(f->!f.isStatic()&&!f.isSynthetic()).toList();node.put("length",fields.size());if(fields.size()>FIELD_LIMIT)truncated=true;
+   else if(isLearner(o.referenceType())){node.put("classRef",encodeClass(o.referenceType(),depth+1));List<Field> fields=o.referenceType().allFields().stream().filter(f->!f.isStatic()&&!f.isSynthetic()).toList();node.put("length",fields.size());if(fields.size()>FIELD_LIMIT)truncated=true;
     for(Field f:fields.subList(0,Math.min(FIELD_LIMIT,fields.size()))){Object val;try{val=encode(o.getValue(f),depth+1);}catch(ObjectCollectedException ex){truncated=true;val="<collected>";}items.add(Arrays.asList(f.declaringType().name()+"."+f.name(),val));}}
    else {node.put("opaque",true);truncated=true;}
    return m("ref",id);
@@ -40,6 +59,20 @@ public final class TraceFixture {
   Object typed(Value v){Object a=encode(v,0);if(a instanceof Map<?,?> mm)return m("type",v.type().name(),"ref",mm.get("ref"));if(v==null)return m("type","null","value",null);if(v instanceof BooleanValue b)return m("type","boolean","value",b.value());if(v instanceof IntegerValue i)return m("type","int","value",i.value());if(v instanceof LongValue l)return m("type","long","value",Long.toString(l.value()));if(v instanceof StringReference sr)return m("type","string","value",trim(sr.value(),400));return m("type",v.type().name(),"display",a);}
  }
  static void edge(Object value,String from,String label,Map<String,Object> heap,List<Object> edges){if(value instanceof Map<?,?> mm&&mm.get("ref") instanceof String id&&heap.containsKey(id))edges.add(m("source",from,"target",id,"kind","reference","label",label));else if(value instanceof List<?> a)for(int i=0;i<a.size();i++)edge(a.get(i),from,label+"."+i,heap,edges);}
+ static Map<String,Object> captureOutput(VirtualMachine vm){
+  try{
+   List<ReferenceType> ts=vm.classesByName("TraceLauncher");
+   if(ts.size()!=1)return m("stdout",null,"stdoutComplete",false);
+   ReferenceType t=ts.get(0);
+   int length=((IntegerValue)t.getValue(t.fieldByName("length"))).value();
+   boolean clipped=((BooleanValue)t.getValue(t.fieldByName("truncated"))).value();
+   ArrayReference bytes=(ArrayReference)t.getValue(t.fieldByName("captured"));
+   if(length<0||length>OUTPUT_LIMIT||length>bytes.length())return m("stdout",null,"stdoutComplete",false);
+   byte[] copy=new byte[length];List<Value> values=bytes.getValues(0,length);
+   for(int i=0;i<length;i++)copy[i]=((ByteValue)values.get(i)).value();
+   return m("stdout",new String(copy,StandardCharsets.UTF_8),"stdoutComplete",!clipped);
+  }catch(Exception e){return m("stdout",null,"stdoutComplete",false);}
+ }
  static void snapshot(LocatableEvent event,String kind,Value returnValue,boolean hasReturn)throws IncompatibleThreadStateException{
   Capture c=new Capture();List<StackFrame> frames=new ArrayList<>(event.thread().frames().stream().filter(f->isLearner(f.location().declaringType())).toList());Collections.reverse(frames);
   List<String> keys=frames.stream().map(f->f.location().declaringType().name()+"."+f.location().method().name()+f.location().method().signature()).toList();
@@ -50,6 +83,8 @@ public final class TraceFixture {
   for(int i=0;i<frames.size();i++){
    StackFrame f=frames.get(i);String id=stackIds.get(i);Map<String,Object> vars=new LinkedHashMap<>(),typed=new LinkedHashMap<>();
    if(f.thisObject()!=null){vars.put("this",c.encode(f.thisObject(),0));typed.put("this",c.typed(f.thisObject()));}
+   Object declaring=c.encodeClass(f.location().declaringType(),0);
+   vars.put("[class]",declaring);typed.put("[class]",m("type","class","display",declaring));
    try{for(LocalVariable v:f.visibleVariables()){if(vars.size()>=80){c.truncated=true;break;}Value x=f.getValue(v);vars.put(v.name(),c.encode(x,0));typed.put(v.name(),c.typed(x));}}
    catch(AbsentInformationException ex){c.truncated=true;}
    String caller=i==0?null:stackIds.get(i-1);out.add(m("id",id,"name",f.location().declaringType().name()+"."+f.location().method().name(),"scopeKind","local","callerId",caller,"vars",vars,"typedVars",typed,"freeVariables",List.of(),"cellVariables",List.of()));
@@ -57,8 +92,9 @@ public final class TraceFixture {
   }
   Object rv=hasReturn?c.typed(returnValue):null;
   if(rv!=null&&!stackIds.isEmpty())edge(rv,stackIds.getLast(),"returnValue",c.heap,refs);
-  for(var entry:c.heap.entrySet()){Map<?,?> o=(Map<?,?>)entry.getValue();List<?> items=(List<?>)o.get("items");for(int i=0;i<items.size();i++)edge(items.get(i),entry.getKey(),Integer.toString(i),c.heap,refs);}
+  for(var entry:c.heap.entrySet()){Map<?,?> o=(Map<?,?>)entry.getValue();List<?> items=(List<?>)o.get("items");for(int i=0;i<items.size();i++)edge(items.get(i),entry.getKey(),Integer.toString(i),c.heap,refs);edge(o.get("classRef"),entry.getKey(),"class",c.heap,refs);if(o.get("baseRefs") instanceof List<?> bases)for(int i=0;i<bases.size();i++)edge(bases.get(i),entry.getKey(),"base "+i,c.heap,refs);}
   Map<String,Object> record=m("schemaVersion","1.0","language","java","runtimeVersion",event.virtualMachine().version(),"step",steps.size()+1,"line",Math.max(1,event.location().lineNumber()),"previousLine",steps.isEmpty()?null:steps.getLast().get("line"),"event",kind,"frames",out,"heap",c.heap,"cells",m(),"references",refs,"stdout",null,"stdoutComplete",false,"stdinCursor",0,"truncated",c.truncated,"visibilityComplete",!c.truncated,"changes",m());
+  record.putAll(captureOutput(event.virtualMachine()));
   if(rv!=null)record.put("returnValue",rv);steps.add(record);
   if(kind.equals("return")&&!stackIds.isEmpty()){stackIds.removeLast();stackKeys.removeLast();}
  }
@@ -71,7 +107,7 @@ public final class TraceFixture {
  public static void main(String[] args)throws Exception{
   if(args.length!=1)throw new IllegalArgumentException("Trusted compiled fixture directory required");
   Path cp=Path.of(args[0]).toAbsolutePath().normalize();if(cp.toString().contains("\"")||cp.toString().contains("\n"))throw new IllegalArgumentException("Invalid path");
-  LaunchingConnector connector=Bootstrap.virtualMachineManager().defaultConnector();var a=connector.defaultArguments();a.get("main").setValue("Main");a.get("options").setValue("-Xmx64m -cp \""+cp+"\"");a.get("suspend").setValue("true");
+  LaunchingConnector connector=Bootstrap.virtualMachineManager().defaultConnector();var a=connector.defaultArguments();a.get("main").setValue("TraceLauncher");a.get("options").setValue("-Xmx64m -cp \""+cp+"\"");a.get("suspend").setValue("true");
   VirtualMachine vm=connector.launch(a);Process proc=vm.process();Drain stdout=new Drain(proc.getInputStream()),stderr=new Drain(proc.getErrorStream());stdout.start();stderr.start();String error=null;String version=vm.version();
   try{
    EventRequestManager rm=vm.eventRequestManager();ClassPrepareRequest prepare=rm.createClassPrepareRequest();prepare.addClassFilter("Main*");prepare.setSuspendPolicy(EventRequest.SUSPEND_ALL);prepare.enable();
@@ -98,6 +134,6 @@ public final class TraceFixture {
   }catch(VMDisconnectedException ignored){}catch(Exception ex){error=ex.getClass().getSimpleName()+": "+ex.getMessage();}
   finally{try{vm.dispose();}catch(Exception ignored){}if(!proc.waitFor(3,TimeUnit.SECONDS)){proc.destroyForcibly();proc.waitFor(3,TimeUnit.SECONDS);if(error==null)error="Process did not exit";}stdout.join(1000);stderr.join(1000);}
   int code=proc.isAlive()?-1:proc.exitValue();if(code!=0&&error==null)error="Debuggee exited "+code;
-  System.out.println(json(m("schemaVersion","1.0","language","java","runtimeVersion",version,"steps",steps,"stdout",stdout.value(),"stderr",stderr.value(),"exitCode",code,"error",error,"outputTruncated",stdout.truncated||stderr.truncated,"stdoutTiming","final-only; line-level output not synchronized")));
+  System.out.println(json(m("schemaVersion","1.0","language","java","runtimeVersion",version,"steps",steps,"stdout",stdout.value(),"stderr",stderr.value(),"exitCode",code,"error",error,"outputTruncated",stdout.truncated||stderr.truncated,"stdoutTiming","debuggee-captured at each debugger event; final process output separate")));
  }
 }

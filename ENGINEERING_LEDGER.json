@@ -264,11 +264,20 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required",
+      "evidence": "Java trusted fixture candidate captures stdout in paused debuggee, actual class and static field objects, superclass relations. Hosted runtime unavailable; exact CI pending.",
       "blockers": "",
-      "nextAction": "Run exact-revision tests and close remaining scope"
+      "nextAction": "Run exact-revision tests and close remaining scope",
+      "implementationFiles": [
+        "native/java/TraceLauncher.java",
+        "native/java/TraceFixture.java",
+        "public/native-replay.js"
+      ],
+      "tests": [
+        "tests/test_java_trace.py",
+        "tests/native_replay_browser.py"
+      ]
     },
     {
       "id": "CORE-15",
@@ -963,19 +972,20 @@
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Constructors and static initializers in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
-      "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
+      "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_REVISION_FIXTURE_PASS",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "2d79dde1, CI 47190116079: six real JDI fixture tests passed; hosted integration not implemented",
+      "evidence": "Java trusted fixture candidate captures stdout in paused debuggee, actual class and static field objects, superclass relations. Hosted runtime unavailable; exact CI pending.",
       "blockers": "Approved isolated runtime required",
       "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
       "implementationFiles": [
         "native/java/TraceFixture.java",
         "scripts/java_trace_fixture.py",
         "public/native-replay.html",
-        "public/native-replay.js"
+        "public/native-replay.js",
+        "native/java/TraceLauncher.java"
       ],
       "tests": [
         "tests/test_java_trace.py",
@@ -992,19 +1002,20 @@
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Objects and inheritance in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
-      "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
+      "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_REVISION_FIXTURE_PASS",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "2d79dde1, CI 47190116079: six real JDI fixture tests passed; hosted integration not implemented",
+      "evidence": "Java trusted fixture candidate captures stdout in paused debuggee, actual class and static field objects, superclass relations. Hosted runtime unavailable; exact CI pending.",
       "blockers": "Approved isolated runtime required",
       "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
       "implementationFiles": [
         "native/java/TraceFixture.java",
         "scripts/java_trace_fixture.py",
         "public/native-replay.html",
-        "public/native-replay.js"
+        "public/native-replay.js",
+        "native/java/TraceLauncher.java"
       ],
       "tests": [
         "tests/test_java_trace.py",
@@ -1145,14 +1156,23 @@
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate IO.readln and IO.println in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
-      "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "sourceCoverage": "DOCUMENTED_PUBLIC",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Java trusted fixture candidate captures stdout in paused debuggee, actual class and static field objects, superclass relations. Hosted runtime unavailable; exact CI pending.",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Implement and test full capability",
+      "implementationFiles": [
+        "native/java/TraceLauncher.java",
+        "native/java/TraceFixture.java",
+        "public/native-replay.js"
+      ],
+      "tests": [
+        "tests/test_java_trace.py",
+        "tests/native_replay_browser.py"
+      ]
     },
     {
       "id": "JAVA-12",
@@ -1183,14 +1203,23 @@
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Lambdas and nested classes in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
-      "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "sourceCoverage": "DOCUMENTED_PUBLIC",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Java trusted fixture candidate captures stdout in paused debuggee, actual class and static field objects, superclass relations. Hosted runtime unavailable; exact CI pending.",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Implement and test full capability",
+      "implementationFiles": [
+        "native/java/TraceLauncher.java",
+        "native/java/TraceFixture.java",
+        "public/native-replay.js"
+      ],
+      "tests": [
+        "tests/test_java_trace.py",
+        "tests/native_replay_browser.py"
+      ]
     },
     {
       "id": "JAVA-14",
@@ -1240,14 +1269,23 @@
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Multiple classes in one file in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
-      "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "sourceCoverage": "DOCUMENTED_PUBLIC",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Java trusted fixture candidate captures stdout in paused debuggee, actual class and static field objects, superclass relations. Hosted runtime unavailable; exact CI pending.",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Implement and test full capability",
+      "implementationFiles": [
+        "native/java/TraceLauncher.java",
+        "native/java/TraceFixture.java",
+        "public/native-replay.js"
+      ],
+      "tests": [
+        "tests/test_java_trace.py",
+        "tests/native_replay_browser.py"
+      ]
     },
     {
       "id": "C-01",
@@ -2877,6 +2915,12 @@
       "unit": "76 Python, 25 Node passed",
       "browser": "3 Chromium suites passed, CI 47191489544; receipts 15768636773, screenshots 15768661964",
       "release": "NO-GO; Vercel deployment quota"
+    },
+    {
+      "revision": "276bcb0df134895179f111e1e23537b6db0094dd",
+      "unit": "80 Python and 26 Node passed",
+      "browser": "All three Chromium test steps passed, CI 47194547540; browser artifact 15769386806",
+      "release": "NO-GO; quota and native service"
     }
   ]
 }

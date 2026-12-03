@@ -1,2 +1,2 @@
-# Verified baseline
-b918ccccd8eed240dbc9be8bc692b008f2df8e2f: 76 Python, 25 Node, three browser suites passed, CI 47191489544. Latest candidate adds documented input transcript, in-page lesson replay, embed editor link, share length warning and recoverable syntax errors. Source-guide-derived contracts use original programs, not direct live-source comparison. CI pending. Deployment quota remains blocked.
+# Verification
+276bcb0df134895179f111e1e23537b6db0094dd: 80 Python and 26 Node passed; all three Chromium test steps succeeded (CI 47194547540). Source-documented behavioral contracts, native Node comparisons and actual fixture traces; no live source differential or visual parity acceptance. Current Java candidate captures per-event output and static class state; new exact-revision CI required. Vercel quota remains blocked.

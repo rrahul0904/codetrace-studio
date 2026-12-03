@@ -19,11 +19,12 @@ function validate(doc){
   const frameIds=new Set();
   for(const f of s.frames){requireThat(record(f)&&id(f.id,'f')&&!frameIds.has(f.id)&&str(f.name,500)&&record(f.vars)&&Object.keys(f.vars).length<=80,'Invalid frame');frameIds.add(f.id);}
   if(java){
+   if(s.stdoutComplete===true)requireThat(str(s.stdout,10000),'Invalid step output.');
    requireThat(record(s.heap)&&Object.keys(s.heap).length<=150&&record(s.cells)&&Object.keys(s.cells).length===0&&Array.isArray(s.references)&&s.references.length<=12000,'Invalid Java graph.');
    const objects=new Set(Object.keys(s.heap));const all=new Set([...frameIds,...objects]);
    function value(v,depth=0){requireThat(depth<=3,'Nested value limit');if(str(v,1000)||v===null||typeof v==='number'||typeof v==='boolean')return;if(Array.isArray(v)){requireThat(v.length<=2,'Invalid object field');v.forEach(x=>value(x,depth+1));return;}requireThat(record(v)&&Object.keys(v).length===1&&objects.has(v.ref),'Invalid Java reference value.');}
    for(const f of s.frames)for(const v of Object.values(f.vars))value(v);
-   for(const [k,o] of Object.entries(s.heap)){requireThat(id(k,'o')&&record(o)&&['array','instance'].includes(o.type)&&str(o.name,500)&&integer(o.length,0,100000000)&&Array.isArray(o.items)&&o.items.length<=40,'Invalid object.');o.items.forEach(x=>value(x));}
+   for(const [k,o] of Object.entries(s.heap)){requireThat(id(k,'o')&&record(o)&&['array','instance','class'].includes(o.type)&&str(o.name,500)&&integer(o.length,0,100000000)&&Array.isArray(o.items)&&o.items.length<=40,'Invalid object.');o.items.forEach(x=>value(x));if(o.classRef!==undefined)value(o.classRef);if(o.baseRefs!==undefined){requireThat(Array.isArray(o.baseRefs)&&o.baseRefs.length<=20,'Invalid bases.');o.baseRefs.forEach(x=>value(x));}}
    for(const e of s.references)requireThat(record(e)&&all.has(e.source)&&all.has(e.target)&&str(e.label,500)&&['caller','reference'].includes(e.kind),'Invalid graph edge.');
   }else{
    requireThat(s.initializationKnown===false&&s.stdoutComplete===false&&Array.isArray(s.addressRelations)&&s.addressRelations.length<=4000,'Unsupported native validity model.');
@@ -42,6 +43,8 @@ function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefine
 function display(v){if(record(v)&&v.ref)return '→ '+v.ref;if(Array.isArray(v))return v.map(display).join(': ');return String(v);}
 function render(){
  const s=trace.steps[index],java=trace.language==='java';
+ const hasStepOutput=java&&s.stdoutComplete===true;
+ $('native-output-label').textContent=hasStepOutput?'Output at this step':'Final process output (not synchronized)';$('native-output').textContent=(hasStepOutput?s.stdout:trace.stdout)+(trace.error?'\nRecorded error: '+trace.error:'');
  $('native-position').textContent='Step '+(index+1)+' / '+trace.steps.length+' · line '+s.line;
  $('native-step').value=index;$('native-first').disabled=$('native-prev').disabled=index===0;$('native-next').disabled=$('native-last').disabled=index===trace.steps.length-1;
  $('native-source').replaceChildren();const src=trace.fixture?.source;

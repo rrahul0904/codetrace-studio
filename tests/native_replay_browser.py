@@ -9,14 +9,22 @@ try:
  with sync_playwright() as p:
   browser=p.chromium.launch();page=browser.new_page();page.goto(url)
   traces=ROOT/'artifacts/native-traces'
-  for lesson,output in [('java-array','9'),('java-method','24'),('java-object','3'),('c-pointer','9'),('c-array','18'),('c-struct','15'),('cpp-reference','15')]:
+  for lesson,output in [('java-array','9'),('java-method','24'),('java-object','3'),('java-static','2'),('c-pointer','9'),('c-array','18'),('c-struct','15'),('cpp-reference','15')]:
    file=traces/(lesson+'.json');assert file.is_file(),file
    receipt=json.loads(file.read_text());assert receipt['error'] is None
    page.locator('#trace-file').set_input_files(str(file))
    expect(page.locator('#trace-status')).to_contain_text('Recorded trace loaded')
-   expect(page.locator('#native-output')).to_contain_text(output)
+   if lesson.startswith('java-'):
+    expect(page.locator('#native-output')).to_have_text('')
+    expect(page.locator('#native-output-label')).to_have_text('Output at this step')
+   else:expect(page.locator('#native-output')).to_contain_text(output)
    expect(page.locator('#native-source')).to_contain_text(receipt['fixture']['source'].splitlines()[0])
    page.locator('#native-last').click();expect(page.locator('#native-next')).to_be_disabled()
+   expect(page.locator('#native-output')).to_contain_text(output)
+   if lesson=='java-static':
+    expect(page.locator('#native-output')).to_have_text('1'+chr(10)+'3'+chr(10)+'2'+chr(10))
+    assert page.locator('#native-svg [data-label="base 0"]').count()>0
+    expect(page.locator('#native-svg')).to_contain_text('created')
    if lesson=='java-array':
     assert page.locator('#native-svg [data-node]').count()>0
     expect(page.locator('#native-java-graph')).to_be_visible()

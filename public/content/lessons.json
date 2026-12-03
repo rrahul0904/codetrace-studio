@@ -547,6 +547,19 @@
       "answer": "var belongs to the enclosing function or global scope and is initialized to undefined before execution. let belongs to the block. Replacing the first var with let makes the first read fail because it occurs before initialization.",
       "executable": true,
       "author": "CodeTrace Studio"
+    },
+    {
+      "id": "java-static",
+      "language": "java",
+      "title": "Track registered shipments",
+      "level": "Intermediate",
+      "concept": "Static fields, inherited members and output during execution",
+      "code": "class Main {\n    static class Shipment {\n        static int created = 0;\n        int id;\n        Shipment() { id = ++created; }\n        int priority() { return 1; }\n    }\n    static class Urgent extends Shipment {\n        Urgent() { super(); }\n        int priority() { return super.priority() + 2; }\n    }\n    public static void main(String[] args) {\n        Shipment first = new Shipment();\n        System.out.println(first.id);\n        Shipment second = new Urgent();\n        System.out.println(second.priority());\n        System.out.println(Shipment.created);\n    }\n}",
+      "expectedStdout": "1\n3\n2\n",
+      "question": "Which field is shared across both instances, and when does each printed line appear?",
+      "answer": "created belongs to Shipment itself and increments for both constructor calls. id belongs to each instance. Urgent overrides priority while retaining its superclass's fields. At the first print only the ordinary shipment exists; the second and third lines appear later. The recorded trace distinguishes the class object, inherited instance state and actual stdout prefix.",
+      "executable": false,
+      "author": "CodeTrace Studio"
     }
   ]
 }
