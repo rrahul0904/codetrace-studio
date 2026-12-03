@@ -34,6 +34,17 @@ try:
   expect(page.locator('#status')).to_contain_text('Recorded',timeout=15000)
   page.locator('#last').click()
   expect(page.locator('#stdout')).to_have_text('60'+chr(10))
+  page.locator('#edit-code').click()
+  page.locator('#source').fill('class Base { constructor(n){this.n=n;} } class Child extends Base { read(){return this.n;} } const item=new Child(8); const map=new Map([[item,2]]); const set=new Set([item,item]); console.log(item.read(),map.get(item),set.size);')
+  page.locator('#run').click()
+  expect(page.locator('#status')).to_contain_text('Recorded',timeout=15000)
+  page.locator('#last').click()
+  expect(page.locator('#stdout')).to_have_text('8 2 1'+chr(10))
+  expect(page.locator('#memory-graph')).to_contain_text('Child instance')
+  expect(page.locator('#memory-graph')).to_contain_text('Map')
+  expect(page.locator('#memory-graph')).to_contain_text('Set')
+  assert page.locator('#memory-graph [data-label="class"]').count()>0
+  assert page.locator('#memory-graph [data-label="base 0"]').count()>0
   page.screenshot(path='js-browser.png')
   page.goto(url+'iframe-embed.html#code=console.log%282%2B3%29&py=js&curInstr=999')
   expect(page.locator('#stdout')).to_have_text('5'+chr(10),timeout=15000)

@@ -6,7 +6,7 @@ class ShippingTree(unittest.TestCase):
   self.assertFalse((ROOT/'public'/'examples'/'upstream').exists())
  def test_no_brand_leakage(self):
   # Compare normalized fingerprints rather than storing prohibited identifying terms.
-  forbidden=set()
+  forbidden={'a41d5e09048bd21b5e8c633db40388698d4119f6244f07e004eda292ba2fa0ea','e6cbef343ee8accb00f9c2af554cd4223eee9e9ad37cf065f54b463f69e3b664','38241d3e592a8898212bad88f046ceafa6eebb492ad21fa76851510ed2de7055','e9a76ac2820dd5dc2566bf39fd7fe78056cf579854769480d8abec76fbcf4aea'}
   # Fingerprints injected by private review policy at build time if configured.
   import os
   forbidden.update(x for x in os.environ.get('CT_FORBIDDEN_SHA256','').split(',') if x)

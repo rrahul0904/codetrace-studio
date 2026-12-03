@@ -1,2 +1,2 @@
 # Regression
-Previous branded revision browser failed at a stale role selector; corrected. Candidate d4b2f8a7: Python suite passed (63 tests, one identifier-policy skip); Node suite 11/12 passed. Function calls via array indices failed with Unsupported method 0. Corrected array-member invocation; exact-revision rerun required. No acceptance claimed.
+Baseline 2cd75275826269b4656871649a0350acdb7814a8: both CI jobs passed; Python 62 pass, one policy skip, Node 12/12, two Chromium suites. Candidate extends JS var, classes, inheritance, Map/Set and template literals; new differential and browser checks required. No independent live acceptance.
