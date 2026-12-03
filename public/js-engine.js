@@ -106,7 +106,7 @@ function runTrace(code,parser,options={}){
  }
  function method(o,k,args,node){
   if(o===CONSOLE&&k==='log'){const s=args.map(v=>print(v)).join(' ')+'\n';if(stdout.length+s.length>10000)throw new Limit('Output limit');stdout+=s;return undefined;}
-  if(Array.isArray(o)){switch(k){case 'push':if(o.length+args.length>500)throw new Limit('Array limit');return o.push(...args);case 'pop':return o.pop();case 'slice':return o.slice(...args.map(guard));case 'map':return o.map((v,i)=>invoke(args[0],[v,i,o],node));case 'filter':return o.filter((v,i)=>!!invoke(args[0],[v,i,o],node));case 'forEach':o.forEach((v,i)=>invoke(args[0],[v,i,o],node));return undefined;}}
+  if(Array.isArray(o)){const i=index(k);if(i>=0)return invoke(read(o,k),args,node);switch(k){case 'push':if(o.length+args.length>500)throw new Limit('Array limit');return o.push(...args);case 'pop':return o.pop();case 'slice':return o.slice(...args.map(guard));case 'map':return o.map((v,i)=>invoke(args[0],[v,i,o],node));case 'filter':return o.filter((v,i)=>!!invoke(args[0],[v,i,o],node));case 'forEach':o.forEach((v,i)=>invoke(args[0],[v,i,o],node));return undefined;}}
   if(o instanceof Record)return invoke(read(o,k),args,node);throw new TypeError('Unsupported method '+k);
  }
  function expr(n,e){tick();switch(n.type){
