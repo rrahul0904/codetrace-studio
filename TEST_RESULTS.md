@@ -1,2 +1,2 @@
-# Baseline test receipt
-Revision 84bd4f7decb6b97564c35419313471aa506a12eb: 63 Python and 3 graph tests passed; browser failed at stale accessible name in Python guide. New revision tests pending. Exact CI results authoritative. Historical compatibility failed separately and is not a shipping dependency.
+# Verified baseline
+367f42dea4222b9ee98fdf63cca46399b0d00ca4: CI 47189547015 both jobs passed, 63 Python tests, 20 Node tests, branding fingerprint check, Python and JS Chromium. New native JDI fixture test execution pending at commit. Independent remote browser verification remains unverified.

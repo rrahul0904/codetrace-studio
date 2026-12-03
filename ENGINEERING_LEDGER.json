@@ -851,13 +851,20 @@
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Java 25 toolchain in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "UNVERIFIED_AT_NEW_REVISION",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Actual JDI fixture debugger implementation; no hosted runtime",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
+      "implementationFiles": [
+        "native/java/TraceFixture.java",
+        "scripts/java_trace_fixture.py"
+      ],
+      "tests": [
+        "tests/test_java_trace.py"
+      ]
     },
     {
       "id": "JAVA-02",
@@ -870,13 +877,20 @@
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate JVM frame/locals in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "UNVERIFIED_AT_NEW_REVISION",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Actual JDI fixture debugger implementation; no hosted runtime",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
+      "implementationFiles": [
+        "native/java/TraceFixture.java",
+        "scripts/java_trace_fixture.py"
+      ],
+      "tests": [
+        "tests/test_java_trace.py"
+      ]
     },
     {
       "id": "JAVA-03",
@@ -889,13 +903,20 @@
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Constructors and static initializers in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "UNVERIFIED_AT_NEW_REVISION",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Actual JDI fixture debugger implementation; no hosted runtime",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
+      "implementationFiles": [
+        "native/java/TraceFixture.java",
+        "scripts/java_trace_fixture.py"
+      ],
+      "tests": [
+        "tests/test_java_trace.py"
+      ]
     },
     {
       "id": "JAVA-04",
@@ -908,13 +929,20 @@
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Objects and inheritance in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "UNVERIFIED_AT_NEW_REVISION",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Actual JDI fixture debugger implementation; no hosted runtime",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
+      "implementationFiles": [
+        "native/java/TraceFixture.java",
+        "scripts/java_trace_fixture.py"
+      ],
+      "tests": [
+        "tests/test_java_trace.py"
+      ]
     },
     {
       "id": "JAVA-05",
@@ -927,13 +955,20 @@
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Arrays and 2D grids in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "UNVERIFIED_AT_NEW_REVISION",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Actual JDI fixture debugger implementation; no hosted runtime",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
+      "implementationFiles": [
+        "native/java/TraceFixture.java",
+        "scripts/java_trace_fixture.py"
+      ],
+      "tests": [
+        "tests/test_java_trace.py"
+      ]
     },
     {
       "id": "JAVA-06",
@@ -1727,9 +1762,9 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_BASELINE_PASS_CURRENT_UNVERIFIED",
+      "testStatus": "PRIOR_REVISION_AUTOMATED_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Prior revision 2cd75275: Node differential and Chromium baseline; current candidate requires new tests",
+      "evidence": "367f42de: CI 47189547015 both jobs passed, 20 Node tests; current native-only candidate rerun pending",
       "blockers": "",
       "nextAction": "Run exact-revision tests and close remaining scope",
       "implementationFiles": [
@@ -1756,9 +1791,9 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_BASELINE_PASS_CURRENT_UNVERIFIED",
+      "testStatus": "PRIOR_REVISION_AUTOMATED_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Prior revision 2cd75275: Node differential and Chromium baseline; current candidate requires new tests",
+      "evidence": "367f42de: CI 47189547015 both jobs passed, 20 Node tests; current native-only candidate rerun pending",
       "blockers": "",
       "nextAction": "Verify differential fixtures and browser; close unsupported forms and independent parity",
       "implementationFiles": [
@@ -1785,9 +1820,9 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_BASELINE_PASS_CURRENT_UNVERIFIED",
+      "testStatus": "PRIOR_REVISION_AUTOMATED_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Prior revision 2cd75275: Node differential and Chromium baseline; current candidate requires new tests",
+      "evidence": "367f42de: CI 47189547015 both jobs passed, 20 Node tests; current native-only candidate rerun pending",
       "blockers": "",
       "nextAction": "Run exact-revision tests and close remaining scope",
       "implementationFiles": [
@@ -1814,9 +1849,9 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_BASELINE_PASS_CURRENT_UNVERIFIED",
+      "testStatus": "PRIOR_REVISION_AUTOMATED_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Prior revision 2cd75275: Node differential and Chromium baseline; current candidate requires new tests",
+      "evidence": "367f42de: CI 47189547015 both jobs passed, 20 Node tests; current native-only candidate rerun pending",
       "blockers": "",
       "nextAction": "Verify differential fixtures and browser; close unsupported forms and independent parity",
       "implementationFiles": [
@@ -1843,9 +1878,9 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_BASELINE_PASS_CURRENT_UNVERIFIED",
+      "testStatus": "PRIOR_REVISION_AUTOMATED_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Prior revision 2cd75275: Node differential and Chromium baseline; current candidate requires new tests",
+      "evidence": "367f42de: CI 47189547015 both jobs passed, 20 Node tests; current native-only candidate rerun pending",
       "blockers": "",
       "nextAction": "Verify differential fixtures and browser; close unsupported forms and independent parity",
       "implementationFiles": [
@@ -1872,9 +1907,9 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_BASELINE_PASS_CURRENT_UNVERIFIED",
+      "testStatus": "PRIOR_REVISION_AUTOMATED_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Prior revision 2cd75275: Node differential and Chromium baseline; current candidate requires new tests",
+      "evidence": "367f42de: CI 47189547015 both jobs passed, 20 Node tests; current native-only candidate rerun pending",
       "blockers": "",
       "nextAction": "Verify differential fixtures and browser; close unsupported forms and independent parity",
       "implementationFiles": [
@@ -1901,9 +1936,9 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_BASELINE_PASS_CURRENT_UNVERIFIED",
+      "testStatus": "PRIOR_REVISION_AUTOMATED_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Prior revision 2cd75275: Node differential and Chromium baseline; current candidate requires new tests",
+      "evidence": "367f42de: CI 47189547015 both jobs passed, 20 Node tests; current native-only candidate rerun pending",
       "blockers": "",
       "nextAction": "Run exact-revision tests and close remaining scope",
       "implementationFiles": [
@@ -1930,9 +1965,9 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_BASELINE_PASS_CURRENT_UNVERIFIED",
+      "testStatus": "PRIOR_REVISION_AUTOMATED_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Prior revision 2cd75275: Node differential and Chromium baseline; current candidate requires new tests",
+      "evidence": "367f42de: CI 47189547015 both jobs passed, 20 Node tests; current native-only candidate rerun pending",
       "blockers": "",
       "nextAction": "Run exact-revision tests and close remaining scope",
       "implementationFiles": [
@@ -1959,9 +1994,9 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_BASELINE_PASS_CURRENT_UNVERIFIED",
+      "testStatus": "PRIOR_REVISION_AUTOMATED_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Prior revision 2cd75275: Node differential and Chromium baseline; current candidate requires new tests",
+      "evidence": "367f42de: CI 47189547015 both jobs passed, 20 Node tests; current native-only candidate rerun pending",
       "blockers": "",
       "nextAction": "Run exact-revision tests and close remaining scope",
       "implementationFiles": [
@@ -1988,9 +2023,9 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_BASELINE_PASS_CURRENT_UNVERIFIED",
+      "testStatus": "PRIOR_REVISION_AUTOMATED_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Prior revision 2cd75275: Node differential and Chromium baseline; current candidate requires new tests",
+      "evidence": "367f42de: CI 47189547015 both jobs passed, 20 Node tests; current native-only candidate rerun pending",
       "blockers": "",
       "nextAction": "Run exact-revision tests and close remaining scope",
       "implementationFiles": [
@@ -2017,9 +2052,9 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_BASELINE_PASS_CURRENT_UNVERIFIED",
+      "testStatus": "PRIOR_REVISION_AUTOMATED_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Prior revision 2cd75275: Node differential and Chromium baseline; current candidate requires new tests",
+      "evidence": "367f42de: CI 47189547015 both jobs passed, 20 Node tests; current native-only candidate rerun pending",
       "blockers": "",
       "nextAction": "Run exact-revision tests and close remaining scope",
       "implementationFiles": [
@@ -2046,9 +2081,9 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_BASELINE_PASS_CURRENT_UNVERIFIED",
+      "testStatus": "PRIOR_REVISION_AUTOMATED_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Prior revision 2cd75275: Node differential and Chromium baseline; current candidate requires new tests",
+      "evidence": "367f42de: CI 47189547015 both jobs passed, 20 Node tests; current native-only candidate rerun pending",
       "blockers": "",
       "nextAction": "Run exact-revision tests and close remaining scope",
       "implementationFiles": [
@@ -2628,6 +2663,12 @@
       "revision": "2cd75275826269b4656871649a0350acdb7814a8",
       "unit": "62 passed, 1 policy skip; Node 12/12",
       "browser": "Both Chromium suites passed; artifacts 15751658612",
+      "release": "NO-GO"
+    },
+    {
+      "revision": "367f42dea4222b9ee98fdf63cca46399b0d00ca4",
+      "unit": "63 Python, 20 Node passed",
+      "browser": "Both Chromium jobs passed",
       "release": "NO-GO"
     }
   ]
