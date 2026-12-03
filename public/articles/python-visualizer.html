@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python learning guide | CodeTrace Studio</title><link rel="stylesheet" href="/site.css"></head><body><header class="site-nav"><a class="brand" href="/">CodeTrace Studio</a><nav aria-label="Languages"><a href="/python-compiler.html">Python</a><a href="/java.html">Java</a><a href="/c.html">C</a><a href="/cpp.html">C++</a><a href="/javascript.html">JavaScript</a></nav><nav aria-label="Resources"><a href="/guides.html">Guides</a><a href="/teacher.html">Teachers</a><a href="/docs.html">Docs</a></nav></header><main class="page"><h1>Python through execution diagrams</h1><p>Eight original examples. Run the code, inspect the trace, and predict the next state.</p><article class="example"><h2>Variables and iteration</h2><p>Watch the total change during each iteration.</p><pre>total = 0
+for n in [4, 7, 2]:
+    total += n
+print(total)</pre><a class="action" href="/visualize.html#code=total%20%3D%200%0Afor%20n%20in%20%5B4%2C%207%2C%202%5D%3A%0A%20%20%20%20total%20%2B%3D%20n%0Aprint(total)&amp;mode=display&amp;py=311">Visualize example</a> <a href="/visualize.html#code=total%20%3D%200%0Afor%20n%20in%20%5B4%2C%207%2C%202%5D%3A%0A%20%20%20%20total%20%2B%3D%20n%0Aprint(total)&amp;mode=edit&amp;py=311">Edit code</a></article><article class="example"><h2>Aliasing and mutation</h2><p>Two names can refer to one list. Follow their arrows.</p><pre>scores = [10, 20]
+backup = scores
+backup.append(30)
+print(scores)</pre><a class="action" href="/visualize.html#code=scores%20%3D%20%5B10%2C%2020%5D%0Abackup%20%3D%20scores%0Abackup.append(30)%0Aprint(scores)&amp;mode=display&amp;py=311">Visualize example</a> <a href="/visualize.html#code=scores%20%3D%20%5B10%2C%2020%5D%0Abackup%20%3D%20scores%0Abackup.append(30)%0Aprint(scores)&amp;mode=edit&amp;py=311">Edit code</a></article><article class="example"><h2>Recursive calls</h2><p>Each invocation has its own local parameter.</p><pre>def factorial(n):
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
+print(factorial(4))</pre><a class="action" href="/visualize.html#code=def%20factorial(n)%3A%0A%20%20%20%20if%20n%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20return%201%0A%20%20%20%20return%20n%20*%20factorial(n%20-%201)%0Aprint(factorial(4))&amp;mode=display&amp;py=311">Visualize example</a> <a href="/visualize.html#code=def%20factorial(n)%3A%0A%20%20%20%20if%20n%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20return%201%0A%20%20%20%20return%20n%20*%20factorial(n%20-%201)%0Aprint(factorial(4))&amp;mode=edit&amp;py=311">Edit code</a></article><article class="example"><h2>Instances and fields</h2><p>Inspect the shared instance as a method updates its field.</p><pre>class Meter:
+    def __init__(self, value):
+        self.value = value
+    def increase(self):
+        self.value += 1
+m = Meter(2)
+other = m
+m.increase()
+print(other.value)</pre><a class="action" href="/visualize.html#code=class%20Meter%3A%0A%20%20%20%20def%20__init__(self%2C%20value)%3A%0A%20%20%20%20%20%20%20%20self.value%20%3D%20value%0A%20%20%20%20def%20increase(self)%3A%0A%20%20%20%20%20%20%20%20self.value%20%2B%3D%201%0Am%20%3D%20Meter(2)%0Aother%20%3D%20m%0Am.increase()%0Aprint(other.value)&amp;mode=display&amp;py=311">Visualize example</a> <a href="/visualize.html#code=class%20Meter%3A%0A%20%20%20%20def%20__init__(self%2C%20value)%3A%0A%20%20%20%20%20%20%20%20self.value%20%3D%20value%0A%20%20%20%20def%20increase(self)%3A%0A%20%20%20%20%20%20%20%20self.value%20%2B%3D%201%0Am%20%3D%20Meter(2)%0Aother%20%3D%20m%0Am.increase()%0Aprint(other.value)&amp;mode=edit&amp;py=311">Edit code</a></article><article class="example"><h2>Closures</h2><p>A returned function can retain a captured variable.</p><pre>def factory():
+    n = 0
+    def tick():
+        nonlocal n
+        n += 1
+        return n
+    return tick
+step = factory()
+print(step(), step())</pre><a class="action" href="/visualize.html#code=def%20factory()%3A%0A%20%20%20%20n%20%3D%200%0A%20%20%20%20def%20tick()%3A%0A%20%20%20%20%20%20%20%20nonlocal%20n%0A%20%20%20%20%20%20%20%20n%20%2B%3D%201%0A%20%20%20%20%20%20%20%20return%20n%0A%20%20%20%20return%20tick%0Astep%20%3D%20factory()%0Aprint(step()%2C%20step())&amp;mode=display&amp;py=311">Visualize example</a> <a href="/visualize.html#code=def%20factory()%3A%0A%20%20%20%20n%20%3D%200%0A%20%20%20%20def%20tick()%3A%0A%20%20%20%20%20%20%20%20nonlocal%20n%0A%20%20%20%20%20%20%20%20n%20%2B%3D%201%0A%20%20%20%20%20%20%20%20return%20n%0A%20%20%20%20return%20tick%0Astep%20%3D%20factory()%0Aprint(step()%2C%20step())&amp;mode=edit&amp;py=311">Edit code</a></article><article class="example"><h2>Generators</h2><p>Observe the value produced at each yield.</p><pre>def powers():
+    for n in range(4):
+        yield n * n
+for value in powers():
+    print(value)</pre><a class="action" href="/visualize.html#code=def%20powers()%3A%0A%20%20%20%20for%20n%20in%20range(4)%3A%0A%20%20%20%20%20%20%20%20yield%20n%20*%20n%0Afor%20value%20in%20powers()%3A%0A%20%20%20%20print(value)&amp;mode=display&amp;py=311">Visualize example</a> <a href="/visualize.html#code=def%20powers()%3A%0A%20%20%20%20for%20n%20in%20range(4)%3A%0A%20%20%20%20%20%20%20%20yield%20n%20*%20n%0Afor%20value%20in%20powers()%3A%0A%20%20%20%20print(value)&amp;mode=edit&amp;py=311">Edit code</a></article><article class="example"><h2>Exception handling</h2><p>Observe the exception and the handler.</p><pre>try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print('Cannot divide by zero')</pre><a class="action" href="/visualize.html#code=try%3A%0A%20%20%20%20result%20%3D%2010%20%2F%200%0Aexcept%20ZeroDivisionError%3A%0A%20%20%20%20print('Cannot%20divide%20by%20zero')&amp;mode=display&amp;py=311">Visualize example</a> <a href="/visualize.html#code=try%3A%0A%20%20%20%20result%20%3D%2010%20%2F%200%0Aexcept%20ZeroDivisionError%3A%0A%20%20%20%20print('Cannot%20divide%20by%20zero')&amp;mode=edit&amp;py=311">Edit code</a></article><article class="example"><h2>Nested references</h2><p>Two positions can point to the same inner list.</p><pre>row = [1, 2]
+board = [row, row]
+row.append(3)
+print(board)</pre><a class="action" href="/visualize.html#code=row%20%3D%20%5B1%2C%202%5D%0Aboard%20%3D%20%5Brow%2C%20row%5D%0Arow.append(3)%0Aprint(board)&amp;mode=display&amp;py=311">Visualize example</a> <a href="/visualize.html#code=row%20%3D%20%5B1%2C%202%5D%0Aboard%20%3D%20%5Brow%2C%20row%5D%0Arow.append(3)%0Aprint(board)&amp;mode=edit&amp;py=311">Edit code</a></article></main><footer><b>CodeTrace Studio</b><p>Independent educational visualizer. Not affiliated with Python Tutor.</p><a href="/guides.html">Guides</a> · <a href="/docs.html">Documentation</a> · <a href="/teacher.html">Teaching</a></footer></body></html>
