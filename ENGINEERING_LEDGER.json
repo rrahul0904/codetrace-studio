@@ -445,18 +445,27 @@
       "feature": "Nested/inline representation",
       "priority": "P0",
       "screenId": "SCR-02",
-      "expectedBehavior": "Nested/inline representation",
+      "expectedBehavior": "Choose nested inline visualization or pointer-based visualization for nested structures.",
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Existing product and exact-revision verification",
       "acceptanceCriteria": "Demonstrate Nested/inline representation in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
-      "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
+      "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required",
+      "evidence": "Nested view derived from real snapshots, shared identities and cycles; exact visual comparison unavailable.",
       "blockers": "",
-      "nextAction": "Run exact-revision tests and close remaining scope"
+      "nextAction": "Verify CI; compare source rendering and options in interactive session",
+      "implementationFiles": [
+        "public/graph.js",
+        "public/app.js",
+        "public/visualizer.css"
+      ],
+      "tests": [
+        "tests/graph.test.cjs",
+        "tests/js_browser.py"
+      ]
     },
     {
       "id": "CORE-23",
@@ -1905,7 +1914,7 @@
       "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "PRIOR_REVISION_AUTOMATED_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "367f42de: CI 47189547015 both jobs passed, 20 Node tests; current native-only candidate rerun pending",
+      "evidence": "Original JavaScript guide extended to documented topics: type coercion, frames, copies, parameter mutation, collections, classes, dispatch, recursion, callbacks, hoisting. All examples compared against Node in CI; new candidate unverified.",
       "blockers": "",
       "nextAction": "Run exact-revision tests and close remaining scope",
       "implementationFiles": [
@@ -1916,7 +1925,8 @@
       ],
       "tests": [
         "tests/js-engine.test.cjs",
-        "tests/js_browser.py"
+        "tests/js_browser.py",
+        "tests/test_original_curriculum.py"
       ]
     },
     {
@@ -2676,7 +2686,7 @@
       "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "New implementation in current candidate; full parity not accepted.",
+      "evidence": "Original JavaScript guide extended to documented topics: type coercion, frames, copies, parameter mutation, collections, classes, dispatch, recursion, callbacks, hoisting. All examples compared against Node in CI; new candidate unverified.",
       "blockers": "",
       "nextAction": "Run exact-revision CI and independent source comparison",
       "sourceObservation": "Public teaching and link guide descriptions, 2026-12-03; interactive source session unavailable; original fixtures independently specified",
@@ -2689,7 +2699,9 @@
       "tests": [
         "tests/browser_smoke.py",
         "tests/js_browser.py",
-        "tests/test_documented_contracts.py"
+        "tests/test_documented_contracts.py",
+        "tests/js-engine.test.cjs",
+        "tests/test_original_curriculum.py"
       ]
     },
     {

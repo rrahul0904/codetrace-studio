@@ -82,5 +82,19 @@ function matrices(step){
  }
  return result;
 }
-const api={slots,layout,detailedLayout,draw,matrices};if(typeof module==='object'&&module.exports)module.exports=api;else root.TraceGraph=api;
+function nestedSnapshot(step){
+ const heap=step?.heap||{},expanded=new Set();let remaining=450;
+ function visit(v,path,depth){
+  if(--remaining<0)return {kind:'limit',value:'Display limit reached'};
+  if(!v||typeof v!=='object'||!v.ref)return {kind:'value',value:display(v)};
+  const id=v.ref,o=heap[id];if(!o)return {kind:'unavailable',id};
+  if(path.has(id))return {kind:'cycle',id};
+  if(expanded.has(id))return {kind:'alias',id};
+  if(depth>=5)return {kind:'depth',id};
+  expanded.add(id);const next=new Set(path);next.add(id);
+  return {kind:'object',id,type:o.type,name:o.name||'',truncated:!!o.truncated,members:objectRows(o).slice(0,80).map(r=>({label:r.label,node:visit(r.value,next,depth+1)}))};
+ }
+ return (step?.frames||[]).map(f=>({id:f.id,name:f.name,variables:Object.entries(f.vars||{}).map(([label,v])=>({label,node:visit(v,new Set(),0)}))}));
+}
+const api={slots,layout,detailedLayout,draw,matrices,nestedSnapshot};if(typeof module==='object'&&module.exports)module.exports=api;else root.TraceGraph=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
