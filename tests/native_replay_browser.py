@@ -9,7 +9,7 @@ try:
  with sync_playwright() as p:
   browser=p.chromium.launch();page=browser.new_page();page.goto(url)
   traces=ROOT/'artifacts/native-traces'
-  for lesson,output in [('java-array','9'),('java-method','24'),('java-object','3'),('java-static','2'),('c-pointer','9'),('c-array','18'),('c-struct','15'),('cpp-reference','15')]:
+  for lesson,output in [('java-array','9'),('java-method','24'),('java-object','3'),('java-static','2'),('java-collections','5'),('java-values','true'),('c-pointer','9'),('c-array','18'),('c-struct','15'),('cpp-reference','15')]:
    file=traces/(lesson+'.json');assert file.is_file(),file
    receipt=json.loads(file.read_text());assert receipt['error'] is None
    page.locator('#trace-file').set_input_files(str(file))
@@ -25,6 +25,21 @@ try:
     expect(page.locator('#native-output')).to_have_text('1'+chr(10)+'3'+chr(10)+'2'+chr(10))
     assert page.locator('#native-svg [data-label="base 0"]').count()>0
     expect(page.locator('#native-svg')).to_contain_text('created')
+   if lesson=='java-collections':
+    expect(page.locator('#native-svg')).to_contain_text('java.util.LinkedHashMap')
+    expect(page.locator('#native-svg')).to_contain_text('[boxed 5]')
+   if lesson=='java-values':
+    rows=page.locator('#java-grid-view tbody tr')
+    expect(rows).to_have_count(3)
+    assert rows.nth(0).get_attribute('data-row-identity')==rows.nth(1).get_attribute('data-row-identity')
+    expect(rows.nth(1).locator('td').first).to_have_text('9')
+    expect(rows.nth(2).locator('td').last).to_have_text('—')
+    page.locator('#java-grids').uncheck();expect(page.locator('#java-grid-view')).not_to_be_visible()
+    page.locator('#java-grids').check()
+    page.locator('#java-boxes').check()
+    expect(page.locator('#native-svg')).to_contain_text('java.lang.Integer')
+    expect(page.locator('#native-svg')).to_contain_text('java.lang.String')
+    page.locator('#java-boxes').uncheck()
    if lesson=='java-array':
     assert page.locator('#native-svg [data-node]').count()>0
     expect(page.locator('#native-java-graph')).to_be_visible()
@@ -40,5 +55,5 @@ try:
   page.locator('#trace-file').set_input_files(str(traces/'c-pointer.json'));expect(page.locator('#trace-status')).to_contain_text('Recorded trace loaded')
   page.locator('#native-last').click();page.screenshot(path='native-replay.png')
   page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-  browser.close();print('Native replay: seven actual debugger receipts, controls, invalid input and mobile passed.')
+  browser.close();print('Native replay: ten actual debugger receipts, controls, invalid input and mobile passed.')
 finally:server.shutdown()

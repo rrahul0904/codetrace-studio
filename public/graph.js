@@ -27,7 +27,7 @@ function summary(node){
 function display(v){return v&&typeof v==='object'&&v.ref?'→ '+v.ref:Array.isArray(v)?v.map(display).join(': '):String(v);}
 function svg(name,attrs,text){const e=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
 function objectRows(o){
- const pairs=['dict','class','instance','function','generator','map'].includes(o.type);
+ const pairs=['dict','class','instance','function','generator','map','boxed','string'].includes(o.type);
  const rows=(o.items||[]).flatMap((v,i)=>pairs&&Array.isArray(v)?(v[0]&&typeof v[0]==='object'&&v[0].ref?[{label:'key '+i,value:v[0],edge:String(i)+'.0'},{label:'value '+i,value:v[1],edge:String(i)+'.1'}]:[{label:display(v[0]),value:v[1],edge:String(i)+'.1'}]):[{label:String(i),value:v,edge:String(i)}]);
  if(o.classRef)rows.push({label:'class',value:o.classRef,edge:'class'});
  for(const [i,v] of (o.baseRefs||[]).entries())rows.push({label:'base '+i,value:v,edge:'base '+i});

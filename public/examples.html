@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Example library | CodeTrace Studio</title><link rel="icon" href="/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css"></head><body><header class="site-nav"><a class="brand" href="/" aria-label="CodeTrace Studio home"><span class="brand-mark" aria-hidden="true">CT<span>·</span></span><span>CodeTrace <strong>Studio</strong></span></a><nav aria-label="Languages"><a href="/python-compiler.html">Python</a><a href="/javascript.html">JavaScript</a><a href="/java.html">Java</a><a href="/c.html">C</a><a href="/cpp.html">C++</a></nav><nav aria-label="Resources"><a href="/examples.html">Examples</a><a href="/guides.html">Guides</a><a href="/teacher.html">Educators</a><a href="/docs.html">Docs</a></nav></header><main class="page"><div class="eyebrow">CodeTrace curriculum</div><h1>Example library</h1><p>32 original learning programs across five languages. Every lesson includes a prediction question and an explanation. Python and JavaScript lessons are runnable; Java, C and C++ are study-only.</p><div class="filter-bar"><label>Search lessons<input id="lesson-search" type="search" placeholder="e.g. recursion"></label><label>Language<select id="lesson-language"><option value="">All languages</option><option value="python">Python</option><option value="javascript">JavaScript</option><option value="java">Java</option><option value="c">C</option><option value="cpp">C++</option></select></label><label>Level<select id="lesson-level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><button id="reset-filters" type="button">Reset</button></div><p id="lesson-count" role="status">43 lessons</p><article class="example" data-example="daily-total" data-language="python" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Accumulators and loops</div><h2>Daily reading total</h2><pre>minutes = [12, 8, 15]
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Example library | CodeTrace Studio</title><link rel="icon" href="/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css"></head><body><header class="site-nav"><a class="brand" href="/" aria-label="CodeTrace Studio home"><span class="brand-mark" aria-hidden="true">CT<span>·</span></span><span>CodeTrace <strong>Studio</strong></span></a><nav aria-label="Languages"><a href="/python-compiler.html">Python</a><a href="/javascript.html">JavaScript</a><a href="/java.html">Java</a><a href="/c.html">C</a><a href="/cpp.html">C++</a></nav><nav aria-label="Resources"><a href="/examples.html">Examples</a><a href="/guides.html">Guides</a><a href="/teacher.html">Educators</a><a href="/docs.html">Docs</a></nav></header><main class="page"><div class="eyebrow">CodeTrace curriculum</div><h1>Example library</h1><p>32 original learning programs across five languages. Every lesson includes a prediction question and an explanation. Python and JavaScript lessons are runnable; Java, C and C++ are study-only.</p><div class="filter-bar"><label>Search lessons<input id="lesson-search" type="search" placeholder="e.g. recursion"></label><label>Language<select id="lesson-language"><option value="">All languages</option><option value="python">Python</option><option value="javascript">JavaScript</option><option value="java">Java</option><option value="c">C</option><option value="cpp">C++</option></select></label><label>Level<select id="lesson-level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><button id="reset-filters" type="button">Reset</button></div><p id="lesson-count" role="status">45 lessons</p><article class="example" data-example="daily-total" data-language="python" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Accumulators and loops</div><h2>Daily reading total</h2><pre>minutes = [12, 8, 15]
 total = 0
 for amount in minutes:
     total += amount
@@ -310,4 +310,46 @@ console.log(available, typeof temporary);</pre><p><strong>Predict:</strong> Why 
 }</pre><p><strong>Predict:</strong> Which field is shared across both instances, and when does each printed line appear?</p><details><summary>Explanation and expected output</summary><p>created belongs to Shipment itself and increments for both constructor calls. id belongs to each instance. Urgent overrides priority while retaining its superclass's fields. At the first print only the ordinary shipment exists; the second and third lines appear later. The recorded trace distinguishes the class object, inherited instance state and actual stdout prefix.</p><pre>1
 3
 2
+</pre></details><div class="lesson-actions"><a href="/native-replay.html">Replay a recorded fixture</a> <span class="muted">Import the debugger receipt; live Java execution remains unavailable.</span></div></article><article class="example" data-example="java-collections" data-language="java" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · List insertion, map replacement and set identity</div><h2>Manage a changing delivery queue</h2><pre>import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        ArrayList&lt;Integer&gt; queue = new ArrayList&lt;&gt;();
+        queue.add(12);
+        queue.add(18);
+        queue.add(1, 15);
+        LinkedList&lt;Integer&gt; linked = new LinkedList&lt;&gt;(queue);
+        queue.remove(0);
+        Map&lt;String,Integer&gt; counts = new LinkedHashMap&lt;&gt;();
+        counts.put(&quot;east&quot;, 2);
+        counts.put(&quot;west&quot;, 4);
+        counts.put(&quot;east&quot;, 5);
+        Set&lt;String&gt; unique = new LinkedHashSet&lt;&gt;();
+        unique.add(&quot;east&quot;);
+        unique.add(&quot;east&quot;);
+        System.out.println(queue.size());
+        System.out.println(linked.size());
+        System.out.println(counts.get(&quot;east&quot;));
+        System.out.println(unique.size());
+    }
+}</pre><p><strong>Predict:</strong> How do the positions, keys and unique entries change after insertion and replacement?</p><details><summary>Explanation and expected output</summary><p>The array-backed list inserts 15 between 12 and 18 and removes its first element. The linked list is a separate collection initialized from the earlier list, so its three values remain. Replacing the east mapping changes the value but not the key count; adding east twice to the set leaves one entry. Step through the recorded JVM snapshots to inspect these changes.</p><pre>2
+3
+5
+1
+</pre></details><div class="lesson-actions"><a href="/native-replay.html">Replay a recorded fixture</a> <span class="muted">Import the debugger receipt; live Java execution remains unavailable.</span></div></article><article class="example" data-example="java-values" data-language="java" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Primitive values, boxed objects, string references and two-dimensional arrays</div><h2>Compare shared boxes and ragged rows</h2><pre>class Main {
+    public static void main(String[] args) {
+        int number = 12;
+        Integer boxed = Integer.valueOf(number);
+        Integer alias = boxed;
+        String label = &quot;north&quot;;
+        String same = label;
+        int[] row = {3, 5};
+        int[][] grid = {row, row, {7}};
+        row[0] = 9;
+        System.out.println(grid[1][0]);
+        System.out.println(boxed == alias);
+        System.out.println(label == same);
+    }
+}</pre><p><strong>Predict:</strong> Which values are primitives, and which references point to the same heap object?</p><details><summary>Explanation and expected output</summary><p>number stores an int value. boxed and alias share an Integer object; label and same share a String object. Both first and second matrix rows point to row, so changing row[0] also changes grid[1][0]. The shorter third row has no second element. Toggle the grid and string/box display options to compare representations.</p><pre>9
+true
+true
 </pre></details><div class="lesson-actions"><a href="/native-replay.html">Replay a recorded fixture</a> <span class="muted">Import the debugger receipt; live Java execution remains unavailable.</span></div></article><p id="no-lessons" hidden>No lessons match these filters.</p></main><footer class="site-footer"><div><b>CodeTrace Studio</b><p>Understand code from the inside out.</p></div><nav aria-label="Footer"><a href="/docs.html">Documentation</a> · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a> · <a href="/about.html">About</a></nav></footer><script src="/library.js"></script></body></html>

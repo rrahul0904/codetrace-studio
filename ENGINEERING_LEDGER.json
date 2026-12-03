@@ -1032,22 +1032,23 @@
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Arrays and 2D grids in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
-      "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
+      "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_REVISION_FIXTURE_PASS",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "2d79dde1, CI 47190116079: six real JDI fixture tests passed; hosted integration not implemented",
+      "evidence": "Candidate actual JDI field observations for ArrayList/LinkedList/HashMap/LinkedHashMap/HashSet/LinkedHashSet and primitive wrappers/String identity, array grid and display options. Other collection types and hosted arbitrary execution remain missing.",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
+      "nextAction": "Verify exact CI, then cover remaining collection types, Scanner and hosted isolation.",
       "implementationFiles": [
         "native/java/TraceFixture.java",
-        "scripts/java_trace_fixture.py",
+        "public/native-replay.js",
         "public/native-replay.html",
-        "public/native-replay.js"
+        "public/graph.js"
       ],
       "tests": [
         "tests/test_java_trace.py",
+        "tests/native-replay.test.cjs",
         "tests/native_replay_browser.py"
       ]
     },
@@ -1061,14 +1062,25 @@
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Primitive vs boxed values in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
-      "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "sourceCoverage": "DOCUMENTED_PUBLIC",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Candidate actual JDI field observations for ArrayList/LinkedList/HashMap/LinkedHashMap/HashSet/LinkedHashSet and primitive wrappers/String identity, array grid and display options. Other collection types and hosted arbitrary execution remain missing.",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify exact CI, then cover remaining collection types, Scanner and hosted isolation.",
+      "implementationFiles": [
+        "native/java/TraceFixture.java",
+        "public/native-replay.js",
+        "public/native-replay.html",
+        "public/graph.js"
+      ],
+      "tests": [
+        "tests/test_java_trace.py",
+        "tests/native-replay.test.cjs",
+        "tests/native_replay_browser.py"
+      ]
     },
     {
       "id": "JAVA-07",
@@ -1080,14 +1092,25 @@
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate List and map renderers in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
-      "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "sourceCoverage": "DOCUMENTED_PUBLIC",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Candidate actual JDI field observations for ArrayList/LinkedList/HashMap/LinkedHashMap/HashSet/LinkedHashSet and primitive wrappers/String identity, array grid and display options. Other collection types and hosted arbitrary execution remain missing.",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify exact CI, then cover remaining collection types, Scanner and hosted isolation.",
+      "implementationFiles": [
+        "native/java/TraceFixture.java",
+        "public/native-replay.js",
+        "public/native-replay.html",
+        "public/graph.js"
+      ],
+      "tests": [
+        "tests/test_java_trace.py",
+        "tests/native-replay.test.cjs",
+        "tests/native_replay_browser.py"
+      ]
     },
     {
       "id": "JAVA-08",
@@ -1099,14 +1122,25 @@
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Set and queue renderers in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
-      "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "sourceCoverage": "DOCUMENTED_PUBLIC",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Candidate actual JDI field observations for ArrayList/LinkedList/HashMap/LinkedHashMap/HashSet/LinkedHashSet and primitive wrappers/String identity, array grid and display options. Other collection types and hosted arbitrary execution remain missing.",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify exact CI, then cover remaining collection types, Scanner and hosted isolation.",
+      "implementationFiles": [
+        "native/java/TraceFixture.java",
+        "public/native-replay.js",
+        "public/native-replay.html",
+        "public/graph.js"
+      ],
+      "tests": [
+        "tests/test_java_trace.py",
+        "tests/native-replay.test.cjs",
+        "tests/native_replay_browser.py"
+      ]
     },
     {
       "id": "JAVA-09",
@@ -2921,6 +2955,12 @@
       "unit": "80 Python and 26 Node passed",
       "browser": "All three Chromium test steps passed, CI 47194547540; browser artifact 15769386806",
       "release": "NO-GO; quota and native service"
+    },
+    {
+      "revision": "76a5ca019f9438f13b91be63d30efd6dd8db3b55",
+      "unit": "82 Python and 26 Node passed",
+      "browser": "All three Chromium suites passed, CI 47195327846",
+      "release": "NO-GO; native hosting and exact deployment outstanding"
     }
   ]
 }

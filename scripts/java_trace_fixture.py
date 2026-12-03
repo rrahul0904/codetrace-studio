@@ -5,7 +5,7 @@ No web endpoint, arbitrary file path, or external learner source is accepted.
 """
 import argparse, json, pathlib, subprocess, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-TRUSTED = {"java-array", "java-method", "java-object", "java-static"}
+TRUSTED = {"java-array", "java-method", "java-object", "java-static", "java-collections", "java-values"}
 def run_fixture(lesson_id):
     if lesson_id not in TRUSTED:
         raise ValueError("Only trusted checked-in Java fixtures are supported")

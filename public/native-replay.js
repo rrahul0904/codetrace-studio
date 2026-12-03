@@ -24,7 +24,7 @@ function validate(doc){
    const objects=new Set(Object.keys(s.heap));const all=new Set([...frameIds,...objects]);
    function value(v,depth=0){requireThat(depth<=3,'Nested value limit');if(str(v,1000)||v===null||typeof v==='number'||typeof v==='boolean')return;if(Array.isArray(v)){requireThat(v.length<=2,'Invalid object field');v.forEach(x=>value(x,depth+1));return;}requireThat(record(v)&&Object.keys(v).length===1&&objects.has(v.ref),'Invalid Java reference value.');}
    for(const f of s.frames)for(const v of Object.values(f.vars))value(v);
-   for(const [k,o] of Object.entries(s.heap)){requireThat(id(k,'o')&&record(o)&&['array','instance','class'].includes(o.type)&&str(o.name,500)&&integer(o.length,0,100000000)&&Array.isArray(o.items)&&o.items.length<=40,'Invalid object.');o.items.forEach(x=>value(x));if(o.classRef!==undefined)value(o.classRef);if(o.baseRefs!==undefined){requireThat(Array.isArray(o.baseRefs)&&o.baseRefs.length<=20,'Invalid bases.');o.baseRefs.forEach(x=>value(x));}}
+   for(const [k,o] of Object.entries(s.heap)){requireThat(id(k,'o')&&record(o)&&['array','instance','class','list','map','set','boxed','string'].includes(o.type)&&str(o.name,500)&&integer(o.length,0,100000000)&&Array.isArray(o.items)&&o.items.length<=40,'Invalid object.');o.items.forEach(x=>value(x));if(o.classRef!==undefined)value(o.classRef);if(o.baseRefs!==undefined){requireThat(Array.isArray(o.baseRefs)&&o.baseRefs.length<=20,'Invalid bases.');o.baseRefs.forEach(x=>value(x));}}
    for(const e of s.references)requireThat(record(e)&&all.has(e.source)&&all.has(e.target)&&str(e.label,500)&&['caller','reference'].includes(e.kind),'Invalid graph edge.');
   }else{
    requireThat(s.initializationKnown===false&&s.stdoutComplete===false&&Array.isArray(s.addressRelations)&&s.addressRelations.length<=4000,'Unsupported native validity model.');
@@ -36,13 +36,19 @@ function validate(doc){
  }
  return doc;
 }
-if(typeof module==='object'&&module.exports){module.exports={validate};return;}
+function javaDisplay(s,showObjects){
+ if(showObjects)return s;
+ const inline=new Map(Object.entries(s.heap).filter(([,o])=>['boxed','string'].includes(o.type)&&!o.truncated&&o.items.length===1&&Array.isArray(o.items[0])&&typeof o.items[0][1]==='string').map(([id,o])=>[id,o.type==='boxed'?'[boxed '+o.items[0][1]+']':o.items[0][1]]));
+ function convert(v){if(record(v)&&inline.has(v.ref))return inline.get(v.ref);if(Array.isArray(v))return v.map(convert);return v;}
+ return {...s,frames:s.frames.map(f=>({...f,vars:Object.fromEntries(Object.entries(f.vars).map(([k,v])=>[k,convert(v)]))})),heap:Object.fromEntries(Object.entries(s.heap).filter(([k])=>!inline.has(k)).map(([k,o])=>[k,{...o,items:o.items.map(convert)}])),references:s.references.filter(e=>!inline.has(e.source)&&!inline.has(e.target))};
+}
+if(typeof module==='object'&&module.exports){module.exports={validate,javaDisplay};return;}
 const $=id=>document.getElementById(id);
-let trace=null,index=0,slots=null;
+let trace=null,index=0,slots=null,inlineSlots=null,selectedNode=null;
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n;}
 function display(v){if(record(v)&&v.ref)return '→ '+v.ref;if(Array.isArray(v))return v.map(display).join(': ');return String(v);}
 function render(){
- const s=trace.steps[index],java=trace.language==='java';
+ const raw=trace.steps[index],java=trace.language==='java';const s=java?javaDisplay(raw,$('java-boxes').checked):raw;
  const hasStepOutput=java&&s.stdoutComplete===true;
  $('native-output-label').textContent=hasStepOutput?'Output at this step':'Final process output (not synchronized)';$('native-output').textContent=(hasStepOutput?s.stdout:trace.stdout)+(trace.error?'\nRecorded error: '+trace.error:'');
  $('native-position').textContent='Step '+(index+1)+' / '+trace.steps.length+' · line '+s.line;
@@ -51,14 +57,26 @@ function render(){
  if(src){src.split('\n').forEach((line,i)=>$('native-source').append(el('div',(i+1)+'  '+line,i+1===s.line?'active':'')));}else $('native-source').append(el('p','Source was not included in this receipt.'));
  $('native-frames').replaceChildren();for(const f of s.frames){const card=el('div',undefined,'native-frame');card.append(el('strong',f.name+' · '+f.id));if(java)for(const [k,v] of Object.entries(f.vars))card.append(el('div',k+': '+display(v)));else card.append(el('div',Object.keys(f.vars).join(', ')||'No captured variables','native-label'));$('native-frames').append(card);}
  $('native-java-graph').hidden=!java;$('native-memory').hidden=java;
- if(java){TraceGraph.draw($('native-svg'),$('native-java-refs'),s,slots,null,()=>{});return;}
+ if(java){
+  const graphSlots=$('java-boxes').checked?slots:inlineSlots;
+  TraceGraph.draw($('native-svg'),$('native-java-refs'),s,graphSlots,selectedNode,id=>{selectedNode=selectedNode===id?null:id;render();});
+  const panel=$('java-grid-view');panel.replaceChildren();panel.hidden=!$('java-grids').checked;
+  if(!panel.hidden)for(const matrix of TraceGraph.matrices(s)){
+   const wrap=el('div',undefined,'native-table-scroll'),table=el('table',undefined,'native-table'),caption=el('caption','Array '+matrix.id+' · '+matrix.rows.length+' rows');
+   table.append(caption);const body=el('tbody');
+   matrix.rows.forEach((row,i)=>{const tr=el('tr');tr.dataset.rowIdentity=row.id;const th=el('th',i+' · '+row.id);th.scope='row';tr.append(th);
+    for(let j=0;j<matrix.width;j++){const td=el('td',j<row.values.length?display(row.values[j]):'—');if(j>=row.values.length)td.className='matrix-missing';tr.append(td);}body.append(tr);});
+   table.append(body);wrap.append(table);panel.append(wrap);
+  }
+  return;
+ }
  const wrap=el('div',undefined,'native-table-scroll'),table=el('table',undefined,'native-table'),head=el('thead'),tr=el('tr');for(const h of ['Frame / variable','Type','Observed value','Storage address','Target address',...($('native-bytes').checked?['Raw bytes (unknown definedness)']:[])])tr.append(el('th',h));head.append(tr);table.append(head);const body=el('tbody');
  function row(fid,name,v){const tr=el('tr');const values=[fid+' · '+name,v.type,v.value??v.kind??'Not captured',v.address??'Not captured',v.targetAddress??'—'];for(const x of values)tr.append(el('td',x));if($('native-bytes').checked){const bytes=v.bytesHex;const binary=bytes?bytes.match(/../g).map(x=>parseInt(x,16).toString(2).padStart(8,'0')).join(' '):'';tr.append(el('td',bytes?bytes+' · '+binary:'Not captured','native-bytes'));}body.append(tr);(v.items||[]).forEach((item,i)=>row(fid,name+'['+i+']',item));(v.fields||[]).forEach(field=>row(fid,name+'.'+field.name,field));}
  for(const f of s.frames)for(const [k,v] of Object.entries(f.vars))row(f.id,k,v);table.append(body);wrap.append(table);$('native-memory-table').replaceChildren(wrap);
  $('native-address-relations').replaceChildren(...s.addressRelations.map(e=>el('li',e.sourceFrame+'.'+e.sourcePath+' → '+e.targetFrame+'.'+e.targetPath+' ('+e.address+', offset '+e.byteOffset+' bytes; validity unknown)')));if(!s.addressRelations.length)$('native-address-relations').append(el('li','No address match was captured at this step.'));
 }
 function move(n){if(!trace)return;index=Math.max(0,Math.min(trace.steps.length-1,n));render();}
-$('trace-file').onchange=async()=>{const file=$('trace-file').files[0];trace=null;slots=null;$('native-replay').hidden=true;if(!file)return;try{requireThat(file.size<=5000000,'Trace file exceeds 5 MB.');const candidate=validate(JSON.parse(await file.text()));trace=candidate;index=0;slots=trace.language==='java'?TraceGraph.slots(trace.steps):null;$('trace-title').textContent=trace.fixture?.title||'Imported '+trace.language+' trace';$('trace-metadata').textContent=trace.language.toUpperCase()+' · '+(trace.runtimeVersion||trace.debugger||'Runtime version unavailable')+' · '+trace.steps.length+' events · exit '+String(trace.exitCode??'unknown');$('native-output').textContent=trace.stdout+(trace.error?'\nRecorded error: '+trace.error:'');$('native-step').max=trace.steps.length-1;$('native-replay').hidden=false;render();$('trace-status').textContent='Recorded trace loaded. No source executed.';}catch(e){trace=null;slots=null;$('native-replay').hidden=true;$('trace-status').textContent='Cannot load trace: '+String(e.message||e);}};
-$('native-first').onclick=()=>move(0);$('native-prev').onclick=()=>move(index-1);$('native-next').onclick=()=>move(index+1);$('native-last').onclick=()=>move(trace.steps.length-1);$('native-step').oninput=()=>move(Number($('native-step').value));$('native-bytes').onchange=()=>{if(trace)render();};
+$('trace-file').onchange=async()=>{const file=$('trace-file').files[0];trace=null;slots=null;inlineSlots=null;selectedNode=null;$('native-replay').hidden=true;if(!file)return;try{requireThat(file.size<=5000000,'Trace file exceeds 5 MB.');const candidate=validate(JSON.parse(await file.text()));trace=candidate;index=0;slots=trace.language==='java'?TraceGraph.slots(trace.steps):null;inlineSlots=trace.language==='java'?TraceGraph.slots(trace.steps.map(s=>javaDisplay(s,false))):null;$('trace-title').textContent=trace.fixture?.title||'Imported '+trace.language+' trace';$('trace-metadata').textContent=trace.language.toUpperCase()+' · '+(trace.runtimeVersion||trace.debugger||'Runtime version unavailable')+' · '+trace.steps.length+' events · exit '+String(trace.exitCode??'unknown');$('native-output').textContent=trace.stdout+(trace.error?'\nRecorded error: '+trace.error:'');$('native-step').max=trace.steps.length-1;$('native-replay').hidden=false;render();$('trace-status').textContent='Recorded trace loaded. No source executed.';}catch(e){trace=null;slots=null;$('native-replay').hidden=true;$('trace-status').textContent='Cannot load trace: '+String(e.message||e);}};
+$('native-first').onclick=()=>move(0);$('native-prev').onclick=()=>move(index-1);$('native-next').onclick=()=>move(index+1);$('native-last').onclick=()=>move(trace.steps.length-1);$('native-step').oninput=()=>move(Number($('native-step').value));$('native-bytes').onchange=()=>{if(trace)render();};$('java-boxes').onchange=()=>{selectedNode=null;if(trace)render();};$('java-grids').onchange=()=>{if(trace)render();};
 document.addEventListener('keydown',e=>{if(!trace||e.target.closest('input,button,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(index+(e.key==='ArrowRight'?1:-1));}});
 })(typeof globalThis!=='undefined'?globalThis:this);

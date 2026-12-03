@@ -560,6 +560,32 @@
       "answer": "created belongs to Shipment itself and increments for both constructor calls. id belongs to each instance. Urgent overrides priority while retaining its superclass's fields. At the first print only the ordinary shipment exists; the second and third lines appear later. The recorded trace distinguishes the class object, inherited instance state and actual stdout prefix.",
       "executable": false,
       "author": "CodeTrace Studio"
+    },
+    {
+      "id": "java-collections",
+      "language": "java",
+      "title": "Manage a changing delivery queue",
+      "level": "Intermediate",
+      "concept": "List insertion, map replacement and set identity",
+      "code": "import java.util.*;\nclass Main {\n    public static void main(String[] args) {\n        ArrayList<Integer> queue = new ArrayList<>();\n        queue.add(12);\n        queue.add(18);\n        queue.add(1, 15);\n        LinkedList<Integer> linked = new LinkedList<>(queue);\n        queue.remove(0);\n        Map<String,Integer> counts = new LinkedHashMap<>();\n        counts.put(\"east\", 2);\n        counts.put(\"west\", 4);\n        counts.put(\"east\", 5);\n        Set<String> unique = new LinkedHashSet<>();\n        unique.add(\"east\");\n        unique.add(\"east\");\n        System.out.println(queue.size());\n        System.out.println(linked.size());\n        System.out.println(counts.get(\"east\"));\n        System.out.println(unique.size());\n    }\n}",
+      "expectedStdout": "2\n3\n5\n1\n",
+      "question": "How do the positions, keys and unique entries change after insertion and replacement?",
+      "answer": "The array-backed list inserts 15 between 12 and 18 and removes its first element. The linked list is a separate collection initialized from the earlier list, so its three values remain. Replacing the east mapping changes the value but not the key count; adding east twice to the set leaves one entry. Step through the recorded JVM snapshots to inspect these changes.",
+      "executable": false,
+      "author": "CodeTrace Studio"
+    },
+    {
+      "id": "java-values",
+      "language": "java",
+      "title": "Compare shared boxes and ragged rows",
+      "level": "Intermediate",
+      "concept": "Primitive values, boxed objects, string references and two-dimensional arrays",
+      "code": "class Main {\n    public static void main(String[] args) {\n        int number = 12;\n        Integer boxed = Integer.valueOf(number);\n        Integer alias = boxed;\n        String label = \"north\";\n        String same = label;\n        int[] row = {3, 5};\n        int[][] grid = {row, row, {7}};\n        row[0] = 9;\n        System.out.println(grid[1][0]);\n        System.out.println(boxed == alias);\n        System.out.println(label == same);\n    }\n}",
+      "expectedStdout": "9\ntrue\ntrue\n",
+      "question": "Which values are primitives, and which references point to the same heap object?",
+      "answer": "number stores an int value. boxed and alias share an Integer object; label and same share a String object. Both first and second matrix rows point to row, so changing row[0] also changes grid[1][0]. The shorter third row has no second element. Toggle the grid and string/box display options to compare representations.",
+      "executable": false,
+      "author": "CodeTrace Studio"
     }
   ]
 }

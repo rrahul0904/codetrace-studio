@@ -1,2 +1,2 @@
 # Verification
-276bcb0df134895179f111e1e23537b6db0094dd: 80 Python and 26 Node passed; all three Chromium test steps succeeded (CI 47194547540). Source-documented behavioral contracts, native Node comparisons and actual fixture traces; no live source differential or visual parity acceptance. Current Java candidate captures per-event output and static class state; new exact-revision CI required. Vercel quota remains blocked.
+76a5ca019f9438f13b91be63d30efd6dd8db3b55: 82 Python and 26 Node passed, both CI jobs successful (47195327846). Candidate adds actual JVM collection field reads and string/boxed reference modes, ragged Java grids, two original fixtures, and browser checks. New exact-revision tests required. No source interactive parity or hosted execution acceptance.
