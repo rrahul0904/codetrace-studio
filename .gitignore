@@ -1,0 +1,6 @@
+node_modules/
+public/vendor/
+__pycache__/
+*.pyc
+browser-smoke.png
+js-browser.png

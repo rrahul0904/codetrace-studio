@@ -1,0 +1,2 @@
+# Screen and navigation plan
+Home → language workspace → edit → run → replay → share/embed; Home → examples → filter → lesson → run; Home → educators → walkthrough → replay. See SCREEN_INVENTORY.json for routes. Responsive source pane and memory pane; original navy/teal design, source row arrows, reference anchors, accessible text inspector. Real Chromium screenshots required per critical journey; direct live comparison outstanding.

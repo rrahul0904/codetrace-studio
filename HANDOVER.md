@@ -1,0 +1,2 @@
+# Resume
+Repository rrahul0904/codetrace-studio, feature/reference-site-parity. Inspect current branch head and exact CI. Run npm install --ignore-scripts, npm run build, npm test, Python unit suite, then both Chromium scripts. If passing, extend JS missing var/classes/Map/Set and evaluate isolated Java runtime. Do not merge, change visibility, incur cost or promote production without approval. Ledger is provisional; use exact receipts.

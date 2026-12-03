@@ -1,0 +1,137 @@
+{
+  "provisional": true,
+  "screens": [
+    {
+      "id": "SCR-01",
+      "route": "/",
+      "name": "Home",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-02",
+      "route": "/visualize.html",
+      "name": "Python editor and replay",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-03",
+      "route": "/javascript.html",
+      "name": "JavaScript editor and replay",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-04",
+      "route": "/java.html",
+      "name": "Java study mode",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-05",
+      "route": "/c.html",
+      "name": "C study mode",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-06",
+      "route": "/cpp.html",
+      "name": "C++ study mode",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-07",
+      "route": "/iframe-embed.html",
+      "name": "Embedded replay",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-08",
+      "route": "/examples.html",
+      "name": "Examples",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-09",
+      "route": "/guides.html",
+      "name": "Guide index",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-10",
+      "route": "/teacher.html",
+      "name": "Educator resources",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-11",
+      "route": "/docs.html",
+      "name": "Documentation",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-12",
+      "route": "/about.html",
+      "name": "About",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-13",
+      "route": "/privacy.html",
+      "name": "Preview privacy",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-14",
+      "route": "/support.html",
+      "name": "Support",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-15",
+      "route": "/for-ai-assistants.html",
+      "name": "Link specification",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-16",
+      "route": "/articles/python-visualizer.html",
+      "name": "Python guide",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-17",
+      "route": "/articles/java-visualizer.html",
+      "name": "Java guide",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-18",
+      "route": "/articles/javascript-visualizer.html",
+      "name": "JavaScript guide",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-19",
+      "route": "/articles/c-cpp-visualizer.html",
+      "name": "Native-language guide",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-20",
+      "route": "/articles/ap-computer-science-java.html",
+      "name": "AP study guide",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-21",
+      "route": "/articles/c-cpp-visualizer-new-features-2026.html",
+      "name": "Native memory roadmap",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    },
+    {
+      "id": "SCR-22",
+      "route": "/python-compiler.html",
+      "name": "Python direct entry",
+      "acceptance": "Inspect navigation, states, keyboard, mobile, exact revision; independent live verification outstanding"
+    }
+  ]
+}

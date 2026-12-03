@@ -1,122 +1,132 @@
-index,id,module,requirement,priority,v01_status,source_or_design_basis,evidence_scope
-0,CORE-01,CORE,Language selection,P0,No adapter registry,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-1,CORE-02,CORE,Edit/run state transition,P0,Coded; browser unverified,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-2,CORE-03,CORE,Previous/next/first/last,P0,Coded; browser unverified,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-3,CORE-04,CORE,Timeline scrubbing,P0,Coded; browser unverified,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-4,CORE-05,CORE,Current and previous source line,P0,Current only,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-5,CORE-06,CORE,Global frame,P0,Mixed with stack,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-6,CORE-07,CORE,Call-frame identity,P0,Missing stable IDs,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-7,CORE-08,CORE,Local variables,P0,Basic local tests,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-8,CORE-09,CORE,Return values,P0,Missing event payload,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-9,CORE-10,CORE,Exception details at step,P0,Missing event payload,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-10,CORE-11,CORE,Heap identity,P0,Basic container tests,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-11,CORE-12,CORE,Reference edges,P0,Text IDs only; no arrows,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-12,CORE-13,CORE,Historical snapshots,P0,Basic local tests,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-13,CORE-14,CORE,Output per step,P0,Basic local tests,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-14,CORE-15,CORE,Input transcript and consumed cursor,P0,Missing,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-15,CORE-16,CORE,Pause for input and replay,P0,Missing,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-16,CORE-17,CORE,Syntax/compile/runtime errors,P0,Partial,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-17,CORE-18,CORE,Limits/cancellation,P0,Partial; browser unverified,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-18,CORE-19,CORE,Truncation metadata,P0,Missing,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-19,CORE-20,CORE,Typed primitives,P0,String representations only,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-20,CORE-21,CORE,Cycle and alias graph,P0,Basic local tests,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-21,CORE-22,CORE,Nested/inline representation,P0,Missing,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-22,CORE-23,CORE,2D array renderer,P0,Missing,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-23,CORE-24,CORE,Graph layout stability,P0,Missing,https://pythontutor.com/visualize.html,Documented target or proposed security/engineering acceptance; live parity not verified
-24,PY-01,PY,Python 3.11 version parity,P0,Different/unverified browser runtime,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-25,PY-02,PY,"Assignments, loops",P0,Local tested,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-26,PY-03,PY,"Lists, tuples, dicts, sets",P0,Basic containers,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-27,PY-04,PY,Copy vs alias,P0,Local output tested,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-28,PY-05,PY,Recursion,P0,Local tested,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-29,PY-06,PY,Return values,P0,Missing,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-30,PY-07,PY,User-defined instances and fields,P0,Rejected,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-31,PY-08,PY,Classes and inheritance,P0,Rejected,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-32,PY-09,PY,Exception handlers,P0,Rejected,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-33,PY-10,PY,Lexical scope and closure frames,P0,Rejected,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-34,PY-11,PY,Generators and yield,P0,Rejected,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-35,PY-12,PY,Lambdas and callbacks,P0,Rejected,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-36,PY-13,PY,Comprehensions,P0,Rejected,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-37,PY-14,PY,F strings and exponentiation,P0,Rejected,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-38,PY-15,PY,Defaults and keyword arguments,P0,Partial,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-39,PY-16,PY,Global/nonlocal,P0,Rejected,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-40,PY-17,PY,Whitelisted stdlib,P0,All imports rejected,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-41,PY-18,PY,Iterators and context managers,P0,Unsupported,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-42,PY-19,PY,"Descriptors, MRO, metaclasses",P0,Unsupported,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-43,PY-20,PY,Circular objects,P0,Basic local test,https://pythontutor.com/articles/python-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-44,JAVA-01,JAVA,Java 25 toolchain,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-45,JAVA-02,JAVA,JVM frame/locals,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-46,JAVA-03,JAVA,Constructors and static initializers,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-47,JAVA-04,JAVA,Objects and inheritance,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-48,JAVA-05,JAVA,Arrays and 2D grids,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-49,JAVA-06,JAVA,Primitive vs boxed values,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-50,JAVA-07,JAVA,List and map renderers,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-51,JAVA-08,JAVA,Set and queue renderers,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-52,JAVA-09,JAVA,BigInteger/BigDecimal/StringBuilder,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-53,JAVA-10,JAVA,Scanner/BufferedReader/System.in,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-54,JAVA-11,JAVA,IO.readln and IO.println,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-55,JAVA-12,JAVA,Exceptions and messages,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-56,JAVA-13,JAVA,Lambdas and nested classes,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-57,JAVA-14,JAVA,Records and sealed types,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-58,JAVA-15,JAVA,Pattern matching and switch,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-59,JAVA-16,JAVA,Multiple classes in one file,P1,Not implemented,https://pythontutor.com/articles/java-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-60,C-01,C,C17 GNU toolchain,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-61,C-02,C,Globals/stack/heap/read-only regions,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-62,C-03,C,Typed memory addresses,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-63,C-04,C,Byte-level hex/binary view,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-64,C-05,C,Initialization validity,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-65,C-06,C,Interior pointers and pointer arithmetic,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-66,C-07,C,malloc/free/realloc lifetimes,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-67,C-08,C,Array bounds and invalid accesses,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-68,C-09,C,Nested structs and unions,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-69,C-10,C,C strings and null terminators,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-70,C-11,C,Value vs pointer parameters,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-71,C-12,C,Function pointers,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-72,C-13,C,Static locals,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-73,C-14,C,Bit fields and VLAs,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-74,C-15,C,Enums and bools,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-75,C-16,C,scanf/fgets/getchar,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-76,CPP-01,CPP,C++17 GNU toolchain,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-77,CPP-02,CPP,Constructors/destructors and this,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-78,CPP-03,CPP,Copy/move semantics,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-79,CPP-04,CPP,Reference and rvalue parameters,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-80,CPP-05,CPP,Multiple/virtual inheritance,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-81,CPP-06,CPP,Dynamic object type,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-82,CPP-07,CPP,std::string/vector/array,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-83,CPP-08,CPP,std::bitset/tuple/optional/variant,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-84,CPP-09,CPP,Iterators,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-85,CPP-10,CPP,Smart pointer reference counts,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-86,CPP-11,CPP,Lambda calls,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-87,CPP-12,CPP,Exception throw/catch,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-88,CPP-13,CPP,cin/getline,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-89,CPP-14,CPP,Scope destruction and lifetimes,P1,Not implemented,https://pythontutor.com/articles/c-cpp-visualizer-new-features-2026.html,Documented target or proposed security/engineering acceptance; live parity not verified
-90,JS-01,JS,ES6 synchronous runtime,P1,Not implemented,https://pythontutor.com/articles/javascript-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-91,JS-02,JS,Scopes and variables,P1,Not implemented,https://pythontutor.com/articles/javascript-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-92,JS-03,JS,Arrays and reference aliasing,P1,Not implemented,https://pythontutor.com/articles/javascript-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-93,JS-04,JS,Objects/Map/Set,P1,Not implemented,https://pythontutor.com/articles/javascript-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-94,JS-05,JS,Classes and this,P1,Not implemented,https://pythontutor.com/articles/javascript-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-95,JS-06,JS,Inheritance,P1,Not implemented,https://pythontutor.com/articles/javascript-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-96,JS-07,JS,Function objects and arrow functions,P1,Not implemented,https://pythontutor.com/articles/javascript-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-97,JS-08,JS,Higher-order callbacks,P1,Not implemented,https://pythontutor.com/articles/javascript-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-98,JS-09,JS,Closures,P1,Not implemented,https://pythontutor.com/articles/javascript-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-99,JS-10,JS,Recursion,P1,Not implemented,https://pythontutor.com/articles/javascript-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-100,JS-11,JS,Console output,P1,Not implemented,https://pythontutor.com/articles/javascript-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-101,JS-12,JS,Step and timeout limits,P1,Not implemented,https://pythontutor.com/articles/javascript-visualizer.html,Documented target or proposed security/engineering acceptance; live parity not verified
-102,SHARE-01,SHARE,No-account run,P1,Coded; browser unverified,https://pythontutor.com/for-ai-assistants.html,Documented target or proposed security/engineering acceptance; live parity not verified
-103,SHARE-02,SHARE,Code deep link,P1,Coded; code only,https://pythontutor.com/for-ai-assistants.html,Documented target or proposed security/engineering acceptance; live parity not verified
-104,SHARE-03,SHARE,Language/version in link,P1,Missing,https://pythontutor.com/for-ai-assistants.html,Documented target or proposed security/engineering acceptance; live parity not verified
-105,SHARE-04,SHARE,Inputs in link,P1,Missing,https://pythontutor.com/for-ai-assistants.html,Documented target or proposed security/engineering acceptance; live parity not verified
-106,SHARE-05,SHARE,Selected trace step in link,P1,Missing,https://pythontutor.com/for-ai-assistants.html,Documented target or proposed security/engineering acceptance; live parity not verified
-107,SHARE-06,SHARE,Embed mode and dimensions,P1,Missing,https://pythontutor.com/for-ai-assistants.html,Documented target or proposed security/engineering acceptance; live parity not verified
-108,SHARE-07,SHARE,Backward compatible URLs,P1,Missing,https://pythontutor.com/for-ai-assistants.html,Documented target or proposed security/engineering acceptance; live parity not verified
-109,SHARE-08,SHARE,Reproducible run metadata,P1,Missing,https://pythontutor.com/for-ai-assistants.html,Documented target or proposed security/engineering acceptance; live parity not verified
-110,TEACH-01,TEACH,Teacher eligibility flow,P2,Missing,https://docs.google.com/forms/d/e/1FAIpQLSfvs94n1d3ZaXDgytT7JhXBafS8q12ucr9YNiZCBakCQ-w6LA/viewform,Documented target or proposed security/engineering acceptance; live parity not verified
-111,TEACH-02,TEACH,Ad-free presentation,P2,No dedicated mode,https://docs.google.com/forms/d/e/1FAIpQLSfvs94n1d3ZaXDgytT7JhXBafS8q12ucr9YNiZCBakCQ-w6LA/viewform,Documented target or proposed security/engineering acceptance; live parity not verified
-112,TEACH-03,TEACH,Premium controls,P2,Source gated; unknown,https://docs.google.com/forms/d/e/1FAIpQLSfvs94n1d3ZaXDgytT7JhXBafS8q12ucr9YNiZCBakCQ-w6LA/viewform,Documented target or proposed security/engineering acceptance; live parity not verified
-113,SEC-01,SEC,No file/network access,P0,Unverified or missing,https://pythontutor.com/llms.txt,Documented target or proposed security/engineering acceptance; live parity not verified
-114,SEC-02,SEC,Separate runner trust boundary,P0,Unverified or missing,https://pythontutor.com/llms.txt,Documented target or proposed security/engineering acceptance; live parity not verified
-115,SEC-03,SEC,CPU/memory/output/trace budgets,P0,Unverified or missing,https://pythontutor.com/llms.txt,Documented target or proposed security/engineering acceptance; live parity not verified
-116,SEC-04,SEC,Deadline and cancellation,P0,Unverified or missing,https://pythontutor.com/llms.txt,Documented target or proposed security/engineering acceptance; live parity not verified
-117,SEC-05,SEC,Deterministic sandbox cleanup,P0,Unverified or missing,https://pythontutor.com/llms.txt,Documented target or proposed security/engineering acceptance; live parity not verified
-118,SEC-06,SEC,Rate/concurrency limits,P0,Unverified or missing,https://pythontutor.com/llms.txt,Documented target or proposed security/engineering acceptance; live parity not verified
-119,SEC-07,SEC,No secrets in runtime,P0,Unverified or missing,https://pythontutor.com/llms.txt,Documented target or proposed security/engineering acceptance; live parity not verified
-120,SEC-08,SEC,Browser integration and adversarial tests,P0,Unverified or missing,https://pythontutor.com/llms.txt,Documented target or proposed security/engineering acceptance; live parity not verified
+id,module,feature,priority,status
+CORE-01,CORE,"Language selection",P0,PARTIALLY IMPLEMENTED
+CORE-02,CORE,"Edit/run state transition",P0,PARTIALLY IMPLEMENTED
+CORE-03,CORE,"Previous/next/first/last",P0,PARTIALLY IMPLEMENTED
+CORE-04,CORE,"Timeline scrubbing",P0,PARTIALLY IMPLEMENTED
+CORE-05,CORE,"Current and previous source line",P0,PARTIALLY IMPLEMENTED
+CORE-06,CORE,"Global frame",P0,PARTIALLY IMPLEMENTED
+CORE-07,CORE,"Call-frame identity",P0,PARTIALLY IMPLEMENTED
+CORE-08,CORE,"Local variables",P0,PARTIALLY IMPLEMENTED
+CORE-09,CORE,"Return values",P0,PARTIALLY IMPLEMENTED
+CORE-10,CORE,"Exception details at step",P0,PARTIALLY IMPLEMENTED
+CORE-11,CORE,"Heap identity",P0,PARTIALLY IMPLEMENTED
+CORE-12,CORE,"Reference edges",P0,PARTIALLY IMPLEMENTED
+CORE-13,CORE,"Historical snapshots",P0,PARTIALLY IMPLEMENTED
+CORE-14,CORE,"Output per step",P0,PARTIALLY IMPLEMENTED
+CORE-15,CORE,"Input transcript and consumed cursor",P0,PARTIALLY IMPLEMENTED
+CORE-16,CORE,"Pause for input and replay",P0,PARTIALLY IMPLEMENTED
+CORE-17,CORE,"Syntax/compile/runtime errors",P0,PARTIALLY IMPLEMENTED
+CORE-18,CORE,"Limits/cancellation",P0,PARTIALLY IMPLEMENTED
+CORE-19,CORE,"Truncation metadata",P0,PARTIALLY IMPLEMENTED
+CORE-20,CORE,"Typed primitives",P0,PARTIALLY IMPLEMENTED
+CORE-21,CORE,"Cycle and alias graph",P0,PARTIALLY IMPLEMENTED
+CORE-22,CORE,"Nested/inline representation",P0,PARTIALLY IMPLEMENTED
+CORE-23,CORE,"2D array renderer",P0,NOT STARTED
+CORE-24,CORE,"Graph layout stability",P0,PARTIALLY IMPLEMENTED
+PY-01,PY,"Python 3.11 version parity",P0,PARTIALLY IMPLEMENTED
+PY-02,PY,"Assignments, loops",P0,PARTIALLY IMPLEMENTED
+PY-03,PY,"Lists, tuples, dicts, sets",P0,PARTIALLY IMPLEMENTED
+PY-04,PY,"Copy vs alias",P0,PARTIALLY IMPLEMENTED
+PY-05,PY,"Recursion",P0,PARTIALLY IMPLEMENTED
+PY-06,PY,"Return values",P0,PARTIALLY IMPLEMENTED
+PY-07,PY,"User-defined instances and fields",P0,PARTIALLY IMPLEMENTED
+PY-08,PY,"Classes and inheritance",P0,PARTIALLY IMPLEMENTED
+PY-09,PY,"Exception handlers",P0,PARTIALLY IMPLEMENTED
+PY-10,PY,"Lexical scope and closure frames",P0,PARTIALLY IMPLEMENTED
+PY-11,PY,"Generators and yield",P0,PARTIALLY IMPLEMENTED
+PY-12,PY,"Lambdas and callbacks",P0,PARTIALLY IMPLEMENTED
+PY-13,PY,"Comprehensions",P0,PARTIALLY IMPLEMENTED
+PY-14,PY,"F strings and exponentiation",P0,PARTIALLY IMPLEMENTED
+PY-15,PY,"Defaults and keyword arguments",P0,PARTIALLY IMPLEMENTED
+PY-16,PY,"Global/nonlocal",P0,PARTIALLY IMPLEMENTED
+PY-17,PY,"Whitelisted stdlib",P0,PARTIALLY IMPLEMENTED
+PY-18,PY,"Iterators and context managers",P0,PARTIALLY IMPLEMENTED
+PY-19,PY,"Descriptors, MRO, metaclasses",P0,NOT STARTED
+PY-20,PY,"Circular objects",P0,PARTIALLY IMPLEMENTED
+JAVA-01,JAVA,"Java 25 toolchain",P1,NOT STARTED
+JAVA-02,JAVA,"JVM frame/locals",P1,NOT STARTED
+JAVA-03,JAVA,"Constructors and static initializers",P1,NOT STARTED
+JAVA-04,JAVA,"Objects and inheritance",P1,NOT STARTED
+JAVA-05,JAVA,"Arrays and 2D grids",P1,NOT STARTED
+JAVA-06,JAVA,"Primitive vs boxed values",P1,NOT STARTED
+JAVA-07,JAVA,"List and map renderers",P1,NOT STARTED
+JAVA-08,JAVA,"Set and queue renderers",P1,NOT STARTED
+JAVA-09,JAVA,"BigInteger/BigDecimal/StringBuilder",P1,NOT STARTED
+JAVA-10,JAVA,"Scanner/BufferedReader/System.in",P1,NOT STARTED
+JAVA-11,JAVA,"IO.readln and IO.println",P1,NOT STARTED
+JAVA-12,JAVA,"Exceptions and messages",P1,NOT STARTED
+JAVA-13,JAVA,"Lambdas and nested classes",P1,NOT STARTED
+JAVA-14,JAVA,"Records and sealed types",P1,NOT STARTED
+JAVA-15,JAVA,"Pattern matching and switch",P1,NOT STARTED
+JAVA-16,JAVA,"Multiple classes in one file",P1,NOT STARTED
+C-01,C,"C17 GNU toolchain",P1,NOT STARTED
+C-02,C,"Globals/stack/heap/read-only regions",P1,NOT STARTED
+C-03,C,"Typed memory addresses",P1,NOT STARTED
+C-04,C,"Byte-level hex/binary view",P1,NOT STARTED
+C-05,C,"Initialization validity",P1,NOT STARTED
+C-06,C,"Interior pointers and pointer arithmetic",P1,NOT STARTED
+C-07,C,"malloc/free/realloc lifetimes",P1,NOT STARTED
+C-08,C,"Array bounds and invalid accesses",P1,NOT STARTED
+C-09,C,"Nested structs and unions",P1,NOT STARTED
+C-10,C,"C strings and null terminators",P1,NOT STARTED
+C-11,C,"Value vs pointer parameters",P1,NOT STARTED
+C-12,C,"Function pointers",P1,NOT STARTED
+C-13,C,"Static locals",P1,NOT STARTED
+C-14,C,"Bit fields and VLAs",P1,NOT STARTED
+C-15,C,"Enums and bools",P1,NOT STARTED
+C-16,C,"scanf/fgets/getchar",P1,NOT STARTED
+CPP-01,CPP,"C++17 GNU toolchain",P1,NOT STARTED
+CPP-02,CPP,"Constructors/destructors and this",P1,NOT STARTED
+CPP-03,CPP,"Copy/move semantics",P1,NOT STARTED
+CPP-04,CPP,"Reference and rvalue parameters",P1,NOT STARTED
+CPP-05,CPP,"Multiple/virtual inheritance",P1,NOT STARTED
+CPP-06,CPP,"Dynamic object type",P1,NOT STARTED
+CPP-07,CPP,"std::string/vector/array",P1,NOT STARTED
+CPP-08,CPP,"std::bitset/tuple/optional/variant",P1,NOT STARTED
+CPP-09,CPP,"Iterators",P1,NOT STARTED
+CPP-10,CPP,"Smart pointer reference counts",P1,NOT STARTED
+CPP-11,CPP,"Lambda calls",P1,NOT STARTED
+CPP-12,CPP,"Exception throw/catch",P1,NOT STARTED
+CPP-13,CPP,"cin/getline",P1,NOT STARTED
+CPP-14,CPP,"Scope destruction and lifetimes",P1,NOT STARTED
+JS-01,JS,"ES6 synchronous runtime",P1,PARTIALLY IMPLEMENTED
+JS-02,JS,"Scopes and variables",P1,PARTIALLY IMPLEMENTED
+JS-03,JS,"Arrays and reference aliasing",P1,PARTIALLY IMPLEMENTED
+JS-04,JS,"Objects/Map/Set",P1,PARTIALLY IMPLEMENTED
+JS-05,JS,"Classes and this",P1,NOT STARTED
+JS-06,JS,"Inheritance",P1,NOT STARTED
+JS-07,JS,"Function objects and arrow functions",P1,PARTIALLY IMPLEMENTED
+JS-08,JS,"Higher-order callbacks",P1,PARTIALLY IMPLEMENTED
+JS-09,JS,"Closures",P1,PARTIALLY IMPLEMENTED
+JS-10,JS,"Recursion",P1,PARTIALLY IMPLEMENTED
+JS-11,JS,"Console output",P1,PARTIALLY IMPLEMENTED
+JS-12,JS,"Step and timeout limits",P1,PARTIALLY IMPLEMENTED
+SHARE-01,SHARE,"No-account run",P1,PARTIALLY IMPLEMENTED
+SHARE-02,SHARE,"Code deep link",P1,PARTIALLY IMPLEMENTED
+SHARE-03,SHARE,"Language/version in link",P1,PARTIALLY IMPLEMENTED
+SHARE-04,SHARE,"Inputs in link",P1,PARTIALLY IMPLEMENTED
+SHARE-05,SHARE,"Selected trace step in link",P1,PARTIALLY IMPLEMENTED
+SHARE-06,SHARE,"Embed mode and dimensions",P1,PARTIALLY IMPLEMENTED
+SHARE-07,SHARE,"Backward compatible URLs",P1,PARTIALLY IMPLEMENTED
+SHARE-08,SHARE,"Reproducible run metadata",P1,PARTIALLY IMPLEMENTED
+TEACH-01,TEACH,"Teacher eligibility flow",P2,BLOCKED
+TEACH-02,TEACH,"Ad-free presentation",P2,PARTIALLY IMPLEMENTED
+TEACH-03,TEACH,"Premium controls",P2,BLOCKED
+SEC-01,SEC,"No file/network access",P0,PARTIALLY IMPLEMENTED
+SEC-02,SEC,"Separate runner trust boundary",P0,BLOCKED
+SEC-03,SEC,"CPU/memory/output/trace budgets",P0,PARTIALLY IMPLEMENTED
+SEC-04,SEC,"Deadline and cancellation",P0,PARTIALLY IMPLEMENTED
+SEC-05,SEC,"Deterministic sandbox cleanup",P0,PARTIALLY IMPLEMENTED
+SEC-06,SEC,"Rate/concurrency limits",P0,NOT STARTED
+SEC-07,SEC,"No secrets in runtime",P0,PARTIALLY IMPLEMENTED
+SEC-08,SEC,"Browser integration and adversarial tests",P0,PARTIALLY IMPLEMENTED
+SITE-01,SITE,"Homepage and language navigation",P0,PARTIALLY IMPLEMENTED
+SITE-02,SITE,"Searchable original example library",P0,PARTIALLY IMPLEMENTED
+SITE-03,SITE,"Course guides and AP study resource",P1,PARTIALLY IMPLEMENTED
+SITE-04,SITE,"Educator walkthrough and embedding guide",P1,PARTIALLY IMPLEMENTED
+SITE-05,SITE,"About, privacy, support and terms",P1,PARTIALLY IMPLEMENTED
+SITE-06,SITE,"Desktop and mobile layout",P0,PARTIALLY IMPLEMENTED
+SITE-07,SITE,"Independent identity and research isolation",P0,PARTIALLY IMPLEMENTED
+SITE-08,SITE,"Private internal repository and deployment access",P0,BLOCKED
+SITE-09,SITE,"Full interactive comparison",P0,BLOCKED
+SITE-10,SITE,"Independent release verification",P0,BLOCKED

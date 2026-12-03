@@ -1,0 +1,2 @@
+# Testing
+Python unit and curriculum output checks; Node differential JS fixture tests, scope, closure, identity, error/budget and host-access checks; graph tests; Chromium editor/replay/input/links/embed/filter and JS workflows. Add Firefox/WebKit, accessibility, independent live browser, native differential, security and performance verification. Test dead links in shipped tree. No test may be marked passed without execution.

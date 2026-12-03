@@ -1,0 +1,1 @@
+const fs=require('node:fs'),path=require('node:path');const dir=path.dirname(require.resolve('acorn/package.json'));fs.mkdirSync('public/vendor',{recursive:true});fs.copyFileSync(path.join(dir,'dist/acorn.js'),'public/vendor/acorn.js');fs.copyFileSync(path.join(dir,'LICENSE'),'public/vendor/ACORN-LICENSE.txt');console.log('Parser and license installed in static output');

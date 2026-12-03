@@ -1,2 +1,0 @@
-# Historical licensed source
-The user confirmed recreation permission. Exact historical renderer, styles, editor HTML, logger, encoder, catalog and embed adapter are archived here under the retained upstream license. Do not run the old logger against untrusted submissions or deploy the legacy HTML as-is. Python 3.6-era code and obsolete frontend dependencies are not the current 2026 runtime. Archive is outside public deployment. Review third-party dependencies and notices before activation.

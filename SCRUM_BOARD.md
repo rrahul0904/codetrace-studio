@@ -1,0 +1,137 @@
+# Scrum board
+## BLOCKED
+- TEACH-01: Teacher eligibility flow
+- TEACH-03: Premium controls
+- SEC-02: Separate runner trust boundary
+- SITE-08: Private internal repository and deployment access
+- SITE-09: Full interactive comparison
+- SITE-10: Independent release verification
+
+## NOT STARTED
+- CORE-23: 2D array renderer
+- PY-19: Descriptors, MRO, metaclasses
+- JAVA-01: Java 25 toolchain
+- JAVA-02: JVM frame/locals
+- JAVA-03: Constructors and static initializers
+- JAVA-04: Objects and inheritance
+- JAVA-05: Arrays and 2D grids
+- JAVA-06: Primitive vs boxed values
+- JAVA-07: List and map renderers
+- JAVA-08: Set and queue renderers
+- JAVA-09: BigInteger/BigDecimal/StringBuilder
+- JAVA-10: Scanner/BufferedReader/System.in
+- JAVA-11: IO.readln and IO.println
+- JAVA-12: Exceptions and messages
+- JAVA-13: Lambdas and nested classes
+- JAVA-14: Records and sealed types
+- JAVA-15: Pattern matching and switch
+- JAVA-16: Multiple classes in one file
+- C-01: C17 GNU toolchain
+- C-02: Globals/stack/heap/read-only regions
+- C-03: Typed memory addresses
+- C-04: Byte-level hex/binary view
+- C-05: Initialization validity
+- C-06: Interior pointers and pointer arithmetic
+- C-07: malloc/free/realloc lifetimes
+- C-08: Array bounds and invalid accesses
+- C-09: Nested structs and unions
+- C-10: C strings and null terminators
+- C-11: Value vs pointer parameters
+- C-12: Function pointers
+- C-13: Static locals
+- C-14: Bit fields and VLAs
+- C-15: Enums and bools
+- C-16: scanf/fgets/getchar
+- CPP-01: C++17 GNU toolchain
+- CPP-02: Constructors/destructors and this
+- CPP-03: Copy/move semantics
+- CPP-04: Reference and rvalue parameters
+- CPP-05: Multiple/virtual inheritance
+- CPP-06: Dynamic object type
+- CPP-07: std::string/vector/array
+- CPP-08: std::bitset/tuple/optional/variant
+- CPP-09: Iterators
+- CPP-10: Smart pointer reference counts
+- CPP-11: Lambda calls
+- CPP-12: Exception throw/catch
+- CPP-13: cin/getline
+- CPP-14: Scope destruction and lifetimes
+- JS-05: Classes and this
+- JS-06: Inheritance
+- SEC-06: Rate/concurrency limits
+
+## PARTIALLY IMPLEMENTED
+- CORE-01: Language selection
+- CORE-02: Edit/run state transition
+- CORE-03: Previous/next/first/last
+- CORE-04: Timeline scrubbing
+- CORE-05: Current and previous source line
+- CORE-06: Global frame
+- CORE-07: Call-frame identity
+- CORE-08: Local variables
+- CORE-09: Return values
+- CORE-10: Exception details at step
+- CORE-11: Heap identity
+- CORE-12: Reference edges
+- CORE-13: Historical snapshots
+- CORE-14: Output per step
+- CORE-15: Input transcript and consumed cursor
+- CORE-16: Pause for input and replay
+- CORE-17: Syntax/compile/runtime errors
+- CORE-18: Limits/cancellation
+- CORE-19: Truncation metadata
+- CORE-20: Typed primitives
+- CORE-21: Cycle and alias graph
+- CORE-22: Nested/inline representation
+- CORE-24: Graph layout stability
+- PY-01: Python 3.11 version parity
+- PY-02: Assignments, loops
+- PY-03: Lists, tuples, dicts, sets
+- PY-04: Copy vs alias
+- PY-05: Recursion
+- PY-06: Return values
+- PY-07: User-defined instances and fields
+- PY-08: Classes and inheritance
+- PY-09: Exception handlers
+- PY-10: Lexical scope and closure frames
+- PY-11: Generators and yield
+- PY-12: Lambdas and callbacks
+- PY-13: Comprehensions
+- PY-14: F strings and exponentiation
+- PY-15: Defaults and keyword arguments
+- PY-16: Global/nonlocal
+- PY-17: Whitelisted stdlib
+- PY-18: Iterators and context managers
+- PY-20: Circular objects
+- JS-01: ES6 synchronous runtime
+- JS-02: Scopes and variables
+- JS-03: Arrays and reference aliasing
+- JS-04: Objects/Map/Set
+- JS-07: Function objects and arrow functions
+- JS-08: Higher-order callbacks
+- JS-09: Closures
+- JS-10: Recursion
+- JS-11: Console output
+- JS-12: Step and timeout limits
+- SHARE-01: No-account run
+- SHARE-02: Code deep link
+- SHARE-03: Language/version in link
+- SHARE-04: Inputs in link
+- SHARE-05: Selected trace step in link
+- SHARE-06: Embed mode and dimensions
+- SHARE-07: Backward compatible URLs
+- SHARE-08: Reproducible run metadata
+- TEACH-02: Ad-free presentation
+- SEC-01: No file/network access
+- SEC-03: CPU/memory/output/trace budgets
+- SEC-04: Deadline and cancellation
+- SEC-05: Deterministic sandbox cleanup
+- SEC-07: No secrets in runtime
+- SEC-08: Browser integration and adversarial tests
+- SITE-01: Homepage and language navigation
+- SITE-02: Searchable original example library
+- SITE-03: Course guides and AP study resource
+- SITE-04: Educator walkthrough and embedding guide
+- SITE-05: About, privacy, support and terms
+- SITE-06: Desktop and mobile layout
+- SITE-07: Independent identity and research isolation

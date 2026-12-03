@@ -80,7 +80,7 @@ try:
     assert page.locator('#memory-graph [data-kind="closure"]').count()>0
   page.goto(url+'articles/python-visualizer.html')
   expect(page.get_by_role('heading',name='Python through execution diagrams')).to_be_visible()
-  page.get_by_role('link',name='Visualize example').first.click()
+  page.get_by_role('link',name='Run Daily reading total').click()
   expect(page.locator('#status')).to_contain_text('Recorded',timeout=65000)
   page.locator('#last').click()
   expect(page.locator('#stdout')).to_contain_text('35')

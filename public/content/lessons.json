@@ -272,7 +272,7 @@
       "expectedStdout": "dark\n",
       "question": "Is mirror a new object?",
       "answer": "No. It references original.",
-      "executable": false,
+      "executable": true,
       "author": "CodeTrace Studio"
     },
     {
@@ -285,7 +285,7 @@
       "expectedStdout": "60\n",
       "question": "Where is rate retained?",
       "answer": "In the returned function's lexical environment.",
-      "executable": false,
+      "executable": true,
       "author": "CodeTrace Studio"
     },
     {
@@ -298,7 +298,7 @@
       "expectedStdout": "30\n",
       "question": "How many additions occur?",
       "answer": "Three.",
-      "executable": false,
+      "executable": true,
       "author": "CodeTrace Studio"
     },
     {

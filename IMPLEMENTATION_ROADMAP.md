@@ -1,0 +1,2 @@
+# Roadmap
+1. Reconcile and repair current branded build. 2. Complete JavaScript subset and coverage. 3. Evaluate approved isolated Java/C/C++ execution and genuine trace capture; no spend without approval. 4. Close Python and graph parity. 5. Expand curriculum, share and educator workflows. 6. Security, accessibility, visual and independent deployment acceptance. See ENGINEERING_LEDGER.json for all items.

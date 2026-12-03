@@ -42,7 +42,7 @@ class CurriculumTests(unittest.TestCase):
  def test_public_links_and_content(self):
   self.assertFalse((root/'examples/upstream').exists())
   for p in root.rglob('*.html'):
-   html=p.read_text();self.assertNotIn('/examples/upstream/',html);self.assertNotIn('Python Tutor example library',html)
+   html=p.read_text();self.assertNotIn('/examples/upstream/',html);self.assertNotIn('Historical research attribution',html)
    links=Links();links.feed(html)
    for href in links.links:
     u=urlsplit(href)

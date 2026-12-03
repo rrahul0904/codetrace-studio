@@ -1,0 +1,2 @@
+# CodeTrace Studio internal evaluation
+Original branded five-language visual programming workbench. Source editing, execution, step navigation, observed memory relationships, output, input, share/embed, original learning content and educator workflows. Scope provisional until authorized interactive inventory complete. No account required for execution within protected preview. Native runtimes and teacher administration not implemented. No commercial use.

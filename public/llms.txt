@@ -1,6 +1,6 @@
 # CodeTrace Studio
-Independent visual programming lab with original learning content. Restricted Python execution and replay in a browser worker. JavaScript, Java, C, C++ study guides are read-only.
-Original curriculum: /content/lessons.json
+Independent visual programming lab. Restricted Python and synchronous JavaScript subset execution with memory replay in browser workers. Java, C and C++ study guides are read-only.
+Curriculum: /content/lessons.json
 Examples: /examples.html
 Guides: /guides.html
 Visualizer: /visualize.html

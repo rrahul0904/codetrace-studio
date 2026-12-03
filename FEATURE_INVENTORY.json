@@ -1,0 +1,792 @@
+{
+  "provisional": true,
+  "total": 131,
+  "features": [
+    {
+      "id": "CORE-01",
+      "module": "CORE",
+      "feature": "Language selection",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-02",
+      "module": "CORE",
+      "feature": "Edit/run state transition",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-03",
+      "module": "CORE",
+      "feature": "Previous/next/first/last",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-04",
+      "module": "CORE",
+      "feature": "Timeline scrubbing",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-05",
+      "module": "CORE",
+      "feature": "Current and previous source line",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-06",
+      "module": "CORE",
+      "feature": "Global frame",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-07",
+      "module": "CORE",
+      "feature": "Call-frame identity",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-08",
+      "module": "CORE",
+      "feature": "Local variables",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-09",
+      "module": "CORE",
+      "feature": "Return values",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-10",
+      "module": "CORE",
+      "feature": "Exception details at step",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-11",
+      "module": "CORE",
+      "feature": "Heap identity",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-12",
+      "module": "CORE",
+      "feature": "Reference edges",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-13",
+      "module": "CORE",
+      "feature": "Historical snapshots",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-14",
+      "module": "CORE",
+      "feature": "Output per step",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-15",
+      "module": "CORE",
+      "feature": "Input transcript and consumed cursor",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-16",
+      "module": "CORE",
+      "feature": "Pause for input and replay",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-17",
+      "module": "CORE",
+      "feature": "Syntax/compile/runtime errors",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-18",
+      "module": "CORE",
+      "feature": "Limits/cancellation",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-19",
+      "module": "CORE",
+      "feature": "Truncation metadata",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-20",
+      "module": "CORE",
+      "feature": "Typed primitives",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-21",
+      "module": "CORE",
+      "feature": "Cycle and alias graph",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-22",
+      "module": "CORE",
+      "feature": "Nested/inline representation",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-23",
+      "module": "CORE",
+      "feature": "2D array renderer",
+      "priority": "P0"
+    },
+    {
+      "id": "CORE-24",
+      "module": "CORE",
+      "feature": "Graph layout stability",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-01",
+      "module": "PY",
+      "feature": "Python 3.11 version parity",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-02",
+      "module": "PY",
+      "feature": "Assignments, loops",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-03",
+      "module": "PY",
+      "feature": "Lists, tuples, dicts, sets",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-04",
+      "module": "PY",
+      "feature": "Copy vs alias",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-05",
+      "module": "PY",
+      "feature": "Recursion",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-06",
+      "module": "PY",
+      "feature": "Return values",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-07",
+      "module": "PY",
+      "feature": "User-defined instances and fields",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-08",
+      "module": "PY",
+      "feature": "Classes and inheritance",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-09",
+      "module": "PY",
+      "feature": "Exception handlers",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-10",
+      "module": "PY",
+      "feature": "Lexical scope and closure frames",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-11",
+      "module": "PY",
+      "feature": "Generators and yield",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-12",
+      "module": "PY",
+      "feature": "Lambdas and callbacks",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-13",
+      "module": "PY",
+      "feature": "Comprehensions",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-14",
+      "module": "PY",
+      "feature": "F strings and exponentiation",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-15",
+      "module": "PY",
+      "feature": "Defaults and keyword arguments",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-16",
+      "module": "PY",
+      "feature": "Global/nonlocal",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-17",
+      "module": "PY",
+      "feature": "Whitelisted stdlib",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-18",
+      "module": "PY",
+      "feature": "Iterators and context managers",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-19",
+      "module": "PY",
+      "feature": "Descriptors, MRO, metaclasses",
+      "priority": "P0"
+    },
+    {
+      "id": "PY-20",
+      "module": "PY",
+      "feature": "Circular objects",
+      "priority": "P0"
+    },
+    {
+      "id": "JAVA-01",
+      "module": "JAVA",
+      "feature": "Java 25 toolchain",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-02",
+      "module": "JAVA",
+      "feature": "JVM frame/locals",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-03",
+      "module": "JAVA",
+      "feature": "Constructors and static initializers",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-04",
+      "module": "JAVA",
+      "feature": "Objects and inheritance",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-05",
+      "module": "JAVA",
+      "feature": "Arrays and 2D grids",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-06",
+      "module": "JAVA",
+      "feature": "Primitive vs boxed values",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-07",
+      "module": "JAVA",
+      "feature": "List and map renderers",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-08",
+      "module": "JAVA",
+      "feature": "Set and queue renderers",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-09",
+      "module": "JAVA",
+      "feature": "BigInteger/BigDecimal/StringBuilder",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-10",
+      "module": "JAVA",
+      "feature": "Scanner/BufferedReader/System.in",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-11",
+      "module": "JAVA",
+      "feature": "IO.readln and IO.println",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-12",
+      "module": "JAVA",
+      "feature": "Exceptions and messages",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-13",
+      "module": "JAVA",
+      "feature": "Lambdas and nested classes",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-14",
+      "module": "JAVA",
+      "feature": "Records and sealed types",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-15",
+      "module": "JAVA",
+      "feature": "Pattern matching and switch",
+      "priority": "P1"
+    },
+    {
+      "id": "JAVA-16",
+      "module": "JAVA",
+      "feature": "Multiple classes in one file",
+      "priority": "P1"
+    },
+    {
+      "id": "C-01",
+      "module": "C",
+      "feature": "C17 GNU toolchain",
+      "priority": "P1"
+    },
+    {
+      "id": "C-02",
+      "module": "C",
+      "feature": "Globals/stack/heap/read-only regions",
+      "priority": "P1"
+    },
+    {
+      "id": "C-03",
+      "module": "C",
+      "feature": "Typed memory addresses",
+      "priority": "P1"
+    },
+    {
+      "id": "C-04",
+      "module": "C",
+      "feature": "Byte-level hex/binary view",
+      "priority": "P1"
+    },
+    {
+      "id": "C-05",
+      "module": "C",
+      "feature": "Initialization validity",
+      "priority": "P1"
+    },
+    {
+      "id": "C-06",
+      "module": "C",
+      "feature": "Interior pointers and pointer arithmetic",
+      "priority": "P1"
+    },
+    {
+      "id": "C-07",
+      "module": "C",
+      "feature": "malloc/free/realloc lifetimes",
+      "priority": "P1"
+    },
+    {
+      "id": "C-08",
+      "module": "C",
+      "feature": "Array bounds and invalid accesses",
+      "priority": "P1"
+    },
+    {
+      "id": "C-09",
+      "module": "C",
+      "feature": "Nested structs and unions",
+      "priority": "P1"
+    },
+    {
+      "id": "C-10",
+      "module": "C",
+      "feature": "C strings and null terminators",
+      "priority": "P1"
+    },
+    {
+      "id": "C-11",
+      "module": "C",
+      "feature": "Value vs pointer parameters",
+      "priority": "P1"
+    },
+    {
+      "id": "C-12",
+      "module": "C",
+      "feature": "Function pointers",
+      "priority": "P1"
+    },
+    {
+      "id": "C-13",
+      "module": "C",
+      "feature": "Static locals",
+      "priority": "P1"
+    },
+    {
+      "id": "C-14",
+      "module": "C",
+      "feature": "Bit fields and VLAs",
+      "priority": "P1"
+    },
+    {
+      "id": "C-15",
+      "module": "C",
+      "feature": "Enums and bools",
+      "priority": "P1"
+    },
+    {
+      "id": "C-16",
+      "module": "C",
+      "feature": "scanf/fgets/getchar",
+      "priority": "P1"
+    },
+    {
+      "id": "CPP-01",
+      "module": "CPP",
+      "feature": "C++17 GNU toolchain",
+      "priority": "P1"
+    },
+    {
+      "id": "CPP-02",
+      "module": "CPP",
+      "feature": "Constructors/destructors and this",
+      "priority": "P1"
+    },
+    {
+      "id": "CPP-03",
+      "module": "CPP",
+      "feature": "Copy/move semantics",
+      "priority": "P1"
+    },
+    {
+      "id": "CPP-04",
+      "module": "CPP",
+      "feature": "Reference and rvalue parameters",
+      "priority": "P1"
+    },
+    {
+      "id": "CPP-05",
+      "module": "CPP",
+      "feature": "Multiple/virtual inheritance",
+      "priority": "P1"
+    },
+    {
+      "id": "CPP-06",
+      "module": "CPP",
+      "feature": "Dynamic object type",
+      "priority": "P1"
+    },
+    {
+      "id": "CPP-07",
+      "module": "CPP",
+      "feature": "std::string/vector/array",
+      "priority": "P1"
+    },
+    {
+      "id": "CPP-08",
+      "module": "CPP",
+      "feature": "std::bitset/tuple/optional/variant",
+      "priority": "P1"
+    },
+    {
+      "id": "CPP-09",
+      "module": "CPP",
+      "feature": "Iterators",
+      "priority": "P1"
+    },
+    {
+      "id": "CPP-10",
+      "module": "CPP",
+      "feature": "Smart pointer reference counts",
+      "priority": "P1"
+    },
+    {
+      "id": "CPP-11",
+      "module": "CPP",
+      "feature": "Lambda calls",
+      "priority": "P1"
+    },
+    {
+      "id": "CPP-12",
+      "module": "CPP",
+      "feature": "Exception throw/catch",
+      "priority": "P1"
+    },
+    {
+      "id": "CPP-13",
+      "module": "CPP",
+      "feature": "cin/getline",
+      "priority": "P1"
+    },
+    {
+      "id": "CPP-14",
+      "module": "CPP",
+      "feature": "Scope destruction and lifetimes",
+      "priority": "P1"
+    },
+    {
+      "id": "JS-01",
+      "module": "JS",
+      "feature": "ES6 synchronous runtime",
+      "priority": "P1"
+    },
+    {
+      "id": "JS-02",
+      "module": "JS",
+      "feature": "Scopes and variables",
+      "priority": "P1"
+    },
+    {
+      "id": "JS-03",
+      "module": "JS",
+      "feature": "Arrays and reference aliasing",
+      "priority": "P1"
+    },
+    {
+      "id": "JS-04",
+      "module": "JS",
+      "feature": "Objects/Map/Set",
+      "priority": "P1"
+    },
+    {
+      "id": "JS-05",
+      "module": "JS",
+      "feature": "Classes and this",
+      "priority": "P1"
+    },
+    {
+      "id": "JS-06",
+      "module": "JS",
+      "feature": "Inheritance",
+      "priority": "P1"
+    },
+    {
+      "id": "JS-07",
+      "module": "JS",
+      "feature": "Function objects and arrow functions",
+      "priority": "P1"
+    },
+    {
+      "id": "JS-08",
+      "module": "JS",
+      "feature": "Higher-order callbacks",
+      "priority": "P1"
+    },
+    {
+      "id": "JS-09",
+      "module": "JS",
+      "feature": "Closures",
+      "priority": "P1"
+    },
+    {
+      "id": "JS-10",
+      "module": "JS",
+      "feature": "Recursion",
+      "priority": "P1"
+    },
+    {
+      "id": "JS-11",
+      "module": "JS",
+      "feature": "Console output",
+      "priority": "P1"
+    },
+    {
+      "id": "JS-12",
+      "module": "JS",
+      "feature": "Step and timeout limits",
+      "priority": "P1"
+    },
+    {
+      "id": "SHARE-01",
+      "module": "SHARE",
+      "feature": "No-account run",
+      "priority": "P1"
+    },
+    {
+      "id": "SHARE-02",
+      "module": "SHARE",
+      "feature": "Code deep link",
+      "priority": "P1"
+    },
+    {
+      "id": "SHARE-03",
+      "module": "SHARE",
+      "feature": "Language/version in link",
+      "priority": "P1"
+    },
+    {
+      "id": "SHARE-04",
+      "module": "SHARE",
+      "feature": "Inputs in link",
+      "priority": "P1"
+    },
+    {
+      "id": "SHARE-05",
+      "module": "SHARE",
+      "feature": "Selected trace step in link",
+      "priority": "P1"
+    },
+    {
+      "id": "SHARE-06",
+      "module": "SHARE",
+      "feature": "Embed mode and dimensions",
+      "priority": "P1"
+    },
+    {
+      "id": "SHARE-07",
+      "module": "SHARE",
+      "feature": "Backward compatible URLs",
+      "priority": "P1"
+    },
+    {
+      "id": "SHARE-08",
+      "module": "SHARE",
+      "feature": "Reproducible run metadata",
+      "priority": "P1"
+    },
+    {
+      "id": "TEACH-01",
+      "module": "TEACH",
+      "feature": "Teacher eligibility flow",
+      "priority": "P2"
+    },
+    {
+      "id": "TEACH-02",
+      "module": "TEACH",
+      "feature": "Ad-free presentation",
+      "priority": "P2"
+    },
+    {
+      "id": "TEACH-03",
+      "module": "TEACH",
+      "feature": "Premium controls",
+      "priority": "P2"
+    },
+    {
+      "id": "SEC-01",
+      "module": "SEC",
+      "feature": "No file/network access",
+      "priority": "P0"
+    },
+    {
+      "id": "SEC-02",
+      "module": "SEC",
+      "feature": "Separate runner trust boundary",
+      "priority": "P0"
+    },
+    {
+      "id": "SEC-03",
+      "module": "SEC",
+      "feature": "CPU/memory/output/trace budgets",
+      "priority": "P0"
+    },
+    {
+      "id": "SEC-04",
+      "module": "SEC",
+      "feature": "Deadline and cancellation",
+      "priority": "P0"
+    },
+    {
+      "id": "SEC-05",
+      "module": "SEC",
+      "feature": "Deterministic sandbox cleanup",
+      "priority": "P0"
+    },
+    {
+      "id": "SEC-06",
+      "module": "SEC",
+      "feature": "Rate/concurrency limits",
+      "priority": "P0"
+    },
+    {
+      "id": "SEC-07",
+      "module": "SEC",
+      "feature": "No secrets in runtime",
+      "priority": "P0"
+    },
+    {
+      "id": "SEC-08",
+      "module": "SEC",
+      "feature": "Browser integration and adversarial tests",
+      "priority": "P0"
+    },
+    {
+      "id": "SITE-01",
+      "module": "SITE",
+      "feature": "Homepage and language navigation",
+      "priority": "P0"
+    },
+    {
+      "id": "SITE-02",
+      "module": "SITE",
+      "feature": "Searchable original example library",
+      "priority": "P0"
+    },
+    {
+      "id": "SITE-03",
+      "module": "SITE",
+      "feature": "Course guides and AP study resource",
+      "priority": "P1"
+    },
+    {
+      "id": "SITE-04",
+      "module": "SITE",
+      "feature": "Educator walkthrough and embedding guide",
+      "priority": "P1"
+    },
+    {
+      "id": "SITE-05",
+      "module": "SITE",
+      "feature": "About, privacy, support and terms",
+      "priority": "P1"
+    },
+    {
+      "id": "SITE-06",
+      "module": "SITE",
+      "feature": "Desktop and mobile layout",
+      "priority": "P0"
+    },
+    {
+      "id": "SITE-07",
+      "module": "SITE",
+      "feature": "Independent identity and research isolation",
+      "priority": "P0"
+    },
+    {
+      "id": "SITE-08",
+      "module": "SITE",
+      "feature": "Private internal repository and deployment access",
+      "priority": "P0"
+    },
+    {
+      "id": "SITE-09",
+      "module": "SITE",
+      "feature": "Full interactive comparison",
+      "priority": "P0"
+    },
+    {
+      "id": "SITE-10",
+      "module": "SITE",
+      "feature": "Independent release verification",
+      "priority": "P0"
+    }
+  ]
+}

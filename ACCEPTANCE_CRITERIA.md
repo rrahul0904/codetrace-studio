@@ -1,0 +1,2 @@
+# Shipping contract
+Each applicable inventory item needs exact-SHA implementation, passing positive/negative unit/integration/browser tests, actual deployed behavior, independent review, branding audit, access restriction and owner acceptance. No placeholders in released scope. Native adapters must run genuine code in a separate bounded trust boundary. Full parity denominator remains provisional. Release NO-GO while P0/P1 gaps or source/access blockers remain.

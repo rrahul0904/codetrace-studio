@@ -1,0 +1,2 @@
+# Architecture
+Browser editor → worker → versioned trace → SVG and text replay. Python uses pinned Pyodide and restricted AST validation; JavaScript uses pinned bundled Acorn and an independent bounded AST interpreter. No arbitrary native eval or server-side code submission. State: transient traces, browser-local source per language, URL fragment sharing. No database provisioned. Native runtime requires separate isolated compute, rate limits, network restrictions and approved budget. Graph is logical observed identity, not native addresses or GC.

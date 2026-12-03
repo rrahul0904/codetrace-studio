@@ -1,0 +1,2 @@
+# Security review (not certification)
+No learner source evaluated by host eval/Function; AST interpreter allows selected operations on internal values, with bounds and property restrictions. Python worker restrictions are not a security boundary. No untrusted server execution. Test host escape, timeout, object caps, malformed inputs, XSS, CSP, isolation and dependencies. Public GitHub history and deployment access must be reviewed before internal launch. No secrets or paid compute provisioned.
