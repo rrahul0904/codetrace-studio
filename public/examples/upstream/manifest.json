@@ -105,6 +105,78 @@
       "upstreamBlob": "6d054b21f13e27788cd4276c94723592c5a451c0",
       "file": "/examples/upstream/cpp/cpp-pass-by-ref.cpp",
       "code": "// Example C++ code for OPT\n// From: http://www.inference.phy.cam.ac.uk/teaching/comput/C++/examples/SortReference2.shtml\n\n// SortReference2.cc\n// Program to sort two numbers using call by reference. \n// Smallest number is output first.\n\n#include <iostream>\nusing namespace std;\n\n// Function prototype for call by reference using pointers\n// see http://www-h.eng.cam.ac.uk/help/tpl/languages/C++/argsC++.html\n// for further advice.\nvoid swap(float &x, float &y);\nvoid swap2(float *px, float *py);\nvoid swap2b(float *px, float *py);\n\nint main()\n{\n   float a, b;\n\n   a = 2.71;\n   b = 3.14;\n   \n   swap(a, b);\n   swap2(&a, &b);\n   swap2b(&a, &b);\n\n   return 0;\n}\n\n// A function definition for call by reference\n// The variables x and y will have their values changed.\n\nvoid swap(float &x, float &y)\n// Swaps x and y data of calling function\n{\n   float temp;\n\n   temp = x;\n   x = y;\n   y = temp;\n}\n\nvoid swap2(float *px, float *py) // Here the arguments are pointers\n// Swaps x and y data of calling function\n{\n   float temp;\n\n   temp = *px;  // to find the value associated with the pointer px, use *px\n   *px = *py;\n   *py = temp;\n}\n\nvoid swap2b(float *px, float *py)\n// Swaps x and y data of calling function\n{\n   float temp;\n\n   temp = px[0];  // A synonym for *px is px[0]\n   px[0] = py[0];\n   py[0] = temp;\n}\n"
+    },
+    {
+      "language": "python",
+      "title": "Nested tuple identity",
+      "source": "v3/example-code/aliasing/aliasing3.txt",
+      "upstreamBlob": "fcb9e9c63c46ea323a612af68c4b032187440a10",
+      "file": "/examples/upstream/python/aliasing3.txt",
+      "expectedStdout": "",
+      "code": "l1, l2, l3, l4 = 1, 2, 3, 4\n\nt1 = (l1, l2)\nt2 = (l3, l4)\nt = (t1, t2)\nu = ((1, 2), (3, 4))\nv = u[0]\n"
+    },
+    {
+      "language": "python",
+      "title": "Circular list",
+      "source": "v3/example-code/aliasing/aliasing4.txt",
+      "upstreamBlob": "7ca952d22df20213e6101467e6120c7b13cee3ee",
+      "file": "/examples/upstream/python/aliasing4.txt",
+      "expectedStdout": "",
+      "code": "x = [1, 2, 3]\nx.append(x)\n"
+    },
+    {
+      "language": "python",
+      "title": "Linked tuples",
+      "source": "v3/example-code/aliasing/aliasing5.txt",
+      "upstreamBlob": "232486f7cb7d2cd65ea4d5c4736869d9e5cbbb0c",
+      "file": "/examples/upstream/python/aliasing5.txt",
+      "expectedStdout": "",
+      "code": "x = None\nfor i in range(5, 0, -1):\n  x = (i, x)\n"
+    },
+    {
+      "language": "python",
+      "title": "Nested closures",
+      "source": "v3/example-code/closures/closure3.txt",
+      "upstreamBlob": "9a34ed2d1afb3ddcae17780a010dd004270f7e93",
+      "file": "/examples/upstream/python/closure3.txt",
+      "expectedStdout": "",
+      "code": "def foo(x):\n    def bar(y):\n        def baz(z):\n            return len(x) + len(y) + len(z)\n        return baz\n    return bar([4,5,6,7])\n\nl = [1,2,3]\nx = foo(l)\nx([8,9,10,11,12])\n"
+    },
+    {
+      "language": "python",
+      "title": "Independent closure state",
+      "source": "v3/example-code/closures/closure4.txt",
+      "upstreamBlob": "6646257126094cde53ee377f7e01e0f0387134c6",
+      "file": "/examples/upstream/python/closure4.txt",
+      "expectedStdout": "",
+      "code": "def f(x):\n    def g(y):\n        return x + y\n    return g\n\ng1 = f(1)\ng2 = f(2)\ng1(3) + g2(4)\n"
+    },
+    {
+      "language": "python",
+      "title": "Recursive closures",
+      "source": "v3/example-code/closures/closure5.txt",
+      "upstreamBlob": "df094d24727c9b69e01b842987d34601c0e46eb9",
+      "file": "/examples/upstream/python/closure5.txt",
+      "expectedStdout": "",
+      "code": "def f(x):\n    def g(y, z):\n        if z == 0:\n            return y\n        return g(x+y+z, z-1)\n    return lambda: g(0, x)\n\nfoo = f(3)\nbar = f(4)\nbaz = foo() + bar()\n"
+    },
+    {
+      "language": "python",
+      "title": "For-else control flow",
+      "source": "v3/example-code/for-else.txt",
+      "upstreamBlob": "1eaf5fff7f18130b79487d01c2034e96e3ac090e",
+      "file": "/examples/upstream/python/for-else.txt",
+      "expectedStdout": "2\n3\n5\n7\n",
+      "code": "# find primes using a for-else construct\nfor n in range(2, 10):\n    x_range = range(2, n)\n    for x in x_range:\n        if n % x == 0:\n            break\n    else:\n        # loop fell through without finding a factor\n        print(n)\n"
+    },
+    {
+      "language": "python",
+      "title": "List and tuple chains",
+      "source": "v3/example-code/linked-lists/ll1.txt",
+      "upstreamBlob": "223f228be31071eb80011a22e6a7cd4e94cfb2d3",
+      "file": "/examples/upstream/python/ll1.txt",
+      "expectedStdout": "",
+      "code": "# use lists\nx = None\nfor i in range(6, 0, -1):\n  x = [i, x]\n\n# use tuples\ny = None\nfor i in range(6, 0, -1):\n  y = (i, y)\n\nx[1][0]=y[1][1] # courtesy of John DeNero!\n\n"
     }
   ],
   "missing": []

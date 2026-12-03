@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/pathrise-eng/pathrise-python-tutor",
+  "ref": "master",
+  "files": [
+    {
+      "source": "v3/pg_logger.py",
+      "destination": "third_party/python-tutor/v3/pg_logger.py",
+      "blob": "9524549ee476ff39189e1a24c7510f1bfbd0877c"
+    },
+    {
+      "source": "v3/pg_encoder.py",
+      "destination": "third_party/python-tutor/v3/pg_encoder.py",
+      "blob": "7cf0c8ed7e642acaab153457bf6aa366a95f855c"
+    }
+  ]
+}

@@ -7,14 +7,14 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright, expect
 root=pathlib.Path(__file__).resolve().parents[1]
 vendor=root/'third_party/python-tutor'
-sys.path.insert(0,str(vendor/'v5-unity'))
+sys.path.insert(0,str(vendor/'v3'))
 from pg_logger import exec_script_str_local
 sys.path.insert(0,str(root/'public'))
 from engine import run_trace
 from legacy_bridge import to_upstream
 
 def verify_sources():
- for name in ('source-manifest.json','dependency-manifest.json'):
+ for name in ('source-manifest.json','dependency-manifest.json','matched-runtime-manifest.json'):
   for item in json.loads((vendor/name).read_text())['files']:
    raw=(root/item['destination']).read_bytes()
    digest=hashlib.sha1(('blob '+str(len(raw))+'\0').encode()+raw).hexdigest()
@@ -49,6 +49,11 @@ def main():
    shutil.copyfile(root/item['destination'],target)
   for f in ('js/pytutor.js','css/pytutor.css'):
    shutil.copyfile(vendor/'v3'/f,stage/f)
+  # Instrument the temporary copy only: preserve assertion behavior, report stack.
+  renderer=stage/'js/pytutor.js'
+  text=renderer.read_text()
+  assert "throw 'Assertion Failure';" in text
+  renderer.write_text(text.replace("throw 'Assertion Failure';", "throw new Error('Assertion Failure');"))
   (stage/'trace.js').write_text('window.traces='+json.dumps(traces)+';')
   (stage/'index.html').write_text("""<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="css/pytutor.css"><link rel="stylesheet" href="js/jquery-ui-1.11.4/jquery-ui.css"><link rel="stylesheet" href="css/jquery.qtip.css">
@@ -63,11 +68,12 @@ window.viz = new ExecutionVisualizer('viz', window.traces[location.hash.slice(1)
     for name,code,expected in fixtures+[(('modern-'+name),code,expected) for name,code,expected in fixtures]:
      page=browser.new_page(viewport={'width':1280,'height':900})
      errors=[]
-     page.on('pageerror',lambda e: errors.append(str(e)))
+     print('Checking renderer fixture:',name,flush=True)
+     page.on('pageerror',lambda e: errors.append(getattr(e,'stack',None) or str(e)))
      page.route('**/*',lambda route:route.continue_() if route.request.url.startswith('http://127.0.0.1:'+str(server.server_port)+'/') else route.abort())
      page.goto('http://127.0.0.1:'+str(server.server_port)+'/#'+name)
      expect(page.locator('#dataViz')).to_be_visible()
-     assert not errors,errors
+     assert not errors,(name,errors)
      assert page.evaluate('window.viz.curTrace.length')>2
      if page.evaluate('window.viz.curInstr')!=0:
       page.locator('#jmpFirstInstr').click()
