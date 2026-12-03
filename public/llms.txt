@@ -1,7 +1,8 @@
 # CodeTrace Studio
-Restricted Python execution replay. Java, C, C++ and JavaScript example guides only; execution adapters pending.
-Link: /visualize.html#code=ENCODED_SOURCE&py=311&mode=display&curInstr=0
-Embed: /iframe-embed.html#code=ENCODED_SOURCE&py=311
-Documentation: /for-ai-assistants.html
+Independent visual programming lab with original learning content. Restricted Python execution and replay in a browser worker. JavaScript, Java, C, C++ study guides are read-only.
+Original curriculum: /content/lessons.json
+Examples: /examples.html
 Guides: /guides.html
-Upstream license: /licenses/python-tutor-MIT.txt
+Visualizer: /visualize.html
+Embed: /iframe-embed.html
+Docs: /docs.html

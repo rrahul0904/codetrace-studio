@@ -1,24 +1,29 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java course guide | CodeTrace Studio</title><link rel="stylesheet" href="/site.css"></head><body><header class="site-nav"><a class="brand" href="/">CodeTrace Studio</a><nav aria-label="Languages"><a href="/python-compiler.html">Python</a><a href="/java.html">Java</a><a href="/c.html">C</a><a href="/cpp.html">C++</a><a href="/javascript.html">JavaScript</a></nav><nav aria-label="Resources"><a href="/guides.html">Guides</a><a href="/teacher.html">Teachers</a><a href="/docs.html">Docs</a></nav></header><main class="page"><h1>Java course guide</h1><p>Explore primitive variables, control flow, method calls and recursion. Java 25 execution is not yet implemented.</p><p class="muted">Historical Python Tutor examples reused under the <a href="/licenses/python-tutor-MIT.txt">upstream license</a>. Java examples credited to David Pritchard in the historical catalog.</p><article class="example"><h2>Variables and swapping</h2><pre>public class Variables {
-   public static void main(String[] args) {
-      String me = &quot;me&quot;;
-      String you = &quot;you&quot;;
-      String tmp = me;
-      me = you;
-      you = tmp;
-
-      int x = 5;
-      int y = 10;
-      int t = x;
-      x = y;
-      y = t;
-   }
-}</pre><span class="muted">Read-only example; execution adapter pending.</span> · <a href="/examples/upstream/java/Variables.java">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/java-example-code/Variables.java">Upstream source</a></article><article class="example"><h2>Recursion</h2><pre>public class Recursion {
-   public static void ruler(int n) {
-      if (n&gt;0) ruler(n-1);
-      System.out.println(n);
-      if (n&gt;0) ruler(n-1);
-   }
-   public static void main(String[] args) {
-      ruler(2);
-   }
-}</pre><span class="muted">Read-only example; execution adapter pending.</span> · <a href="/examples/upstream/java/Recursion.java">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/java-example-code/Recursion.java">Upstream source</a></article></main><footer><b>CodeTrace Studio</b><p>Independent educational visualizer. Not affiliated with Python Tutor.</p><a href="/guides.html">Guides</a> · <a href="/docs.html">Documentation</a> · <a href="/teacher.html">Teaching</a> · <a href="/licenses/python-tutor-MIT.txt">Upstream license</a></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java course guide | CodeTrace Studio</title><link rel="icon" href="/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css"></head><body><header class="site-nav"><a class="brand" href="/" aria-label="CodeTrace Studio home"><span class="brand-mark" aria-hidden="true">CT<span>·</span></span><span>CodeTrace <strong>Studio</strong></span></a><nav aria-label="Languages"><a href="/python-compiler.html">Python</a><a href="/javascript.html">JavaScript</a><a href="/java.html">Java</a><a href="/c.html">C</a><a href="/cpp.html">C++</a></nav><nav aria-label="Resources"><a href="/examples.html">Examples</a><a href="/guides.html">Guides</a><a href="/teacher.html">Educators</a><a href="/docs.html">Docs</a></nav></header><main class="page"><div class="eyebrow">Learning path</div><h1>Java course guide</h1><p>Learn method calls, array identity and object fields. Study these examples now; interactive Java execution is planned.</p><p class="notice">Study mode: these examples are not yet runnable in CodeTrace Studio.</p><article class="example" data-example="java-array" data-language="java" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Array references</div><h2>Shared score array</h2><pre>class Main {
+    public static void main(String[] args) {
+        int[] scores = {4, 7};
+        int[] view = scores;
+        view[0] = 9;
+        System.out.println(scores[0]);
+    }
+}</pre><p><strong>Predict:</strong> Do view and scores name separate arrays?</p><details><summary>Explanation and expected output</summary><p>No.</p><pre>9
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="java-method" data-language="java" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Methods and local values</div><h2>Calculate shelf space</h2><pre>class Main {
+    static int space(int width, int shelves) {
+        return width * shelves;
+    }
+    public static void main(String[] args) {
+        System.out.println(space(6, 4));
+    }
+}</pre><p><strong>Predict:</strong> What are the method's two parameter values?</p><details><summary>Explanation and expected output</summary><p>6 and 4.</p><pre>24
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="java-object" data-language="java" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Classes and fields</div><h2>Update a lamp</h2><pre>class Main {
+    static class Lamp {
+        int brightness = 2;
+        void brighten() { brightness++; }
+    }
+    public static void main(String[] args) {
+        Lamp lamp = new Lamp();
+        Lamp alias = lamp;
+        alias.brighten();
+        System.out.println(lamp.brightness);
+    }
+}</pre><p><strong>Predict:</strong> Which object is modified?</p><details><summary>Explanation and expected output</summary><p>The single shared Lamp object.</p><pre>3
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article></main><footer class="site-footer"><div><b>CodeTrace Studio</b><p>Understand code from the inside out.</p></div><nav aria-label="Footer"><a href="/docs.html">Documentation</a> · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a> · <a href="/about.html">About</a></nav></footer></body></html>

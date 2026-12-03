@@ -1,91 +1,46 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C and C++ course guide | CodeTrace Studio</title><link rel="stylesheet" href="/site.css"></head><body><header class="site-nav"><a class="brand" href="/">CodeTrace Studio</a><nav aria-label="Languages"><a href="/python-compiler.html">Python</a><a href="/java.html">Java</a><a href="/c.html">C</a><a href="/cpp.html">C++</a><a href="/javascript.html">JavaScript</a></nav><nav aria-label="Resources"><a href="/guides.html">Guides</a><a href="/teacher.html">Teachers</a><a href="/docs.html">Docs</a></nav></header><main class="page"><h1>C and C++ course guide</h1><p>Explore global variables and pass-by-reference behavior. Native runtime instrumentation is not yet implemented.</p><p class="muted">Historical Python Tutor examples reused under the <a href="/licenses/python-tutor-MIT.txt">upstream license</a>. Java examples credited to David Pritchard in the historical catalog.</p><article class="example"><h2>Global variables</h2><pre>// Example C code for OPT
-// adapted from pg's meng thesis
-
-int globalInt = 42;
-char* globalStr = &quot;hello\nworld\tagain!\n\n\n&quot;;
-char globalChar = 'x';
-double globalDouble = 3.14159;
-int globalIntArray[7];
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C and C++ course guide | CodeTrace Studio</title><link rel="icon" href="/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css"></head><body><header class="site-nav"><a class="brand" href="/" aria-label="CodeTrace Studio home"><span class="brand-mark" aria-hidden="true">CT<span>·</span></span><span>CodeTrace <strong>Studio</strong></span></a><nav aria-label="Languages"><a href="/python-compiler.html">Python</a><a href="/javascript.html">JavaScript</a><a href="/java.html">Java</a><a href="/c.html">C</a><a href="/cpp.html">C++</a></nav><nav aria-label="Resources"><a href="/examples.html">Examples</a><a href="/guides.html">Guides</a><a href="/teacher.html">Educators</a><a href="/docs.html">Docs</a></nav></header><main class="page"><div class="eyebrow">Learning path</div><h1>C and C++ course guide</h1><p>Understand references, pointers, structured data and ownership. Native execution and actual memory diagrams remain planned.</p><p class="notice">Study mode: these examples are not yet runnable in CodeTrace Studio.</p><article class="example" data-example="c-pointer" data-language="c" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Addresses and dereferencing</div><h2>Update through a pointer</h2><pre>#include &lt;stdio.h&gt;
+int main(void) {
+    int stock = 7;
+    int *p = &amp;stock;
+    *p += 2;
+    printf(&quot;%d\n&quot;, stock);
+    return 0;
+}</pre><p><strong>Predict:</strong> What does *p refer to?</p><details><summary>Explanation and expected output</summary><p>The integer stock.</p><pre>9
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="c-array" data-language="c" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Array indexing and pointer arithmetic</div><h2>Walk an array</h2><pre>#include &lt;stdio.h&gt;
+int main(void) {
+    int a[] = {6, 12, 18};
+    int *p = a;
+    printf(&quot;%d\n&quot;, *(p + 2));
+    return 0;
+}</pre><p><strong>Predict:</strong> How many elements does p + 2 advance?</p><details><summary>Explanation and expected output</summary><p>Two int elements.</p><pre>18
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="c-struct" data-language="c" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Struct members</div><h2>Record a parcel</h2><pre>#include &lt;stdio.h&gt;
+struct Parcel { int weight; int count; };
+int main(void) {
+    struct Parcel p = {3, 4};
+    struct Parcel *view = &amp;p;
+    view-&gt;count = 5;
+    printf(&quot;%d\n&quot;, p.weight * p.count);
+    return 0;
+}</pre><p><strong>Predict:</strong> Does view copy the parcel?</p><details><summary>Explanation and expected output</summary><p>No, it points to p.</p><pre>15
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="cpp-reference" data-language="cpp" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Pass by reference</div><h2>Adjust a total</h2><pre>#include &lt;iostream&gt;
+void add_fee(int&amp; total) { total += 4; }
 int main() {
-  int *a = &amp;globalInt;
-  char* aliasGlobalStr = globalStr;
-
-  globalIntArray[0] = 100;
-  globalIntArray[2] = 200;
-  globalIntArray[4] = 300;
-  globalIntArray[6] = 400;
-
-  // increment it!
-  aliasGlobalStr++;
-  aliasGlobalStr++;
-  aliasGlobalStr++;
-  aliasGlobalStr++;
-  aliasGlobalStr++;
-
-  return 0;
-}
-</pre><span class="muted">Read-only example; execution adapter pending.</span> · <a href="/examples/upstream/c/globals.c">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/c-example-code/globals.c">Upstream source</a></article><article class="example"><h2>Pass by reference</h2><pre>// Example C++ code for OPT
-// From: http://www.inference.phy.cam.ac.uk/teaching/comput/C++/examples/SortReference2.shtml
-
-// SortReference2.cc
-// Program to sort two numbers using call by reference. 
-// Smallest number is output first.
-
-#include &lt;iostream&gt;
-using namespace std;
-
-// Function prototype for call by reference using pointers
-// see http://www-h.eng.cam.ac.uk/help/tpl/languages/C++/argsC++.html
-// for further advice.
-void swap(float &amp;x, float &amp;y);
-void swap2(float *px, float *py);
-void swap2b(float *px, float *py);
-
-int main()
-{
-   float a, b;
-
-   a = 2.71;
-   b = 3.14;
-   
-   swap(a, b);
-   swap2(&amp;a, &amp;b);
-   swap2b(&amp;a, &amp;b);
-
-   return 0;
-}
-
-// A function definition for call by reference
-// The variables x and y will have their values changed.
-
-void swap(float &amp;x, float &amp;y)
-// Swaps x and y data of calling function
-{
-   float temp;
-
-   temp = x;
-   x = y;
-   y = temp;
-}
-
-void swap2(float *px, float *py) // Here the arguments are pointers
-// Swaps x and y data of calling function
-{
-   float temp;
-
-   temp = *px;  // to find the value associated with the pointer px, use *px
-   *px = *py;
-   *py = temp;
-}
-
-void swap2b(float *px, float *py)
-// Swaps x and y data of calling function
-{
-   float temp;
-
-   temp = px[0];  // A synonym for *px is px[0]
-   px[0] = py[0];
-   py[0] = temp;
-}
-</pre><span class="muted">Read-only example; execution adapter pending.</span> · <a href="/examples/upstream/cpp/cpp-pass-by-ref.cpp">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/cpp-example-code/cpp-pass-by-ref.cpp">Upstream source</a></article></main><footer><b>CodeTrace Studio</b><p>Independent educational visualizer. Not affiliated with Python Tutor.</p><a href="/guides.html">Guides</a> · <a href="/docs.html">Documentation</a> · <a href="/teacher.html">Teaching</a> · <a href="/licenses/python-tutor-MIT.txt">Upstream license</a></footer></body></html>
+    int price = 11;
+    add_fee(price);
+    std::cout &lt;&lt; price &lt;&lt; '\n';
+}</pre><p><strong>Predict:</strong> Why does price change in main?</p><details><summary>Explanation and expected output</summary><p>The parameter is a reference to price.</p><pre>15
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="cpp-vector" data-language="cpp" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Standard library containers</div><h2>Grow a reading list</h2><pre>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+int main() {
+    std::vector&lt;int&gt; readings{2, 3};
+    readings.push_back(5);
+    std::cout &lt;&lt; readings.size() &lt;&lt; '\n';
+}</pre><p><strong>Predict:</strong> What changes after push_back?</p><details><summary>Explanation and expected output</summary><p>The vector contains one more element.</p><pre>3
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="cpp-owner" data-language="cpp" data-level="Advanced"><div class="lesson-meta"><span>Advanced</span> · RAII and unique_ptr</div><h2>Scoped ownership</h2><pre>#include &lt;iostream&gt;
+#include &lt;memory&gt;
+int main() {
+    auto count = std::make_unique&lt;int&gt;(6);
+    *count += 1;
+    std::cout &lt;&lt; *count &lt;&lt; '\n';
+}</pre><p><strong>Predict:</strong> When does the unique_ptr release its owned object?</p><details><summary>Explanation and expected output</summary><p>When count is destroyed at scope exit.</p><pre>7
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article></main><footer class="site-footer"><div><b>CodeTrace Studio</b><p>Understand code from the inside out.</p></div><nav aria-label="Footer"><a href="/docs.html">Documentation</a> · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a> · <a href="/about.html">About</a></nav></footer></body></html>

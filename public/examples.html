@@ -1,244 +1,211 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Example library | CodeTrace Studio</title><link rel="stylesheet" href="/site.css"></head><body><header class="site-nav"><a class="brand" href="/">CodeTrace Studio</a><nav aria-label="Languages"><a href="/python-compiler.html">Python</a><a href="/java.html">Java</a><a href="/c.html">C</a><a href="/cpp.html">C++</a><a href="/javascript.html">JavaScript</a></nav><nav aria-label="Resources"><a href="/guides.html">Guides</a><a href="/teacher.html">Teachers</a><a href="/docs.html">Docs</a></nav></header><main class="page"><h1>Python Tutor example library</h1><p>20 examples from the historical licensed repository, including 14 runnable Python examples. Source and license notices are retained. This is a partial catalog, not the current complete collection.</p><nav aria-label="Example categories"><a href="#python">Python</a> · <a href="#java">Java</a> · <a href="#javascript">JavaScript</a> · <a href="#c">C</a> · <a href="#cpp">C++</a></nav><section><h2 id="python">Python</h2><article class="example" data-example="/examples/upstream/python/fact.txt"><h3>Factorial recursion</h3><pre># dumb recursive factorial
-def fact(n):
-    if (n &lt;= 1):
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Example library | CodeTrace Studio</title><link rel="icon" href="/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css"></head><body><header class="site-nav"><a class="brand" href="/" aria-label="CodeTrace Studio home"><span class="brand-mark" aria-hidden="true">CT<span>·</span></span><span>CodeTrace <strong>Studio</strong></span></a><nav aria-label="Languages"><a href="/python-compiler.html">Python</a><a href="/javascript.html">JavaScript</a><a href="/java.html">Java</a><a href="/c.html">C</a><a href="/cpp.html">C++</a></nav><nav aria-label="Resources"><a href="/examples.html">Examples</a><a href="/guides.html">Guides</a><a href="/teacher.html">Educators</a><a href="/docs.html">Docs</a></nav></header><main class="page"><div class="eyebrow">CodeTrace curriculum</div><h1>Example library</h1><p>32 original learning programs across five languages. Every lesson includes a prediction question and an explanation. Python lessons are runnable; the remaining languages are read-only until their runtime adapters are ready.</p><div class="filter-bar"><label>Search lessons<input id="lesson-search" type="search" placeholder="e.g. recursion"></label><label>Language<select id="lesson-language"><option value="">All languages</option><option value="python">Python</option><option value="javascript">JavaScript</option><option value="java">Java</option><option value="c">C</option><option value="cpp">C++</option></select></label><label>Level<select id="lesson-level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><button id="reset-filters" type="button">Reset</button></div><p id="lesson-count" role="status">32 lessons</p><article class="example" data-example="daily-total" data-language="python" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Accumulators and loops</div><h2>Daily reading total</h2><pre>minutes = [12, 8, 15]
+total = 0
+for amount in minutes:
+    total += amount
+print(total)</pre><p><strong>Predict:</strong> What is total immediately before the third addition?</p><details><summary>Explanation and expected output</summary><p>20. The first two values have been added.</p><pre>35
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=minutes%20%3D%20%5B12%2C%208%2C%2015%5D%0Atotal%20%3D%200%0Afor%20amount%20in%20minutes%3A%0A%20%20%20%20total%20%2B%3D%20amount%0Aprint(total)&amp;py=311&amp;mode=display" aria-label="Run Daily reading total">Visualize example</a> <a href="/visualize.html#code=minutes%20%3D%20%5B12%2C%208%2C%2015%5D%0Atotal%20%3D%200%0Afor%20amount%20in%20minutes%3A%0A%20%20%20%20total%20%2B%3D%20amount%0Aprint(total)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="ticket-price" data-language="python" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Conditionals</div><h2>Ticket price rule</h2><pre>age = 16
+price = 12
+if age &lt; 18:
+    price = 7
+print(price)</pre><p><strong>Predict:</strong> Which assignment changes the original price?</p><details><summary>Explanation and expected output</summary><p>The assignment inside the true branch.</p><pre>7
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=age%20%3D%2016%0Aprice%20%3D%2012%0Aif%20age%20%3C%2018%3A%0A%20%20%20%20price%20%3D%207%0Aprint(price)&amp;py=311&amp;mode=display" aria-label="Run Ticket price rule">Visualize example</a> <a href="/visualize.html#code=age%20%3D%2016%0Aprice%20%3D%2012%0Aif%20age%20%3C%2018%3A%0A%20%20%20%20price%20%3D%207%0Aprint(price)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="swap" data-language="python" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Assignment</div><h2>Swap two labels</h2><pre>left = 'east'
+right = 'west'
+left, right = right, left
+print(left, right)</pre><p><strong>Predict:</strong> Does the assignment overwrite right before reading it?</p><details><summary>Explanation and expected output</summary><p>No. The right-hand values are evaluated first.</p><pre>west east
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=left%20%3D%20'east'%0Aright%20%3D%20'west'%0Aleft%2C%20right%20%3D%20right%2C%20left%0Aprint(left%2C%20right)&amp;py=311&amp;mode=display" aria-label="Run Swap two labels">Visualize example</a> <a href="/visualize.html#code=left%20%3D%20'east'%0Aright%20%3D%20'west'%0Aleft%2C%20right%20%3D%20right%2C%20left%0Aprint(left%2C%20right)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="frequency" data-language="python" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Dictionaries</div><h2>Count fruit orders</h2><pre>orders = ['pear', 'plum', 'pear']
+counts = {}
+for fruit in orders:
+    counts[fruit] = counts.get(fruit, 0) + 1
+print(counts['pear'])</pre><p><strong>Predict:</strong> When does the pear count become two?</p><details><summary>Explanation and expected output</summary><p>On the third loop iteration.</p><pre>2
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=orders%20%3D%20%5B'pear'%2C%20'plum'%2C%20'pear'%5D%0Acounts%20%3D%20%7B%7D%0Afor%20fruit%20in%20orders%3A%0A%20%20%20%20counts%5Bfruit%5D%20%3D%20counts.get(fruit%2C%200)%20%2B%201%0Aprint(counts%5B'pear'%5D)&amp;py=311&amp;mode=display" aria-label="Run Count fruit orders">Visualize example</a> <a href="/visualize.html#code=orders%20%3D%20%5B'pear'%2C%20'plum'%2C%20'pear'%5D%0Acounts%20%3D%20%7B%7D%0Afor%20fruit%20in%20orders%3A%0A%20%20%20%20counts%5Bfruit%5D%20%3D%20counts.get(fruit%2C%200)%20%2B%201%0Aprint(counts%5B'pear'%5D)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="slice" data-language="python" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Copying and aliasing</div><h2>Independent list slice</h2><pre>days = [2, 4, 6]
+first = days[:2]
+first.append(8)
+print(days, first)</pre><p><strong>Predict:</strong> Do first and days point to the same list?</p><details><summary>Explanation and expected output</summary><p>No. Slicing creates a new list.</p><pre>[2, 4, 6] [2, 4, 8]
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=days%20%3D%20%5B2%2C%204%2C%206%5D%0Afirst%20%3D%20days%5B%3A2%5D%0Afirst.append(8)%0Aprint(days%2C%20first)&amp;py=311&amp;mode=display" aria-label="Run Independent list slice">Visualize example</a> <a href="/visualize.html#code=days%20%3D%20%5B2%2C%204%2C%206%5D%0Afirst%20%3D%20days%5B%3A2%5D%0Afirst.append(8)%0Aprint(days%2C%20first)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="function" data-language="python" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Function parameters</div><h2>Shipping calculation</h2><pre>def shipping(weight):
+    fee = weight * 2 + 3
+    return fee
+cost = shipping(5)
+print(cost)</pre><p><strong>Predict:</strong> Where is fee stored during the call?</p><details><summary>Explanation and expected output</summary><p>In the shipping function frame.</p><pre>13
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=def%20shipping(weight)%3A%0A%20%20%20%20fee%20%3D%20weight%20*%202%20%2B%203%0A%20%20%20%20return%20fee%0Acost%20%3D%20shipping(5)%0Aprint(cost)&amp;py=311&amp;mode=display" aria-label="Run Shipping calculation">Visualize example</a> <a href="/visualize.html#code=def%20shipping(weight)%3A%0A%20%20%20%20fee%20%3D%20weight%20*%202%20%2B%203%0A%20%20%20%20return%20fee%0Acost%20%3D%20shipping(5)%0Aprint(cost)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="alias" data-language="python" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Object identity</div><h2>Shared shopping basket</h2><pre>basket = ['tea']
+checkout = basket
+checkout.append('rice')
+print(basket)</pre><p><strong>Predict:</strong> Why does basket change when checkout is modified?</p><details><summary>Explanation and expected output</summary><p>Both names reference one mutable list.</p><pre>['tea', 'rice']
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=basket%20%3D%20%5B'tea'%5D%0Acheckout%20%3D%20basket%0Acheckout.append('rice')%0Aprint(basket)&amp;py=311&amp;mode=display" aria-label="Run Shared shopping basket">Visualize example</a> <a href="/visualize.html#code=basket%20%3D%20%5B'tea'%5D%0Acheckout%20%3D%20basket%0Acheckout.append('rice')%0Aprint(basket)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="circular" data-language="python" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Cycles</div><h2>Circular route</h2><pre>route = ['start']
+route.append(route)
+print(len(route))</pre><p><strong>Predict:</strong> What does the second cell reference?</p><details><summary>Explanation and expected output</summary><p>The route list itself.</p><pre>2
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=route%20%3D%20%5B'start'%5D%0Aroute.append(route)%0Aprint(len(route))&amp;py=311&amp;mode=display" aria-label="Run Circular route">Visualize example</a> <a href="/visualize.html#code=route%20%3D%20%5B'start'%5D%0Aroute.append(route)%0Aprint(len(route))&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="nested" data-language="python" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Nested references</div><h2>Shared seating row</h2><pre>row = [0, 0]
+seating = [row, row]
+row[1] = 1
+print(seating)</pre><p><strong>Predict:</strong> How many row objects exist?</p><details><summary>Explanation and expected output</summary><p>One row object is shared by two slots.</p><pre>[[0, 1], [0, 1]]
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=row%20%3D%20%5B0%2C%200%5D%0Aseating%20%3D%20%5Brow%2C%20row%5D%0Arow%5B1%5D%20%3D%201%0Aprint(seating)&amp;py=311&amp;mode=display" aria-label="Run Shared seating row">Visualize example</a> <a href="/visualize.html#code=row%20%3D%20%5B0%2C%200%5D%0Aseating%20%3D%20%5Brow%2C%20row%5D%0Arow%5B1%5D%20%3D%201%0Aprint(seating)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="recursion" data-language="python" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Recursion and returns</div><h2>Recursive stair sum</h2><pre>def stairs(n):
+    if n == 1:
         return 1
+    return n + stairs(n - 1)
+print(stairs(5))</pre><p><strong>Predict:</strong> What is the deepest parameter value?</p><details><summary>Explanation and expected output</summary><p>1, the base case.</p><pre>15
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=def%20stairs(n)%3A%0A%20%20%20%20if%20n%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20return%201%0A%20%20%20%20return%20n%20%2B%20stairs(n%20-%201)%0Aprint(stairs(5))&amp;py=311&amp;mode=display" aria-label="Run Recursive stair sum">Visualize example</a> <a href="/visualize.html#code=def%20stairs(n)%3A%0A%20%20%20%20if%20n%20%3D%3D%201%3A%0A%20%20%20%20%20%20%20%20return%201%0A%20%20%20%20return%20n%20%2B%20stairs(n%20-%201)%0Aprint(stairs(5))&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="comprehension" data-language="python" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Comprehensions</div><h2>Select even sensor readings</h2><pre>readings = [3, 8, 12, 7]
+filtered = [n * 2 for n in readings if n % 2 == 0]
+print(filtered)</pre><p><strong>Predict:</strong> Which readings are excluded?</p><details><summary>Explanation and expected output</summary><p>3 and 7.</p><pre>[16, 24]
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=readings%20%3D%20%5B3%2C%208%2C%2012%2C%207%5D%0Afiltered%20%3D%20%5Bn%20*%202%20for%20n%20in%20readings%20if%20n%20%25%202%20%3D%3D%200%5D%0Aprint(filtered)&amp;py=311&amp;mode=display" aria-label="Run Select even sensor readings">Visualize example</a> <a href="/visualize.html#code=readings%20%3D%20%5B3%2C%208%2C%2012%2C%207%5D%0Afiltered%20%3D%20%5Bn%20*%202%20for%20n%20in%20readings%20if%20n%20%25%202%20%3D%3D%200%5D%0Aprint(filtered)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="class" data-language="python" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Instances and methods</div><h2>Inventory item</h2><pre>class Stock:
+    def __init__(self, units):
+        self.units = units
+    def sell(self, amount):
+        self.units -= amount
+item = Stock(9)
+item.sell(3)
+print(item.units)</pre><p><strong>Predict:</strong> Where is units stored?</p><details><summary>Explanation and expected output</summary><p>In the item instance, not the method frame.</p><pre>6
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=class%20Stock%3A%0A%20%20%20%20def%20__init__(self%2C%20units)%3A%0A%20%20%20%20%20%20%20%20self.units%20%3D%20units%0A%20%20%20%20def%20sell(self%2C%20amount)%3A%0A%20%20%20%20%20%20%20%20self.units%20-%3D%20amount%0Aitem%20%3D%20Stock(9)%0Aitem.sell(3)%0Aprint(item.units)&amp;py=311&amp;mode=display" aria-label="Run Inventory item">Visualize example</a> <a href="/visualize.html#code=class%20Stock%3A%0A%20%20%20%20def%20__init__(self%2C%20units)%3A%0A%20%20%20%20%20%20%20%20self.units%20%3D%20units%0A%20%20%20%20def%20sell(self%2C%20amount)%3A%0A%20%20%20%20%20%20%20%20self.units%20-%3D%20amount%0Aitem%20%3D%20Stock(9)%0Aitem.sell(3)%0Aprint(item.units)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="exception" data-language="python" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Exceptions</div><h2>Handle an invalid conversion</h2><pre>try:
+    value = int('unknown')
+except ValueError:
+    value = 0
+print(value)</pre><p><strong>Predict:</strong> Does int return a number before the handler?</p><details><summary>Explanation and expected output</summary><p>No. The conversion raises ValueError.</p><pre>0
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=try%3A%0A%20%20%20%20value%20%3D%20int('unknown')%0Aexcept%20ValueError%3A%0A%20%20%20%20value%20%3D%200%0Aprint(value)&amp;py=311&amp;mode=display" aria-label="Run Handle an invalid conversion">Visualize example</a> <a href="/visualize.html#code=try%3A%0A%20%20%20%20value%20%3D%20int('unknown')%0Aexcept%20ValueError%3A%0A%20%20%20%20value%20%3D%200%0Aprint(value)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="sort" data-language="python" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Algorithms</div><h2>Insertion sort by hand</h2><pre>values = [5, 2, 4]
+for i in range(1, len(values)):
+    key = values[i]
+    j = i - 1
+    while j &gt;= 0 and values[j] &gt; key:
+        values[j + 1] = values[j]
+        j -= 1
+    values[j + 1] = key
+print(values)</pre><p><strong>Predict:</strong> Why is key kept separately?</p><details><summary>Explanation and expected output</summary><p>It preserves the value while larger entries shift.</p><pre>[2, 4, 5]
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=values%20%3D%20%5B5%2C%202%2C%204%5D%0Afor%20i%20in%20range(1%2C%20len(values))%3A%0A%20%20%20%20key%20%3D%20values%5Bi%5D%0A%20%20%20%20j%20%3D%20i%20-%201%0A%20%20%20%20while%20j%20%3E%3D%200%20and%20values%5Bj%5D%20%3E%20key%3A%0A%20%20%20%20%20%20%20%20values%5Bj%20%2B%201%5D%20%3D%20values%5Bj%5D%0A%20%20%20%20%20%20%20%20j%20-%3D%201%0A%20%20%20%20values%5Bj%20%2B%201%5D%20%3D%20key%0Aprint(values)&amp;py=311&amp;mode=display" aria-label="Run Insertion sort by hand">Visualize example</a> <a href="/visualize.html#code=values%20%3D%20%5B5%2C%202%2C%204%5D%0Afor%20i%20in%20range(1%2C%20len(values))%3A%0A%20%20%20%20key%20%3D%20values%5Bi%5D%0A%20%20%20%20j%20%3D%20i%20-%201%0A%20%20%20%20while%20j%20%3E%3D%200%20and%20values%5Bj%5D%20%3E%20key%3A%0A%20%20%20%20%20%20%20%20values%5Bj%20%2B%201%5D%20%3D%20values%5Bj%5D%0A%20%20%20%20%20%20%20%20j%20-%3D%201%0A%20%20%20%20values%5Bj%20%2B%201%5D%20%3D%20key%0Aprint(values)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="closure" data-language="python" data-level="Advanced"><div class="lesson-meta"><span>Advanced</span> · Closures and nonlocal</div><h2>Build a ticket counter</h2><pre>def ticket_machine(start):
+    current = start
+    def issue():
+        nonlocal current
+        current += 1
+        return current
+    return issue
+next_ticket = ticket_machine(100)
+print(next_ticket(), next_ticket())</pre><p><strong>Predict:</strong> Why is current still accessible after ticket_machine returns?</p><details><summary>Explanation and expected output</summary><p>The returned function retains its closure cell.</p><pre>101 102
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=def%20ticket_machine(start)%3A%0A%20%20%20%20current%20%3D%20start%0A%20%20%20%20def%20issue()%3A%0A%20%20%20%20%20%20%20%20nonlocal%20current%0A%20%20%20%20%20%20%20%20current%20%2B%3D%201%0A%20%20%20%20%20%20%20%20return%20current%0A%20%20%20%20return%20issue%0Anext_ticket%20%3D%20ticket_machine(100)%0Aprint(next_ticket()%2C%20next_ticket())&amp;py=311&amp;mode=display" aria-label="Run Build a ticket counter">Visualize example</a> <a href="/visualize.html#code=def%20ticket_machine(start)%3A%0A%20%20%20%20current%20%3D%20start%0A%20%20%20%20def%20issue()%3A%0A%20%20%20%20%20%20%20%20nonlocal%20current%0A%20%20%20%20%20%20%20%20current%20%2B%3D%201%0A%20%20%20%20%20%20%20%20return%20current%0A%20%20%20%20return%20issue%0Anext_ticket%20%3D%20ticket_machine(100)%0Aprint(next_ticket()%2C%20next_ticket())&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="generator" data-language="python" data-level="Advanced"><div class="lesson-meta"><span>Advanced</span> · Generators</div><h2>Streaming square numbers</h2><pre>def squares(limit):
+    for n in range(1, limit + 1):
+        yield n*n
+for value in squares(3):
+    print(value)</pre><p><strong>Predict:</strong> Does squares calculate all values before the loop starts?</p><details><summary>Explanation and expected output</summary><p>No. It resumes and yields one value at a time.</p><pre>1
+4
+9
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=def%20squares(limit)%3A%0A%20%20%20%20for%20n%20in%20range(1%2C%20limit%20%2B%201)%3A%0A%20%20%20%20%20%20%20%20yield%20n*n%0Afor%20value%20in%20squares(3)%3A%0A%20%20%20%20print(value)&amp;py=311&amp;mode=display" aria-label="Run Streaming square numbers">Visualize example</a> <a href="/visualize.html#code=def%20squares(limit)%3A%0A%20%20%20%20for%20n%20in%20range(1%2C%20limit%20%2B%201)%3A%0A%20%20%20%20%20%20%20%20yield%20n*n%0Afor%20value%20in%20squares(3)%3A%0A%20%20%20%20print(value)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="inheritance" data-language="python" data-level="Advanced"><div class="lesson-meta"><span>Advanced</span> · Inheritance</div><h2>Inherit a greeting</h2><pre>class Base:
+    def greet(self):
+        return 'welcome'
+class Guest(Base):
+    pass
+guest = Guest()
+print(guest.greet())</pre><p><strong>Predict:</strong> Where is greet defined?</p><details><summary>Explanation and expected output</summary><p>In Base, and inherited by Guest.</p><pre>welcome
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=class%20Base%3A%0A%20%20%20%20def%20greet(self)%3A%0A%20%20%20%20%20%20%20%20return%20'welcome'%0Aclass%20Guest(Base)%3A%0A%20%20%20%20pass%0Aguest%20%3D%20Guest()%0Aprint(guest.greet())&amp;py=311&amp;mode=display" aria-label="Run Inherit a greeting">Visualize example</a> <a href="/visualize.html#code=class%20Base%3A%0A%20%20%20%20def%20greet(self)%3A%0A%20%20%20%20%20%20%20%20return%20'welcome'%0Aclass%20Guest(Base)%3A%0A%20%20%20%20pass%0Aguest%20%3D%20Guest()%0Aprint(guest.greet())&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="math" data-language="python" data-level="Advanced"><div class="lesson-meta"><span>Advanced</span> · Selected math imports</div><h2>Calculate a distance</h2><pre>from math import sqrt
+x = 6
+y = 8
+distance = sqrt(x*x + y*y)
+print(distance)</pre><p><strong>Predict:</strong> Which value is passed into sqrt?</p><details><summary>Explanation and expected output</summary><p>100.</p><pre>10.0
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=from%20math%20import%20sqrt%0Ax%20%3D%206%0Ay%20%3D%208%0Adistance%20%3D%20sqrt(x*x%20%2B%20y*y)%0Aprint(distance)&amp;py=311&amp;mode=display" aria-label="Run Calculate a distance">Visualize example</a> <a href="/visualize.html#code=from%20math%20import%20sqrt%0Ax%20%3D%206%0Ay%20%3D%208%0Adistance%20%3D%20sqrt(x*x%20%2B%20y*y)%0Aprint(distance)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="binary-search" data-language="python" data-level="Advanced"><div class="lesson-meta"><span>Advanced</span> · Binary search</div><h2>Find a sorted entry</h2><pre>values = [2, 5, 9, 13, 20]
+low = 0
+high = len(values) - 1
+target = 13
+found = -1
+while low &lt;= high:
+    mid = (low + high) // 2
+    if values[mid] == target:
+        found = mid
+        break
+    if values[mid] &lt; target:
+        low = mid + 1
     else:
-        return n * fact(n - 1)
-
-print(fact(6))
-</pre><a class="action" href="/visualize.html#code=%23%20dumb%20recursive%20factorial%0Adef%20fact(n)%3A%0A%20%20%20%20if%20(n%20%3C%3D%201)%3A%0A%20%20%20%20%20%20%20%20return%201%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20return%20n%20*%20fact(n%20-%201)%0A%0Aprint(fact(6))%0A&amp;py=311&amp;mode=display">Run Factorial recursion</a> · <a href="/visualize.html#code=%23%20dumb%20recursive%20factorial%0Adef%20fact(n)%3A%0A%20%20%20%20if%20(n%20%3C%3D%201)%3A%0A%20%20%20%20%20%20%20%20return%201%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20return%20n%20*%20fact(n%20-%201)%0A%0Aprint(fact(6))%0A&amp;py=311&amp;mode=edit">Edit</a> · <a href="/examples/upstream/python/fact.txt">Source file</a></article><article class="example" data-example="/examples/upstream/python/aliasing1.txt"><h3>Nested tuple aliasing</h3><pre>a = (1, (2, (3, None)))
-b = a[1]
-</pre><a class="action" href="/visualize.html#code=a%20%3D%20(1%2C%20(2%2C%20(3%2C%20None)))%0Ab%20%3D%20a%5B1%5D%0A&amp;py=311&amp;mode=display">Run Nested tuple aliasing</a> · <a href="/visualize.html#code=a%20%3D%20(1%2C%20(2%2C%20(3%2C%20None)))%0Ab%20%3D%20a%5B1%5D%0A&amp;py=311&amp;mode=edit">Edit</a> · <a href="/examples/upstream/python/aliasing1.txt">Source file</a></article><article class="example" data-example="/examples/upstream/python/aliasing2.txt"><h3>Shared tuple references</h3><pre>c = (1, (2, None))
-d = (1, c)
-</pre><a class="action" href="/visualize.html#code=c%20%3D%20(1%2C%20(2%2C%20None))%0Ad%20%3D%20(1%2C%20c)%0A&amp;py=311&amp;mode=display">Run Shared tuple references</a> · <a href="/visualize.html#code=c%20%3D%20(1%2C%20(2%2C%20None))%0Ad%20%3D%20(1%2C%20c)%0A&amp;py=311&amp;mode=edit">Edit</a> · <a href="/examples/upstream/python/aliasing2.txt">Source file</a></article><article class="example" data-example="/examples/upstream/python/closure1.txt"><h3>Closure capture</h3><pre>def foo(y):
-    def bar(x):
-        return x + y
-    return bar
-
-b = foo(1)
-b(2)
-</pre><a class="action" href="/visualize.html#code=def%20foo(y)%3A%0A%20%20%20%20def%20bar(x)%3A%0A%20%20%20%20%20%20%20%20return%20x%20%2B%20y%0A%20%20%20%20return%20bar%0A%0Ab%20%3D%20foo(1)%0Ab(2)%0A&amp;py=311&amp;mode=display">Run Closure capture</a> · <a href="/visualize.html#code=def%20foo(y)%3A%0A%20%20%20%20def%20bar(x)%3A%0A%20%20%20%20%20%20%20%20return%20x%20%2B%20y%0A%20%20%20%20return%20bar%0A%0Ab%20%3D%20foo(1)%0Ab(2)%0A&amp;py=311&amp;mode=edit">Edit</a> · <a href="/examples/upstream/python/closure1.txt">Source file</a></article><article class="example" data-example="/examples/upstream/python/closure2.txt"><h3>Independent closures</h3><pre>def foo(y):
-    def bar(x):
-        return x + y
-    return bar
-
-def foo_deux(y):
-    def bar_deux(x):
-        return x + y
-    return bar_deux
-
-b = foo(1)
-b_deux = foo_deux(1000)
-
-b(2)    
-b_deux(2000)
-</pre><a class="action" href="/visualize.html#code=def%20foo(y)%3A%0A%20%20%20%20def%20bar(x)%3A%0A%20%20%20%20%20%20%20%20return%20x%20%2B%20y%0A%20%20%20%20return%20bar%0A%0Adef%20foo_deux(y)%3A%0A%20%20%20%20def%20bar_deux(x)%3A%0A%20%20%20%20%20%20%20%20return%20x%20%2B%20y%0A%20%20%20%20return%20bar_deux%0A%0Ab%20%3D%20foo(1)%0Ab_deux%20%3D%20foo_deux(1000)%0A%0Ab(2)%20%20%20%20%0Ab_deux(2000)%0A&amp;py=311&amp;mode=display">Run Independent closures</a> · <a href="/visualize.html#code=def%20foo(y)%3A%0A%20%20%20%20def%20bar(x)%3A%0A%20%20%20%20%20%20%20%20return%20x%20%2B%20y%0A%20%20%20%20return%20bar%0A%0Adef%20foo_deux(y)%3A%0A%20%20%20%20def%20bar_deux(x)%3A%0A%20%20%20%20%20%20%20%20return%20x%20%2B%20y%0A%20%20%20%20return%20bar_deux%0A%0Ab%20%3D%20foo(1)%0Ab_deux%20%3D%20foo_deux(1000)%0A%0Ab(2)%20%20%20%20%0Ab_deux(2000)%0A&amp;py=311&amp;mode=edit">Edit</a> · <a href="/examples/upstream/python/closure2.txt">Source file</a></article><article class="example" data-example="/examples/upstream/python/nonlocal.txt"><h3>Nonlocal variables</h3><pre># 'nonlocal' keyword is only in Python 3
-def outer():
-    x = 1
-    def inner():
-        nonlocal x
-        x = 2
-        y = x
-        print(&quot;inner:&quot;, x, y)
-    inner()
-    print(&quot;outer:&quot;, x)
-
-outer()
-</pre><a class="action" href="/visualize.html#code=%23%20'nonlocal'%20keyword%20is%20only%20in%20Python%203%0Adef%20outer()%3A%0A%20%20%20%20x%20%3D%201%0A%20%20%20%20def%20inner()%3A%0A%20%20%20%20%20%20%20%20nonlocal%20x%0A%20%20%20%20%20%20%20%20x%20%3D%202%0A%20%20%20%20%20%20%20%20y%20%3D%20x%0A%20%20%20%20%20%20%20%20print(%22inner%3A%22%2C%20x%2C%20y)%0A%20%20%20%20inner()%0A%20%20%20%20print(%22outer%3A%22%2C%20x)%0A%0Aouter()%0A&amp;py=311&amp;mode=display">Run Nonlocal variables</a> · <a href="/visualize.html#code=%23%20'nonlocal'%20keyword%20is%20only%20in%20Python%203%0Adef%20outer()%3A%0A%20%20%20%20x%20%3D%201%0A%20%20%20%20def%20inner()%3A%0A%20%20%20%20%20%20%20%20nonlocal%20x%0A%20%20%20%20%20%20%20%20x%20%3D%202%0A%20%20%20%20%20%20%20%20y%20%3D%20x%0A%20%20%20%20%20%20%20%20print(%22inner%3A%22%2C%20x%2C%20y)%0A%20%20%20%20inner()%0A%20%20%20%20print(%22outer%3A%22%2C%20x)%0A%0Aouter()%0A&amp;py=311&amp;mode=edit">Edit</a> · <a href="/examples/upstream/python/nonlocal.txt">Source file</a></article><article class="example" data-example="/examples/upstream/python/aliasing3.txt"><h3>Nested tuple identity</h3><pre>l1, l2, l3, l4 = 1, 2, 3, 4
-
-t1 = (l1, l2)
-t2 = (l3, l4)
-t = (t1, t2)
-u = ((1, 2), (3, 4))
-v = u[0]
-</pre><a class="action" href="/visualize.html#code=l1%2C%20l2%2C%20l3%2C%20l4%20%3D%201%2C%202%2C%203%2C%204%0A%0At1%20%3D%20(l1%2C%20l2)%0At2%20%3D%20(l3%2C%20l4)%0At%20%3D%20(t1%2C%20t2)%0Au%20%3D%20((1%2C%202)%2C%20(3%2C%204))%0Av%20%3D%20u%5B0%5D%0A&amp;py=311&amp;mode=display">Run Nested tuple identity</a> · <a href="/visualize.html#code=l1%2C%20l2%2C%20l3%2C%20l4%20%3D%201%2C%202%2C%203%2C%204%0A%0At1%20%3D%20(l1%2C%20l2)%0At2%20%3D%20(l3%2C%20l4)%0At%20%3D%20(t1%2C%20t2)%0Au%20%3D%20((1%2C%202)%2C%20(3%2C%204))%0Av%20%3D%20u%5B0%5D%0A&amp;py=311&amp;mode=edit">Edit</a> · <a href="/examples/upstream/python/aliasing3.txt">Source file</a></article><article class="example" data-example="/examples/upstream/python/aliasing4.txt"><h3>Circular list</h3><pre>x = [1, 2, 3]
-x.append(x)
-</pre><a class="action" href="/visualize.html#code=x%20%3D%20%5B1%2C%202%2C%203%5D%0Ax.append(x)%0A&amp;py=311&amp;mode=display">Run Circular list</a> · <a href="/visualize.html#code=x%20%3D%20%5B1%2C%202%2C%203%5D%0Ax.append(x)%0A&amp;py=311&amp;mode=edit">Edit</a> · <a href="/examples/upstream/python/aliasing4.txt">Source file</a></article><article class="example" data-example="/examples/upstream/python/aliasing5.txt"><h3>Linked tuples</h3><pre>x = None
-for i in range(5, 0, -1):
-  x = (i, x)
-</pre><a class="action" href="/visualize.html#code=x%20%3D%20None%0Afor%20i%20in%20range(5%2C%200%2C%20-1)%3A%0A%20%20x%20%3D%20(i%2C%20x)%0A&amp;py=311&amp;mode=display">Run Linked tuples</a> · <a href="/visualize.html#code=x%20%3D%20None%0Afor%20i%20in%20range(5%2C%200%2C%20-1)%3A%0A%20%20x%20%3D%20(i%2C%20x)%0A&amp;py=311&amp;mode=edit">Edit</a> · <a href="/examples/upstream/python/aliasing5.txt">Source file</a></article><article class="example" data-example="/examples/upstream/python/closure3.txt"><h3>Nested closures</h3><pre>def foo(x):
-    def bar(y):
-        def baz(z):
-            return len(x) + len(y) + len(z)
-        return baz
-    return bar([4,5,6,7])
-
-l = [1,2,3]
-x = foo(l)
-x([8,9,10,11,12])
-</pre><a class="action" href="/visualize.html#code=def%20foo(x)%3A%0A%20%20%20%20def%20bar(y)%3A%0A%20%20%20%20%20%20%20%20def%20baz(z)%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20len(x)%20%2B%20len(y)%20%2B%20len(z)%0A%20%20%20%20%20%20%20%20return%20baz%0A%20%20%20%20return%20bar(%5B4%2C5%2C6%2C7%5D)%0A%0Al%20%3D%20%5B1%2C2%2C3%5D%0Ax%20%3D%20foo(l)%0Ax(%5B8%2C9%2C10%2C11%2C12%5D)%0A&amp;py=311&amp;mode=display">Run Nested closures</a> · <a href="/visualize.html#code=def%20foo(x)%3A%0A%20%20%20%20def%20bar(y)%3A%0A%20%20%20%20%20%20%20%20def%20baz(z)%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20len(x)%20%2B%20len(y)%20%2B%20len(z)%0A%20%20%20%20%20%20%20%20return%20baz%0A%20%20%20%20return%20bar(%5B4%2C5%2C6%2C7%5D)%0A%0Al%20%3D%20%5B1%2C2%2C3%5D%0Ax%20%3D%20foo(l)%0Ax(%5B8%2C9%2C10%2C11%2C12%5D)%0A&amp;py=311&amp;mode=edit">Edit</a> · <a href="/examples/upstream/python/closure3.txt">Source file</a></article><article class="example" data-example="/examples/upstream/python/closure4.txt"><h3>Independent closure state</h3><pre>def f(x):
-    def g(y):
-        return x + y
-    return g
-
-g1 = f(1)
-g2 = f(2)
-g1(3) + g2(4)
-</pre><a class="action" href="/visualize.html#code=def%20f(x)%3A%0A%20%20%20%20def%20g(y)%3A%0A%20%20%20%20%20%20%20%20return%20x%20%2B%20y%0A%20%20%20%20return%20g%0A%0Ag1%20%3D%20f(1)%0Ag2%20%3D%20f(2)%0Ag1(3)%20%2B%20g2(4)%0A&amp;py=311&amp;mode=display">Run Independent closure state</a> · <a href="/visualize.html#code=def%20f(x)%3A%0A%20%20%20%20def%20g(y)%3A%0A%20%20%20%20%20%20%20%20return%20x%20%2B%20y%0A%20%20%20%20return%20g%0A%0Ag1%20%3D%20f(1)%0Ag2%20%3D%20f(2)%0Ag1(3)%20%2B%20g2(4)%0A&amp;py=311&amp;mode=edit">Edit</a> · <a href="/examples/upstream/python/closure4.txt">Source file</a></article><article class="example" data-example="/examples/upstream/python/closure5.txt"><h3>Recursive closures</h3><pre>def f(x):
-    def g(y, z):
-        if z == 0:
-            return y
-        return g(x+y+z, z-1)
-    return lambda: g(0, x)
-
-foo = f(3)
-bar = f(4)
-baz = foo() + bar()
-</pre><a class="action" href="/visualize.html#code=def%20f(x)%3A%0A%20%20%20%20def%20g(y%2C%20z)%3A%0A%20%20%20%20%20%20%20%20if%20z%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20y%0A%20%20%20%20%20%20%20%20return%20g(x%2By%2Bz%2C%20z-1)%0A%20%20%20%20return%20lambda%3A%20g(0%2C%20x)%0A%0Afoo%20%3D%20f(3)%0Abar%20%3D%20f(4)%0Abaz%20%3D%20foo()%20%2B%20bar()%0A&amp;py=311&amp;mode=display">Run Recursive closures</a> · <a href="/visualize.html#code=def%20f(x)%3A%0A%20%20%20%20def%20g(y%2C%20z)%3A%0A%20%20%20%20%20%20%20%20if%20z%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20y%0A%20%20%20%20%20%20%20%20return%20g(x%2By%2Bz%2C%20z-1)%0A%20%20%20%20return%20lambda%3A%20g(0%2C%20x)%0A%0Afoo%20%3D%20f(3)%0Abar%20%3D%20f(4)%0Abaz%20%3D%20foo()%20%2B%20bar()%0A&amp;py=311&amp;mode=edit">Edit</a> · <a href="/examples/upstream/python/closure5.txt">Source file</a></article><article class="example" data-example="/examples/upstream/python/for-else.txt"><h3>For-else control flow</h3><pre># find primes using a for-else construct
-for n in range(2, 10):
-    x_range = range(2, n)
-    for x in x_range:
-        if n % x == 0:
-            break
-    else:
-        # loop fell through without finding a factor
-        print(n)
-</pre><a class="action" href="/visualize.html#code=%23%20find%20primes%20using%20a%20for-else%20construct%0Afor%20n%20in%20range(2%2C%2010)%3A%0A%20%20%20%20x_range%20%3D%20range(2%2C%20n)%0A%20%20%20%20for%20x%20in%20x_range%3A%0A%20%20%20%20%20%20%20%20if%20n%20%25%20x%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20break%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%23%20loop%20fell%20through%20without%20finding%20a%20factor%0A%20%20%20%20%20%20%20%20print(n)%0A&amp;py=311&amp;mode=display">Run For-else control flow</a> · <a href="/visualize.html#code=%23%20find%20primes%20using%20a%20for-else%20construct%0Afor%20n%20in%20range(2%2C%2010)%3A%0A%20%20%20%20x_range%20%3D%20range(2%2C%20n)%0A%20%20%20%20for%20x%20in%20x_range%3A%0A%20%20%20%20%20%20%20%20if%20n%20%25%20x%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20break%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%23%20loop%20fell%20through%20without%20finding%20a%20factor%0A%20%20%20%20%20%20%20%20print(n)%0A&amp;py=311&amp;mode=edit">Edit</a> · <a href="/examples/upstream/python/for-else.txt">Source file</a></article><article class="example" data-example="/examples/upstream/python/ll1.txt"><h3>List and tuple chains</h3><pre># use lists
-x = None
-for i in range(6, 0, -1):
-  x = [i, x]
-
-# use tuples
-y = None
-for i in range(6, 0, -1):
-  y = (i, y)
-
-x[1][0]=y[1][1] # courtesy of John DeNero!
-
-</pre><a class="action" href="/visualize.html#code=%23%20use%20lists%0Ax%20%3D%20None%0Afor%20i%20in%20range(6%2C%200%2C%20-1)%3A%0A%20%20x%20%3D%20%5Bi%2C%20x%5D%0A%0A%23%20use%20tuples%0Ay%20%3D%20None%0Afor%20i%20in%20range(6%2C%200%2C%20-1)%3A%0A%20%20y%20%3D%20(i%2C%20y)%0A%0Ax%5B1%5D%5B0%5D%3Dy%5B1%5D%5B1%5D%20%23%20courtesy%20of%20John%20DeNero!%0A%0A&amp;py=311&amp;mode=display">Run List and tuple chains</a> · <a href="/visualize.html#code=%23%20use%20lists%0Ax%20%3D%20None%0Afor%20i%20in%20range(6%2C%200%2C%20-1)%3A%0A%20%20x%20%3D%20%5Bi%2C%20x%5D%0A%0A%23%20use%20tuples%0Ay%20%3D%20None%0Afor%20i%20in%20range(6%2C%200%2C%20-1)%3A%0A%20%20y%20%3D%20(i%2C%20y)%0A%0Ax%5B1%5D%5B0%5D%3Dy%5B1%5D%5B1%5D%20%23%20courtesy%20of%20John%20DeNero!%0A%0A&amp;py=311&amp;mode=edit">Edit</a> · <a href="/examples/upstream/python/ll1.txt">Source file</a></article></section><section><h2 id="java">Java</h2><article class="example" data-example="/examples/upstream/java/Variables.java"><h3>Variables and swapping</h3><pre>public class Variables {
-   public static void main(String[] args) {
-      String me = &quot;me&quot;;
-      String you = &quot;you&quot;;
-      String tmp = me;
-      me = you;
-      you = tmp;
-
-      int x = 5;
-      int y = 10;
-      int t = x;
-      x = y;
-      y = t;
-   }
-}</pre><span class="muted">Read-only; execution adapter not implemented.</span> · <a href="/examples/upstream/java/Variables.java">Source file</a></article><article class="example" data-example="/examples/upstream/java/Recursion.java"><h3>Recursion</h3><pre>public class Recursion {
-   public static void ruler(int n) {
-      if (n&gt;0) ruler(n-1);
-      System.out.println(n);
-      if (n&gt;0) ruler(n-1);
-   }
-   public static void main(String[] args) {
-      ruler(2);
-   }
-}</pre><span class="muted">Read-only; execution adapter not implemented.</span> · <a href="/examples/upstream/java/Recursion.java">Source file</a></article></section><section><h2 id="javascript">JavaScript</h2><article class="example" data-example="/examples/upstream/javascript/fact.js"><h3>Factorial</h3><pre>function fact(n) {
-  if (n == 0) {
-    return 1;
-  }
-  else {
-    return n * fact(n-1);
-  }
+        high = mid - 1
+print(found)</pre><p><strong>Predict:</strong> Which boundary changes when the midpoint is below target?</p><details><summary>Explanation and expected output</summary><p>low moves to mid + 1.</p><pre>3
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=values%20%3D%20%5B2%2C%205%2C%209%2C%2013%2C%2020%5D%0Alow%20%3D%200%0Ahigh%20%3D%20len(values)%20-%201%0Atarget%20%3D%2013%0Afound%20%3D%20-1%0Awhile%20low%20%3C%3D%20high%3A%0A%20%20%20%20mid%20%3D%20(low%20%2B%20high)%20%2F%2F%202%0A%20%20%20%20if%20values%5Bmid%5D%20%3D%3D%20target%3A%0A%20%20%20%20%20%20%20%20found%20%3D%20mid%0A%20%20%20%20%20%20%20%20break%0A%20%20%20%20if%20values%5Bmid%5D%20%3C%20target%3A%0A%20%20%20%20%20%20%20%20low%20%3D%20mid%20%2B%201%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20high%20%3D%20mid%20-%201%0Aprint(found)&amp;py=311&amp;mode=display" aria-label="Run Find a sorted entry">Visualize example</a> <a href="/visualize.html#code=values%20%3D%20%5B2%2C%205%2C%209%2C%2013%2C%2020%5D%0Alow%20%3D%200%0Ahigh%20%3D%20len(values)%20-%201%0Atarget%20%3D%2013%0Afound%20%3D%20-1%0Awhile%20low%20%3C%3D%20high%3A%0A%20%20%20%20mid%20%3D%20(low%20%2B%20high)%20%2F%2F%202%0A%20%20%20%20if%20values%5Bmid%5D%20%3D%3D%20target%3A%0A%20%20%20%20%20%20%20%20found%20%3D%20mid%0A%20%20%20%20%20%20%20%20break%0A%20%20%20%20if%20values%5Bmid%5D%20%3C%20target%3A%0A%20%20%20%20%20%20%20%20low%20%3D%20mid%20%2B%201%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20high%20%3D%20mid%20-%201%0Aprint(found)&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="shared-cells" data-language="python" data-level="Advanced"><div class="lesson-meta"><span>Advanced</span> · Shared closure cells</div><h2>Two views of one balance</h2><pre>def account():
+    balance = 5
+    def deposit(amount):
+        nonlocal balance
+        balance += amount
+    def read():
+        return balance
+    return deposit, read
+put, get = account()
+put(4)
+print(get())</pre><p><strong>Predict:</strong> Do put and get use separate balance variables?</p><details><summary>Explanation and expected output</summary><p>No. They share the captured cell.</p><pre>9
+</pre></details><div class="lesson-actions"><a class="action" href="/visualize.html#code=def%20account()%3A%0A%20%20%20%20balance%20%3D%205%0A%20%20%20%20def%20deposit(amount)%3A%0A%20%20%20%20%20%20%20%20nonlocal%20balance%0A%20%20%20%20%20%20%20%20balance%20%2B%3D%20amount%0A%20%20%20%20def%20read()%3A%0A%20%20%20%20%20%20%20%20return%20balance%0A%20%20%20%20return%20deposit%2C%20read%0Aput%2C%20get%20%3D%20account()%0Aput(4)%0Aprint(get())&amp;py=311&amp;mode=display" aria-label="Run Two views of one balance">Visualize example</a> <a href="/visualize.html#code=def%20account()%3A%0A%20%20%20%20balance%20%3D%205%0A%20%20%20%20def%20deposit(amount)%3A%0A%20%20%20%20%20%20%20%20nonlocal%20balance%0A%20%20%20%20%20%20%20%20balance%20%2B%3D%20amount%0A%20%20%20%20def%20read()%3A%0A%20%20%20%20%20%20%20%20return%20balance%0A%20%20%20%20return%20deposit%2C%20read%0Aput%2C%20get%20%3D%20account()%0Aput(4)%0Aprint(get())&amp;py=311&amp;mode=edit">Edit code</a></div></article><article class="example" data-example="js-shared" data-language="javascript" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Object references</div><h2>Shared preferences</h2><pre>const original = { theme: 'light' };
+const mirror = original;
+mirror.theme = 'dark';
+console.log(original.theme);</pre><p><strong>Predict:</strong> Is mirror a new object?</p><details><summary>Explanation and expected output</summary><p>No. It references original.</p><pre>dark
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="js-closure" data-language="javascript" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Lexical scope</div><h2>Create a discount function</h2><pre>function discount(rate) {
+  return price =&gt; price - price * rate;
 }
-
-fact(3);
-fact(3);
-</pre><span class="muted">Read-only; execution adapter not implemented.</span> · <a href="/examples/upstream/javascript/fact.js">Source file</a></article><article class="example" data-example="/examples/upstream/javascript/closure1.js"><h3>Closure</h3><pre>var globalZ = 10;
-
-function foo(y) {
-    function bar(x) {
-        globalZ += 100;
-        return x + y + globalZ;
+const sale = discount(0.25);
+console.log(sale(80));</pre><p><strong>Predict:</strong> Where is rate retained?</p><details><summary>Explanation and expected output</summary><p>In the returned function's lexical environment.</p><pre>60
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="js-loop" data-language="javascript" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Arrays and iteration</div><h2>Total active minutes</h2><pre>let total = 0;
+for (const value of [15, 10, 5]) {
+  total += value;
+}
+console.log(total);</pre><p><strong>Predict:</strong> How many additions occur?</p><details><summary>Explanation and expected output</summary><p>Three.</p><pre>30
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="java-array" data-language="java" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Array references</div><h2>Shared score array</h2><pre>class Main {
+    public static void main(String[] args) {
+        int[] scores = {4, 7};
+        int[] view = scores;
+        view[0] = 9;
+        System.out.println(scores[0]);
     }
-    return bar;
-}
-
-var b = foo(1);
-b(2);
-</pre><span class="muted">Read-only; execution adapter not implemented.</span> · <a href="/examples/upstream/javascript/closure1.js">Source file</a></article></section><section><h2 id="c">C</h2><article class="example" data-example="/examples/upstream/c/globals.c"><h3>Global variables</h3><pre>// Example C code for OPT
-// adapted from pg's meng thesis
-
-int globalInt = 42;
-char* globalStr = &quot;hello\nworld\tagain!\n\n\n&quot;;
-char globalChar = 'x';
-double globalDouble = 3.14159;
-int globalIntArray[7];
-
+}</pre><p><strong>Predict:</strong> Do view and scores name separate arrays?</p><details><summary>Explanation and expected output</summary><p>No.</p><pre>9
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="java-method" data-language="java" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Methods and local values</div><h2>Calculate shelf space</h2><pre>class Main {
+    static int space(int width, int shelves) {
+        return width * shelves;
+    }
+    public static void main(String[] args) {
+        System.out.println(space(6, 4));
+    }
+}</pre><p><strong>Predict:</strong> What are the method's two parameter values?</p><details><summary>Explanation and expected output</summary><p>6 and 4.</p><pre>24
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="java-object" data-language="java" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Classes and fields</div><h2>Update a lamp</h2><pre>class Main {
+    static class Lamp {
+        int brightness = 2;
+        void brighten() { brightness++; }
+    }
+    public static void main(String[] args) {
+        Lamp lamp = new Lamp();
+        Lamp alias = lamp;
+        alias.brighten();
+        System.out.println(lamp.brightness);
+    }
+}</pre><p><strong>Predict:</strong> Which object is modified?</p><details><summary>Explanation and expected output</summary><p>The single shared Lamp object.</p><pre>3
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="c-pointer" data-language="c" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Addresses and dereferencing</div><h2>Update through a pointer</h2><pre>#include &lt;stdio.h&gt;
+int main(void) {
+    int stock = 7;
+    int *p = &amp;stock;
+    *p += 2;
+    printf(&quot;%d\n&quot;, stock);
+    return 0;
+}</pre><p><strong>Predict:</strong> What does *p refer to?</p><details><summary>Explanation and expected output</summary><p>The integer stock.</p><pre>9
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="c-array" data-language="c" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Array indexing and pointer arithmetic</div><h2>Walk an array</h2><pre>#include &lt;stdio.h&gt;
+int main(void) {
+    int a[] = {6, 12, 18};
+    int *p = a;
+    printf(&quot;%d\n&quot;, *(p + 2));
+    return 0;
+}</pre><p><strong>Predict:</strong> How many elements does p + 2 advance?</p><details><summary>Explanation and expected output</summary><p>Two int elements.</p><pre>18
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="c-struct" data-language="c" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Struct members</div><h2>Record a parcel</h2><pre>#include &lt;stdio.h&gt;
+struct Parcel { int weight; int count; };
+int main(void) {
+    struct Parcel p = {3, 4};
+    struct Parcel *view = &amp;p;
+    view-&gt;count = 5;
+    printf(&quot;%d\n&quot;, p.weight * p.count);
+    return 0;
+}</pre><p><strong>Predict:</strong> Does view copy the parcel?</p><details><summary>Explanation and expected output</summary><p>No, it points to p.</p><pre>15
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="cpp-reference" data-language="cpp" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Pass by reference</div><h2>Adjust a total</h2><pre>#include &lt;iostream&gt;
+void add_fee(int&amp; total) { total += 4; }
 int main() {
-  int *a = &amp;globalInt;
-  char* aliasGlobalStr = globalStr;
-
-  globalIntArray[0] = 100;
-  globalIntArray[2] = 200;
-  globalIntArray[4] = 300;
-  globalIntArray[6] = 400;
-
-  // increment it!
-  aliasGlobalStr++;
-  aliasGlobalStr++;
-  aliasGlobalStr++;
-  aliasGlobalStr++;
-  aliasGlobalStr++;
-
-  return 0;
-}
-</pre><span class="muted">Read-only; execution adapter not implemented.</span> · <a href="/examples/upstream/c/globals.c">Source file</a></article></section><section><h2 id="cpp">C++</h2><article class="example" data-example="/examples/upstream/cpp/cpp-pass-by-ref.cpp"><h3>Pass by reference</h3><pre>// Example C++ code for OPT
-// From: http://www.inference.phy.cam.ac.uk/teaching/comput/C++/examples/SortReference2.shtml
-
-// SortReference2.cc
-// Program to sort two numbers using call by reference. 
-// Smallest number is output first.
-
-#include &lt;iostream&gt;
-using namespace std;
-
-// Function prototype for call by reference using pointers
-// see http://www-h.eng.cam.ac.uk/help/tpl/languages/C++/argsC++.html
-// for further advice.
-void swap(float &amp;x, float &amp;y);
-void swap2(float *px, float *py);
-void swap2b(float *px, float *py);
-
-int main()
-{
-   float a, b;
-
-   a = 2.71;
-   b = 3.14;
-   
-   swap(a, b);
-   swap2(&amp;a, &amp;b);
-   swap2b(&amp;a, &amp;b);
-
-   return 0;
-}
-
-// A function definition for call by reference
-// The variables x and y will have their values changed.
-
-void swap(float &amp;x, float &amp;y)
-// Swaps x and y data of calling function
-{
-   float temp;
-
-   temp = x;
-   x = y;
-   y = temp;
-}
-
-void swap2(float *px, float *py) // Here the arguments are pointers
-// Swaps x and y data of calling function
-{
-   float temp;
-
-   temp = *px;  // to find the value associated with the pointer px, use *px
-   *px = *py;
-   *py = temp;
-}
-
-void swap2b(float *px, float *py)
-// Swaps x and y data of calling function
-{
-   float temp;
-
-   temp = px[0];  // A synonym for *px is px[0]
-   px[0] = py[0];
-   py[0] = temp;
-}
-</pre><span class="muted">Read-only; execution adapter not implemented.</span> · <a href="/examples/upstream/cpp/cpp-pass-by-ref.cpp">Source file</a></article></section></main><footer><a href="/licenses/python-tutor-MIT.txt">Original license</a> · <a href="/examples/upstream/manifest.json">Provenance manifest</a> · <a href="/guides.html">Learning guides</a></footer></body></html>
+    int price = 11;
+    add_fee(price);
+    std::cout &lt;&lt; price &lt;&lt; '\n';
+}</pre><p><strong>Predict:</strong> Why does price change in main?</p><details><summary>Explanation and expected output</summary><p>The parameter is a reference to price.</p><pre>15
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="cpp-vector" data-language="cpp" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Standard library containers</div><h2>Grow a reading list</h2><pre>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+int main() {
+    std::vector&lt;int&gt; readings{2, 3};
+    readings.push_back(5);
+    std::cout &lt;&lt; readings.size() &lt;&lt; '\n';
+}</pre><p><strong>Predict:</strong> What changes after push_back?</p><details><summary>Explanation and expected output</summary><p>The vector contains one more element.</p><pre>3
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="cpp-owner" data-language="cpp" data-level="Advanced"><div class="lesson-meta"><span>Advanced</span> · RAII and unique_ptr</div><h2>Scoped ownership</h2><pre>#include &lt;iostream&gt;
+#include &lt;memory&gt;
+int main() {
+    auto count = std::make_unique&lt;int&gt;(6);
+    *count += 1;
+    std::cout &lt;&lt; *count &lt;&lt; '\n';
+}</pre><p><strong>Predict:</strong> When does the unique_ptr release its owned object?</p><details><summary>Explanation and expected output</summary><p>When count is destroyed at scope exit.</p><pre>7
+</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><p id="no-lessons" hidden>No lessons match these filters.</p></main><footer class="site-footer"><div><b>CodeTrace Studio</b><p>Understand code from the inside out.</p></div><nav aria-label="Footer"><a href="/docs.html">Documentation</a> · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a> · <a href="/about.html">About</a></nav></footer><script src="/library.js"></script></body></html>
