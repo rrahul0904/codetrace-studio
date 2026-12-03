@@ -67,5 +67,20 @@ function draw(target,list,step,all,selected,onSelect){
  const li=document.createElement('li');li.textContent=e.source+' → '+e.target+' · '+e.label+' ('+e.kind+')';list.append(li);}
  if(!model.edges.length){const li=document.createElement('li');li.textContent='No visible references at this step.';list.append(li);}
 }
-const api={slots,layout,detailedLayout,draw};if(typeof module==='object'&&module.exports)module.exports=api;else root.TraceGraph=api;
+function matrices(step){
+ const heap=step?.heap||{},result=[];
+ const sequence=o=>o&&['array','list','tuple'].includes(o.type)&&Array.isArray(o.items);
+ for(const [id,o] of Object.entries(heap)){
+  if(!sequence(o)||o.truncated||o.items.length!==o.length||!o.items.length||o.items.length>40)continue;
+  const rows=[];let valid=true;
+  for(const v of o.items){
+   const row=v&&typeof v==='object'&&v.ref!==id?heap[v.ref]:null;
+   if(!sequence(row)||row.truncated||row.items.length!==row.length||row.items.length>40||row.items.some(x=>x&&typeof x==='object'&&x.ref&&sequence(heap[x.ref]))){valid=false;break;}
+   rows.push({id:v.ref,values:row.items.slice()});
+  }
+  if(valid)result.push({id,rows,width:Math.max(0,...rows.map(r=>r.values.length))});
+ }
+ return result;
+}
+const api={slots,layout,detailedLayout,draw,matrices};if(typeof module==='object'&&module.exports)module.exports=api;else root.TraceGraph=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

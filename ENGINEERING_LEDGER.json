@@ -433,13 +433,23 @@
       "dependencies": "Existing product and exact-revision verification",
       "acceptanceCriteria": "Demonstrate 2D array renderer in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "UNVERIFIED_AT_NEW_REVISION",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Optional snapshot-derived matrix view with aliased and ragged rows implemented; exact revision tests pending",
       "blockers": "",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify both live engines and shared options; Java/native integration still pending",
+      "implementationFiles": [
+        "public/graph.js",
+        "public/app.js",
+        "public/visualizer.css"
+      ],
+      "tests": [
+        "tests/graph.test.cjs",
+        "tests/js_browser.py",
+        "tests/browser_smoke.py"
+      ]
     },
     {
       "id": "CORE-24",
@@ -853,9 +863,9 @@
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "PRIOR_REVISION_FIXTURE_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Actual JDI fixture debugger implementation; no hosted runtime",
+      "evidence": "2d79dde1, CI 47190116079: six real JDI fixture tests passed; hosted integration not implemented",
       "blockers": "Approved isolated runtime required",
       "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
       "implementationFiles": [
@@ -879,9 +889,9 @@
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "PRIOR_REVISION_FIXTURE_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Actual JDI fixture debugger implementation; no hosted runtime",
+      "evidence": "2d79dde1, CI 47190116079: six real JDI fixture tests passed; hosted integration not implemented",
       "blockers": "Approved isolated runtime required",
       "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
       "implementationFiles": [
@@ -905,9 +915,9 @@
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "PRIOR_REVISION_FIXTURE_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Actual JDI fixture debugger implementation; no hosted runtime",
+      "evidence": "2d79dde1, CI 47190116079: six real JDI fixture tests passed; hosted integration not implemented",
       "blockers": "Approved isolated runtime required",
       "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
       "implementationFiles": [
@@ -931,9 +941,9 @@
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "PRIOR_REVISION_FIXTURE_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Actual JDI fixture debugger implementation; no hosted runtime",
+      "evidence": "2d79dde1, CI 47190116079: six real JDI fixture tests passed; hosted integration not implemented",
       "blockers": "Approved isolated runtime required",
       "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
       "implementationFiles": [
@@ -957,9 +967,9 @@
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "PRIOR_REVISION_FIXTURE_PASS",
       "visualParity": "UNVERIFIED",
-      "evidence": "Actual JDI fixture debugger implementation; no hosted runtime",
+      "evidence": "2d79dde1, CI 47190116079: six real JDI fixture tests passed; hosted integration not implemented",
       "blockers": "Approved isolated runtime required",
       "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
       "implementationFiles": [
@@ -1190,13 +1200,20 @@
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate C17 GNU toolchain in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "UNVERIFIED_AT_NEW_REVISION",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
+      "implementationFiles": [
+        "native/cpp/trace_fixture.py",
+        "scripts/native_trace_fixture.py"
+      ],
+      "tests": [
+        "tests/test_native_trace.py"
+      ]
     },
     {
       "id": "C-02",
@@ -1209,13 +1226,20 @@
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Globals/stack/heap/read-only regions in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "UNVERIFIED_AT_NEW_REVISION",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
+      "implementationFiles": [
+        "native/cpp/trace_fixture.py",
+        "scripts/native_trace_fixture.py"
+      ],
+      "tests": [
+        "tests/test_native_trace.py"
+      ]
     },
     {
       "id": "C-03",
@@ -1228,13 +1252,20 @@
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Typed memory addresses in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "UNVERIFIED_AT_NEW_REVISION",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
+      "implementationFiles": [
+        "native/cpp/trace_fixture.py",
+        "scripts/native_trace_fixture.py"
+      ],
+      "tests": [
+        "tests/test_native_trace.py"
+      ]
     },
     {
       "id": "C-04",
@@ -1247,13 +1278,20 @@
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Byte-level hex/binary view in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "UNVERIFIED_AT_NEW_REVISION",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
+      "implementationFiles": [
+        "native/cpp/trace_fixture.py",
+        "scripts/native_trace_fixture.py"
+      ],
+      "tests": [
+        "tests/test_native_trace.py"
+      ]
     },
     {
       "id": "C-05",
@@ -1285,13 +1323,20 @@
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Interior pointers and pointer arithmetic in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "UNVERIFIED_AT_NEW_REVISION",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
+      "implementationFiles": [
+        "native/cpp/trace_fixture.py",
+        "scripts/native_trace_fixture.py"
+      ],
+      "tests": [
+        "tests/test_native_trace.py"
+      ]
     },
     {
       "id": "C-07",
@@ -1342,13 +1387,20 @@
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Nested structs and unions in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "UNVERIFIED_AT_NEW_REVISION",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
+      "implementationFiles": [
+        "native/cpp/trace_fixture.py",
+        "scripts/native_trace_fixture.py"
+      ],
+      "tests": [
+        "tests/test_native_trace.py"
+      ]
     },
     {
       "id": "C-10",
@@ -1494,13 +1546,20 @@
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate C++17 GNU toolchain in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "UNVERIFIED_AT_NEW_REVISION",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
+      "implementationFiles": [
+        "native/cpp/trace_fixture.py",
+        "scripts/native_trace_fixture.py"
+      ],
+      "tests": [
+        "tests/test_native_trace.py"
+      ]
     },
     {
       "id": "CPP-02",
@@ -1551,13 +1610,20 @@
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Reference and rvalue parameters in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "UNVERIFIED_AT_NEW_REVISION",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
+      "implementationFiles": [
+        "native/cpp/trace_fixture.py",
+        "scripts/native_trace_fixture.py"
+      ],
+      "tests": [
+        "tests/test_native_trace.py"
+      ]
     },
     {
       "id": "CPP-05",
@@ -2669,6 +2735,12 @@
       "revision": "367f42dea4222b9ee98fdf63cca46399b0d00ca4",
       "unit": "63 Python, 20 Node passed",
       "browser": "Both Chromium jobs passed",
+      "release": "NO-GO"
+    },
+    {
+      "revision": "2d79dde18be2d5b1be406c817e04c10485ce2016",
+      "unit": "69 Python, 20 Node passed; six Java JDI checks",
+      "browser": "Both Chromium suites passed",
       "release": "NO-GO"
     }
   ]

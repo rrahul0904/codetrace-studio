@@ -78,6 +78,12 @@ try:
    if example=='closure':
     expect(page.locator('#heap')).to_contain_text('count')
     assert page.locator('#memory-graph [data-kind="closure"]').count()>0
+  page.goto(url+'visualize.html#code=row%3D%5B1%2C2%5D%0Agrid%3D%5Brow%2Crow%2C%5B3%5D%5D%0Arow%5B0%5D%3D9&py=311&mode=display&curInstr=999&gridArrays=true')
+  expect(page.locator('#status')).to_contain_text('Recorded',timeout=65000)
+  expect(page.locator('#grid-arrays')).to_be_checked()
+  expect(page.locator('#matrix-view tbody tr')).to_have_count(3)
+  expect(page.locator('#matrix-view tbody tr').nth(1).locator('td').first).to_have_text('9')
+  expect(page.locator('#matrix-view tbody tr').nth(2).locator('td').last).to_have_text('—')
   page.goto(url+'articles/python-visualizer.html')
   expect(page.get_by_role('heading',name='Python through execution diagrams')).to_be_visible()
   page.get_by_role('link',name='Run Daily reading total').click()
