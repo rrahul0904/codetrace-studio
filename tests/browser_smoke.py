@@ -84,6 +84,7 @@ try:
   page.goto(url+'visualize.html#code=print%281%29&py=java25&mode=display')
   expect(page.locator('#status')).to_contain_text('Unsupported language key')
   expect(page.locator('#run')).to_be_disabled()
+  expect(page.locator('#memory-graph [data-node]')).to_have_count(0)
   page.goto(url+'visualize.html')
   page.set_viewport_size({'width':390,'height':844})
   expect(page.locator('#run')).to_be_visible()
