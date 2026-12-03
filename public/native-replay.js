@@ -76,7 +76,50 @@ function render(){
  $('native-address-relations').replaceChildren(...s.addressRelations.map(e=>el('li',e.sourceFrame+'.'+e.sourcePath+' → '+e.targetFrame+'.'+e.targetPath+' ('+e.address+', offset '+e.byteOffset+' bytes; validity unknown)')));if(!s.addressRelations.length)$('native-address-relations').append(el('li','No address match was captured at this step.'));
 }
 function move(n){if(!trace)return;index=Math.max(0,Math.min(trace.steps.length-1,n));render();}
-$('trace-file').onchange=async()=>{const file=$('trace-file').files[0];trace=null;slots=null;inlineSlots=null;selectedNode=null;$('native-replay').hidden=true;if(!file)return;try{requireThat(file.size<=5000000,'Trace file exceeds 5 MB.');const candidate=validate(JSON.parse(await file.text()));trace=candidate;index=0;slots=trace.language==='java'?TraceGraph.slots(trace.steps):null;inlineSlots=trace.language==='java'?TraceGraph.slots(trace.steps.map(s=>javaDisplay(s,false))):null;$('trace-title').textContent=trace.fixture?.title||'Imported '+trace.language+' trace';$('trace-metadata').textContent=trace.language.toUpperCase()+' · '+(trace.runtimeVersion||trace.debugger||'Runtime version unavailable')+' · '+trace.steps.length+' events · exit '+String(trace.exitCode??'unknown');$('native-output').textContent=trace.stdout+(trace.error?'\nRecorded error: '+trace.error:'');$('native-step').max=trace.steps.length-1;$('native-replay').hidden=false;render();$('trace-status').textContent='Recorded trace loaded. No source executed.';}catch(e){trace=null;slots=null;$('native-replay').hidden=true;$('trace-status').textContent='Cannot load trace: '+String(e.message||e);}};
+let loadSequence=0;
+function clearTrace(){
+ trace=null;slots=null;inlineSlots=null;selectedNode=null;$('native-replay').hidden=true;
+}
+function loadReceipt(candidate,origin){
+ trace=validate(candidate);index=0;slots=trace.language==='java'?TraceGraph.slots(trace.steps):null;inlineSlots=trace.language==='java'?TraceGraph.slots(trace.steps.map(s=>javaDisplay(s,false))):null;
+ $('trace-title').textContent=trace.fixture?.title||'Imported '+trace.language+' trace';
+ $('trace-metadata').textContent=trace.language.toUpperCase()+' · '+(trace.runtimeVersion||trace.debugger||'Runtime version unavailable')+' · '+trace.steps.length+' events · exit '+String(trace.exitCode??'unknown');
+ $('native-step').max=trace.steps.length-1;$('native-replay').hidden=false;render();
+ $('trace-status').textContent=origin;
+}
+$('trace-file').onchange=async()=>{
+ const seq=++loadSequence,file=$('trace-file').files[0];clearTrace();if(!file)return;
+ try{requireThat(file.size<=5000000,'Trace file exceeds 5 MB.');const candidate=JSON.parse(await file.text());if(seq!==loadSequence)return;loadReceipt(candidate,'Recorded trace loaded. No source executed.');}
+ catch(e){if(seq!==loadSequence)return;clearTrace();$('trace-status').textContent='Cannot load trace: '+String(e.message||e);}
+};
+async function initializeLocal(){
+ const desired=new URLSearchParams(location.search).get('fixture');
+ try{
+  const response=await fetch('/api/local-fixtures',{cache:'no-store'});
+  if(!response.ok)throw Error('Local service not available');
+  const info=await response.json();requireThat(info.mode==='trusted-local-fixtures'&&Array.isArray(info.fixtures),'Not a local fixture service');
+  const select=$('local-fixture');select.replaceChildren();
+  for(const f of info.fixtures){if(!str(f.id,100)||!str(f.title,200)||!['java','c','cpp'].includes(f.language))continue;const opt=el('option',f.language.toUpperCase()+' · '+f.title);opt.value=f.id;select.append(opt);}
+  if(!select.options.length)throw Error('No local toolchains detected');
+  if(desired&&Array.from(select.options).some(o=>o.value===desired))select.value=desired;
+  $('local-fixture-panel').hidden=false;$('local-fixture-run').disabled=false;
+  if(desired&&select.value!==desired)$('local-fixture-status').textContent='Requested fixture is not available with the local toolchain.';
+ }catch(e){$('local-fixture-unavailable').hidden=false;}
+}
+$('local-fixture-run').onclick=async()=>{
+ const seq=++loadSequence,button=$('local-fixture-run'),select=$('local-fixture');const fixture=select.value;
+ clearTrace();button.disabled=true;select.disabled=true;$('trace-file').value='';$('local-fixture-status').textContent='Compiling and recording the trusted local lesson…';$('trace-status').textContent='Running locally.';
+ try{
+  const r=await fetch('/api/local-fixtures/run',{method:'POST',headers:{'Content-Type':'application/json','X-CodeTrace-Local':'1'},body:JSON.stringify({id:fixture}),cache:'no-store'});
+  const text=await r.text();requireThat(text.length<=5000000,'Trace response too large');const receipt=JSON.parse(text);
+  if(!r.ok)throw Error(receipt.error||'Local execution failed');
+  requireThat(receipt.fixture?.id===fixture,'Returned fixture does not match selection');
+  if(seq!==loadSequence)return;
+  loadReceipt(receipt,'Local fixture executed and recorded.');$('local-fixture-status').textContent='Completed using the local debugger.';
+ }catch(e){if(seq===loadSequence){clearTrace();$('trace-status').textContent='Local execution failed: '+String(e.message||e);$('local-fixture-status').textContent='Execution did not complete.';}}
+ finally{button.disabled=false;select.disabled=false;}
+};
+initializeLocal();
 $('native-first').onclick=()=>move(0);$('native-prev').onclick=()=>move(index-1);$('native-next').onclick=()=>move(index+1);$('native-last').onclick=()=>move(trace.steps.length-1);$('native-step').oninput=()=>move(Number($('native-step').value));$('native-bytes').onchange=()=>{if(trace)render();};$('java-boxes').onchange=()=>{selectedNode=null;if(trace)render();};$('java-grids').onchange=()=>{if(trace)render();};
 document.addEventListener('keydown',e=>{if(!trace||e.target.closest('input,button,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(index+(e.key==='ArrowRight'?1:-1));}});
 })(typeof globalThis!=='undefined'?globalThis:this);

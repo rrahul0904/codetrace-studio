@@ -55,6 +55,11 @@ jobs:
           name: native-debugger-receipts
           path: artifacts/native-traces
       - run: python tests/native_replay_browser.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: python tests/local_fixture_browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -63,4 +68,5 @@ jobs:
             browser-smoke.png
             js-browser.png
             native-replay.png
+            local-fixture-browser.png
 

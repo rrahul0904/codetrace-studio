@@ -6,14 +6,14 @@ int main(void) {
     printf(&quot;%d\n&quot;, stock);
     return 0;
 }</pre><p><strong>Predict:</strong> What does *p refer to?</p><details><summary>Explanation and expected output</summary><p>The integer stock.</p><pre>9
-</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="c-array" data-language="c" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Array indexing and pointer arithmetic</div><h2>Walk an array</h2><pre>#include &lt;stdio.h&gt;
+</pre></details><div class="lesson-actions"><a class="action" href="/native-replay.html?fixture=c-pointer">Open native lesson replay</a> <span class="muted">Run with the trusted local service or import a debugger receipt. Hosted arbitrary-code execution remains unavailable.</span></div></article><article class="example" data-example="c-array" data-language="c" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Array indexing and pointer arithmetic</div><h2>Walk an array</h2><pre>#include &lt;stdio.h&gt;
 int main(void) {
     int a[] = {6, 12, 18};
     int *p = a;
     printf(&quot;%d\n&quot;, *(p + 2));
     return 0;
 }</pre><p><strong>Predict:</strong> How many elements does p + 2 advance?</p><details><summary>Explanation and expected output</summary><p>Two int elements.</p><pre>18
-</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="c-struct" data-language="c" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Struct members</div><h2>Record a parcel</h2><pre>#include &lt;stdio.h&gt;
+</pre></details><div class="lesson-actions"><a class="action" href="/native-replay.html?fixture=c-array">Open native lesson replay</a> <span class="muted">Run with the trusted local service or import a debugger receipt. Hosted arbitrary-code execution remains unavailable.</span></div></article><article class="example" data-example="c-struct" data-language="c" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Struct members</div><h2>Record a parcel</h2><pre>#include &lt;stdio.h&gt;
 struct Parcel { int weight; int count; };
 int main(void) {
     struct Parcel p = {3, 4};
@@ -22,7 +22,7 @@ int main(void) {
     printf(&quot;%d\n&quot;, p.weight * p.count);
     return 0;
 }</pre><p><strong>Predict:</strong> Does view copy the parcel?</p><details><summary>Explanation and expected output</summary><p>No, it points to p.</p><pre>15
-</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="cpp-reference" data-language="cpp" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Pass by reference</div><h2>Adjust a total</h2><pre>#include &lt;iostream&gt;
+</pre></details><div class="lesson-actions"><a class="action" href="/native-replay.html?fixture=c-struct">Open native lesson replay</a> <span class="muted">Run with the trusted local service or import a debugger receipt. Hosted arbitrary-code execution remains unavailable.</span></div></article><article class="example" data-example="cpp-reference" data-language="cpp" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Pass by reference</div><h2>Adjust a total</h2><pre>#include &lt;iostream&gt;
 void add_fee(int&amp; total) {
     total += 4;
 }
@@ -31,7 +31,7 @@ int main() {
     add_fee(price);
     std::cout &lt;&lt; price &lt;&lt; '\n';
 }</pre><p><strong>Predict:</strong> Why does price change in main?</p><details><summary>Explanation and expected output</summary><p>The parameter is a reference to price.</p><pre>15
-</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="cpp-vector" data-language="cpp" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Standard library containers</div><h2>Grow a reading list</h2><pre>#include &lt;iostream&gt;
+</pre></details><div class="lesson-actions"><a class="action" href="/native-replay.html?fixture=cpp-reference">Open native lesson replay</a> <span class="muted">Run with the trusted local service or import a debugger receipt. Hosted arbitrary-code execution remains unavailable.</span></div></article><article class="example" data-example="cpp-vector" data-language="cpp" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Standard library containers</div><h2>Grow a reading list</h2><pre>#include &lt;iostream&gt;
 #include &lt;vector&gt;
 int main() {
     std::vector&lt;int&gt; readings{2, 3};

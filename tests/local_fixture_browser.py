@@ -1,0 +1,27 @@
+import pathlib,sys,threading
+from playwright.sync_api import sync_playwright,expect
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"scripts"))
+from serve_local import create_server
+server=create_server(0)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url=f"http://127.0.0.1:{server.server_port}"
+try:
+ with sync_playwright() as p:
+  browser=p.chromium.launch();page=browser.new_page()
+  page.goto(url+"/java.html")
+  page.locator('article[data-example="java-array"]').get_by_role('link',name='Open native lesson replay').click()
+  expect(page.locator('#local-fixture-panel')).to_be_visible()
+  expect(page.locator('#local-fixture')).to_have_value('java-array')
+  page.locator('#local-fixture-run').click()
+  expect(page.locator('#trace-status')).to_have_text('Local fixture executed and recorded.',timeout=80000)
+  expect(page.locator('#native-output')).to_have_text('')
+  page.locator('#native-last').click()
+  expect(page.locator('#native-output')).to_have_text('9'+chr(10))
+  expect(page.locator('#native-svg')).to_contain_text('scores')
+  page.locator('#native-first').click()
+  expect(page.locator('#native-output')).to_have_text('')
+  page.screenshot(path='local-fixture-browser.png')
+  browser.close();print('Local native fixture: lesson navigation, actual Java execution, trace replay and rewind passed.')
+finally:
+ server.shutdown();server.server_close()

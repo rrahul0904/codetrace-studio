@@ -130,7 +130,7 @@ try:
   expect(page.get_by_role('link',name='Open guide')).to_have_count(5)
   page.goto(url+'articles/java-visualizer.html')
   expect(page.get_by_role('heading',name='Java course guide')).to_be_visible()
-  expect(page.get_by_text('Read-only example; execution adapter pending.').first).to_be_visible()
+  expect(page.get_by_role('link',name='Open native lesson replay').first).to_be_visible()
   page.goto(url+'iframe-embed.html#code=print%28%22embed%22%29&py=311&curInstr=999&codeDivWidth=400')
   expect(page.locator('#status')).to_contain_text('Recorded',timeout=65000)
   expect(page.locator('#stdout')).to_contain_text('embed')

@@ -6,7 +6,7 @@
         System.out.println(scores[0]);
     }
 }</pre><p><strong>Predict:</strong> Do view and scores name separate arrays?</p><details><summary>Explanation and expected output</summary><p>No.</p><pre>9
-</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="java-method" data-language="java" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Methods and local values</div><h2>Calculate shelf space</h2><pre>class Main {
+</pre></details><div class="lesson-actions"><a class="action" href="/native-replay.html?fixture=java-array">Open native lesson replay</a> <span class="muted">Run with the trusted local service or import a debugger receipt. Hosted arbitrary-code execution remains unavailable.</span></div></article><article class="example" data-example="java-method" data-language="java" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Methods and local values</div><h2>Calculate shelf space</h2><pre>class Main {
     static int space(int width, int shelves) {
         return width * shelves;
     }
@@ -14,7 +14,7 @@
         System.out.println(space(6, 4));
     }
 }</pre><p><strong>Predict:</strong> What are the method's two parameter values?</p><details><summary>Explanation and expected output</summary><p>6 and 4.</p><pre>24
-</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="java-object" data-language="java" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Classes and fields</div><h2>Update a lamp</h2><pre>class Main {
+</pre></details><div class="lesson-actions"><a class="action" href="/native-replay.html?fixture=java-method">Open native lesson replay</a> <span class="muted">Run with the trusted local service or import a debugger receipt. Hosted arbitrary-code execution remains unavailable.</span></div></article><article class="example" data-example="java-object" data-language="java" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Classes and fields</div><h2>Update a lamp</h2><pre>class Main {
     static class Lamp {
         int brightness = 2;
         void brighten() { brightness++; }
@@ -26,7 +26,7 @@
         System.out.println(lamp.brightness);
     }
 }</pre><p><strong>Predict:</strong> Which object is modified?</p><details><summary>Explanation and expected output</summary><p>The single shared Lamp object.</p><pre>3
-</pre></details><div class="lesson-actions"><span class="muted">Read-only example; execution adapter pending.</span></div></article><article class="example" data-example="java-static" data-language="java" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Static fields, inherited members and output during execution</div><h2>Track registered shipments</h2><pre>class Main {
+</pre></details><div class="lesson-actions"><a class="action" href="/native-replay.html?fixture=java-object">Open native lesson replay</a> <span class="muted">Run with the trusted local service or import a debugger receipt. Hosted arbitrary-code execution remains unavailable.</span></div></article><article class="example" data-example="java-static" data-language="java" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Static fields, inherited members and output during execution</div><h2>Track registered shipments</h2><pre>class Main {
     static class Shipment {
         static int created = 0;
         int id;
@@ -47,7 +47,7 @@
 }</pre><p><strong>Predict:</strong> Which field is shared across both instances, and when does each printed line appear?</p><details><summary>Explanation and expected output</summary><p>created belongs to Shipment itself and increments for both constructor calls. id belongs to each instance. Urgent overrides priority while retaining its superclass's fields. At the first print only the ordinary shipment exists; the second and third lines appear later. The recorded trace distinguishes the class object, inherited instance state and actual stdout prefix.</p><pre>1
 3
 2
-</pre></details><div class="lesson-actions"><a href="/native-replay.html">Replay a recorded fixture</a> <span class="muted">Import the debugger receipt; live Java execution remains unavailable.</span></div></article><article class="example" data-example="java-collections" data-language="java" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · List insertion, map replacement and set identity</div><h2>Manage a changing delivery queue</h2><pre>import java.util.*;
+</pre></details><div class="lesson-actions"><a class="action" href="/native-replay.html?fixture=java-static">Open native lesson replay</a> <span class="muted">Run with the trusted local service or import a debugger receipt. Hosted arbitrary-code execution remains unavailable.</span></div></article><article class="example" data-example="java-collections" data-language="java" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · List insertion, map replacement and set identity</div><h2>Manage a changing delivery queue</h2><pre>import java.util.*;
 class Main {
     public static void main(String[] args) {
         ArrayList&lt;Integer&gt; queue = new ArrayList&lt;&gt;();
@@ -72,7 +72,7 @@ class Main {
 3
 5
 1
-</pre></details><div class="lesson-actions"><a href="/native-replay.html">Replay a recorded fixture</a> <span class="muted">Import the debugger receipt; live Java execution remains unavailable.</span></div></article><article class="example" data-example="java-values" data-language="java" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Primitive values, boxed objects, string references and two-dimensional arrays</div><h2>Compare shared boxes and ragged rows</h2><pre>class Main {
+</pre></details><div class="lesson-actions"><a class="action" href="/native-replay.html?fixture=java-collections">Open native lesson replay</a> <span class="muted">Run with the trusted local service or import a debugger receipt. Hosted arbitrary-code execution remains unavailable.</span></div></article><article class="example" data-example="java-values" data-language="java" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Primitive values, boxed objects, string references and two-dimensional arrays</div><h2>Compare shared boxes and ragged rows</h2><pre>class Main {
     public static void main(String[] args) {
         int number = 12;
         Integer boxed = Integer.valueOf(number);
@@ -89,4 +89,4 @@ class Main {
 }</pre><p><strong>Predict:</strong> Which values are primitives, and which references point to the same heap object?</p><details><summary>Explanation and expected output</summary><p>number stores an int value. boxed and alias share an Integer object; label and same share a String object. Both first and second matrix rows point to row, so changing row[0] also changes grid[1][0]. The shorter third row has no second element. Toggle the grid and string/box display options to compare representations.</p><pre>9
 true
 true
-</pre></details><div class="lesson-actions"><a href="/native-replay.html">Replay a recorded fixture</a> <span class="muted">Import the debugger receipt; live Java execution remains unavailable.</span></div></article></main><footer class="site-footer"><div><b>CodeTrace Studio</b><p>Understand code from the inside out.</p></div><nav aria-label="Footer"><a href="/docs.html">Documentation</a> · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a> · <a href="/about.html">About</a></nav></footer></body></html>
+</pre></details><div class="lesson-actions"><a class="action" href="/native-replay.html?fixture=java-values">Open native lesson replay</a> <span class="muted">Run with the trusted local service or import a debugger receipt. Hosted arbitrary-code execution remains unavailable.</span></div></article></main><footer class="site-footer"><div><b>CodeTrace Studio</b><p>Understand code from the inside out.</p></div><nav aria-label="Footer"><a href="/docs.html">Documentation</a> · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a> · <a href="/about.html">About</a></nav></footer></body></html>

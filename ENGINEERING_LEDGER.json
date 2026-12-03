@@ -17,11 +17,19 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required",
+      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required; Candidate local loopback fixture service with checked-in lesson ID only and integrated native replay. Hosted arbitrary-source execution still missing.",
       "blockers": "",
-      "nextAction": "Run exact-revision tests and close remaining scope"
+      "nextAction": "Run exact-revision tests and close remaining scope",
+      "implementationFiles": [
+        "scripts/serve_local.py",
+        "public/native-replay.js"
+      ],
+      "tests": [
+        "tests/test_local_fixture_api.py",
+        "tests/local_fixture_browser.py"
+      ]
     },
     {
       "id": "CORE-02",
@@ -36,11 +44,19 @@
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required",
+      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required; Candidate local loopback fixture service with checked-in lesson ID only and integrated native replay. Hosted arbitrary-source execution still missing.",
       "blockers": "",
-      "nextAction": "Run exact-revision tests and close remaining scope"
+      "nextAction": "Run exact-revision tests and close remaining scope",
+      "implementationFiles": [
+        "scripts/serve_local.py",
+        "public/native-replay.js"
+      ],
+      "tests": [
+        "tests/test_local_fixture_api.py",
+        "tests/local_fixture_browser.py"
+      ]
     },
     {
       "id": "CORE-03",
@@ -917,20 +933,23 @@
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "PRIOR_REVISION_FIXTURE_PASS",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "2d79dde1, CI 47190116079: six real JDI fixture tests passed; hosted integration not implemented",
+      "evidence": "2d79dde1, CI 47190116079: six real JDI fixture tests passed; hosted integration not implemented; Candidate local loopback fixture service with checked-in lesson ID only and integrated native replay. Hosted arbitrary-source execution still missing.",
       "blockers": "Approved isolated runtime required",
       "nextAction": "Verify JVM fixture traces, then provision approved isolated service and integrate UI",
       "implementationFiles": [
         "native/java/TraceFixture.java",
         "scripts/java_trace_fixture.py",
         "public/native-replay.html",
-        "public/native-replay.js"
+        "public/native-replay.js",
+        "scripts/serve_local.py"
       ],
       "tests": [
         "tests/test_java_trace.py",
-        "tests/native_replay_browser.py"
+        "tests/native_replay_browser.py",
+        "tests/test_local_fixture_api.py",
+        "tests/local_fixture_browser.py"
       ]
     },
     {
@@ -1334,20 +1353,23 @@
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending",
+      "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending; Candidate local loopback fixture service with checked-in lesson ID only and integrated native replay. Hosted arbitrary-source execution still missing.",
       "blockers": "Approved isolated runtime required",
       "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
       "implementationFiles": [
         "native/cpp/trace_fixture.py",
         "scripts/native_trace_fixture.py",
         "public/native-replay.html",
-        "public/native-replay.js"
+        "public/native-replay.js",
+        "scripts/serve_local.py"
       ],
       "tests": [
         "tests/test_native_trace.py",
-        "tests/native_replay_browser.py"
+        "tests/native_replay_browser.py",
+        "tests/test_local_fixture_api.py",
+        "tests/local_fixture_browser.py"
       ]
     },
     {
@@ -1698,20 +1720,23 @@
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending",
+      "evidence": "Trusted GDB fixture harness; observed stack storage and bytes, not native allocation or initialized memory tracking; CI pending; Candidate local loopback fixture service with checked-in lesson ID only and integrated native replay. Hosted arbitrary-source execution still missing.",
       "blockers": "Approved isolated runtime required",
       "nextAction": "Verify actual native fixture snapshots; integrate isolated service and accurate validity/lifetime instrumentation",
       "implementationFiles": [
         "native/cpp/trace_fixture.py",
         "scripts/native_trace_fixture.py",
         "public/native-replay.html",
-        "public/native-replay.js"
+        "public/native-replay.js",
+        "scripts/serve_local.py"
       ],
       "tests": [
         "tests/test_native_trace.py",
-        "tests/native_replay_browser.py"
+        "tests/native_replay_browser.py",
+        "tests/test_local_fixture_api.py",
+        "tests/local_fixture_browser.py"
       ]
     },
     {
