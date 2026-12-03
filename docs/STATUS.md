@@ -1,0 +1,2 @@
+# Current status
+V01 restricted Python prototype; 11 original tests passed locally, 5/19 expanded parity probes passed in prior audit. Fourteen failed probes remain unresolved. No native runtime adapters, certified sandbox, or production acceptance. Source is transferred from original V01, with minor UI/text changes. Preview only. V02 common trace protocol is next. Feature ledger is an engineering inventory, not accepted feature parity.
