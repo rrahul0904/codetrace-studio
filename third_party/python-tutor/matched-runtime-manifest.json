@@ -11,6 +11,26 @@
       "source": "v3/pg_encoder.py",
       "destination": "third_party/python-tutor/v3/pg_encoder.py",
       "blob": "7cf0c8ed7e642acaab153457bf6aa366a95f855c"
+    },
+    {
+      "source": "v3/callback_module.py",
+      "destination": "third_party/python-tutor/v3/callback_module.py",
+      "blob": "bee9441ca670eac6ca14f7500a9cbb5d1832879b"
+    },
+    {
+      "source": "v3/ttt_module.py",
+      "destination": "third_party/python-tutor/v3/ttt_module.py",
+      "blob": "a1031a302e01e91fecbd3a41a6762dc1b6897c2b"
+    },
+    {
+      "source": "v3/html_module.py",
+      "destination": "third_party/python-tutor/v3/html_module.py",
+      "blob": "b9fd08df84ccfa3dfc13db10e818f6f729a21bad"
+    },
+    {
+      "source": "v3/htmlexample_module.py",
+      "destination": "third_party/python-tutor/v3/htmlexample_module.py",
+      "blob": "f72cf697921980b575ca1e6593cdff20ac9b8c90"
     }
   ]
 }
