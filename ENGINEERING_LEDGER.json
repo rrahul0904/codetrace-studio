@@ -276,18 +276,30 @@
       "feature": "Input transcript and consumed cursor",
       "priority": "P0",
       "screenId": "SCR-02",
-      "expectedBehavior": "Input transcript and consumed cursor",
+      "expectedBehavior": "Display ordered provided input values; mark consumed exactly according to the selected snapshot's input cursor, including rewind.",
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Existing product and exact-revision verification",
-      "acceptanceCriteria": "Demonstrate Input transcript and consumed cursor in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
+      "acceptanceCriteria": "Display ordered provided input values; mark consumed exactly according to the selected snapshot's input cursor, including rewind. Exact-revision browser tests, direct source comparison pending.",
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required",
+      "evidence": "New implementation in current candidate; full parity not accepted.",
       "blockers": "",
-      "nextAction": "Run exact-revision tests and close remaining scope"
+      "nextAction": "Run exact-revision CI and independent source comparison",
+      "sourceObservation": "Public teaching and link guide descriptions, 2026-12-03; interactive source session unavailable; original fixtures independently specified",
+      "implementationFiles": [
+        "public/app.js",
+        "public/lesson-replay.js",
+        "public/visualize.html",
+        "public/iframe-embed.html"
+      ],
+      "tests": [
+        "tests/browser_smoke.py",
+        "tests/js_browser.py",
+        "tests/test_documented_contracts.py"
+      ]
     },
     {
       "id": "CORE-16",
@@ -295,18 +307,30 @@
       "feature": "Pause for input and replay",
       "priority": "P0",
       "screenId": "SCR-02",
-      "expectedBehavior": "Pause for input and replay",
+      "expectedBehavior": "Prompt for missing input, retain supplied values for editing and rerun, recover when canceled.",
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Existing product and exact-revision verification",
-      "acceptanceCriteria": "Demonstrate Pause for input and replay in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
+      "acceptanceCriteria": "Prompt for missing input, retain supplied values for editing and rerun, recover when canceled. Exact-revision browser tests, direct source comparison pending.",
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required",
+      "evidence": "New implementation in current candidate; full parity not accepted.",
       "blockers": "",
-      "nextAction": "Run exact-revision tests and close remaining scope"
+      "nextAction": "Run exact-revision CI and independent source comparison",
+      "sourceObservation": "Public teaching and link guide descriptions, 2026-12-03; interactive source session unavailable; original fixtures independently specified",
+      "implementationFiles": [
+        "public/app.js",
+        "public/lesson-replay.js",
+        "public/visualize.html",
+        "public/iframe-embed.html"
+      ],
+      "tests": [
+        "tests/browser_smoke.py",
+        "tests/js_browser.py",
+        "tests/test_documented_contracts.py"
+      ]
     },
     {
       "id": "CORE-17",
@@ -314,18 +338,30 @@
       "feature": "Syntax/compile/runtime errors",
       "priority": "P0",
       "screenId": "SCR-02",
-      "expectedBehavior": "Syntax/compile/runtime errors",
+      "expectedBehavior": "Syntax errors before first snapshot remain visible in editor; corrected program can run again.",
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Existing product and exact-revision verification",
-      "acceptanceCriteria": "Demonstrate Syntax/compile/runtime errors in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
+      "acceptanceCriteria": "Syntax errors before first snapshot remain visible in editor; corrected program can run again. Exact-revision browser tests, direct source comparison pending.",
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required",
+      "evidence": "New implementation in current candidate; full parity not accepted.",
       "blockers": "",
-      "nextAction": "Run exact-revision tests and close remaining scope"
+      "nextAction": "Run exact-revision CI and independent source comparison",
+      "sourceObservation": "Public teaching and link guide descriptions, 2026-12-03; interactive source session unavailable; original fixtures independently specified",
+      "implementationFiles": [
+        "public/app.js",
+        "public/lesson-replay.js",
+        "public/visualize.html",
+        "public/iframe-embed.html"
+      ],
+      "tests": [
+        "tests/browser_smoke.py",
+        "tests/js_browser.py",
+        "tests/test_documented_contracts.py"
+      ]
     },
     {
       "id": "CORE-18",
@@ -2227,18 +2263,30 @@
       "feature": "Code deep link",
       "priority": "P1",
       "screenId": "SCR-07",
-      "expectedBehavior": "Code deep link",
+      "expectedBehavior": "Warn when generated share URL exceeds documented 5600-character conservative bound.",
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Existing product and exact-revision verification",
-      "acceptanceCriteria": "Demonstrate Code deep link in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
+      "acceptanceCriteria": "Warn when generated share URL exceeds documented 5600-character conservative bound. Exact-revision browser tests, direct source comparison pending.",
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required",
+      "evidence": "New implementation in current candidate; full parity not accepted.",
       "blockers": "",
-      "nextAction": "Run exact-revision tests and close remaining scope"
+      "nextAction": "Run exact-revision CI and independent source comparison",
+      "sourceObservation": "Public teaching and link guide descriptions, 2026-12-03; interactive source session unavailable; original fixtures independently specified",
+      "implementationFiles": [
+        "public/app.js",
+        "public/lesson-replay.js",
+        "public/visualize.html",
+        "public/iframe-embed.html"
+      ],
+      "tests": [
+        "tests/browser_smoke.py",
+        "tests/js_browser.py",
+        "tests/test_documented_contracts.py"
+      ]
     },
     {
       "id": "SHARE-03",
@@ -2303,18 +2351,30 @@
       "feature": "Embed mode and dimensions",
       "priority": "P1",
       "screenId": "SCR-07",
-      "expectedBehavior": "Embed mode and dimensions",
+      "expectedBehavior": "Inline replay in course examples; open full editor with source and language, preserve privacy of inputs.",
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Existing product and exact-revision verification",
-      "acceptanceCriteria": "Demonstrate Embed mode and dimensions in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
+      "acceptanceCriteria": "Inline replay in course examples; open full editor with source and language, preserve privacy of inputs. Exact-revision browser tests, direct source comparison pending.",
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required",
+      "evidence": "New implementation in current candidate; full parity not accepted.",
       "blockers": "",
-      "nextAction": "Run exact-revision tests and close remaining scope"
+      "nextAction": "Run exact-revision CI and independent source comparison",
+      "sourceObservation": "Public teaching and link guide descriptions, 2026-12-03; interactive source session unavailable; original fixtures independently specified",
+      "implementationFiles": [
+        "public/app.js",
+        "public/lesson-replay.js",
+        "public/visualize.html",
+        "public/iframe-embed.html"
+      ],
+      "tests": [
+        "tests/browser_smoke.py",
+        "tests/js_browser.py",
+        "tests/test_documented_contracts.py"
+      ]
     },
     {
       "id": "SHARE-07",
@@ -2607,18 +2667,30 @@
       "feature": "Course guides and AP study resource",
       "priority": "P1",
       "screenId": "SCR-01",
-      "expectedBehavior": "Course guides and AP study resource",
+      "expectedBehavior": "Runnable Python/JS course examples offer in-page stepping and full-editor entry.",
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Existing product and exact-revision verification",
-      "acceptanceCriteria": "Demonstrate Course guides and AP study resource in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
+      "acceptanceCriteria": "Runnable Python/JS course examples offer in-page stepping and full-editor entry. Exact-revision browser tests, direct source comparison pending.",
       "sourceCoverage": "DOCUMENTED_PUBLIC",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required",
+      "evidence": "New implementation in current candidate; full parity not accepted.",
       "blockers": "",
-      "nextAction": "Run exact-revision tests and close remaining scope"
+      "nextAction": "Run exact-revision CI and independent source comparison",
+      "sourceObservation": "Public teaching and link guide descriptions, 2026-12-03; interactive source session unavailable; original fixtures independently specified",
+      "implementationFiles": [
+        "public/app.js",
+        "public/lesson-replay.js",
+        "public/visualize.html",
+        "public/iframe-embed.html"
+      ],
+      "tests": [
+        "tests/browser_smoke.py",
+        "tests/js_browser.py",
+        "tests/test_documented_contracts.py"
+      ]
     },
     {
       "id": "SITE-04",
@@ -2787,6 +2859,12 @@
       "unit": "75 passed, 1 failed: C++ reference relationship; test job failed",
       "browser": "Pending at time of next candidate",
       "release": "NO-GO"
+    },
+    {
+      "revision": "b918ccccd8eed240dbc9be8bc692b008f2df8e2f",
+      "unit": "76 Python, 25 Node passed",
+      "browser": "3 Chromium suites passed, CI 47191489544; receipts 15768636773, screenshots 15768661964",
+      "release": "NO-GO; Vercel deployment quota"
     }
   ]
 }

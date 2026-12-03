@@ -30,7 +30,7 @@ jobs:
           if-no-files-found: error
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npm run build
-      - run: node --check public/js-engine.js && node --check public/js-worker.js && node --check public/app.js && node --check public/worker.js && node --check public/graph.js && node --check public/library.js && node --check public/native-replay.js
+      - run: node --check public/js-engine.js && node --check public/js-worker.js && node --check public/app.js && node --check public/worker.js && node --check public/graph.js && node --check public/library.js && node --check public/native-replay.js && node --check public/lesson-replay.js
       - run: node --test tests/*.test.cjs
   browser:
     needs: test
