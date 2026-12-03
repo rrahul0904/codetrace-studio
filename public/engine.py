@@ -111,12 +111,15 @@ def attach_graph(entry, previous):
 
 def run_trace(source, inputs=(), limit=350):
     snapshots=[]; heap_ids={}; retained=[]; out=BoundedOutput(); remaining=iter(inputs); filename='<learner>'; error=None
-    frame_ids={}; retained_frames=[]; input_cursor=0; cell_ids={}; retained_cells=[]
+    frame_ids={}; retained_frames=[]; input_cursor=0; cell_ids={}; retained_cells=[]; pending_input=None
     def read_input(prompt=''):
-        nonlocal input_cursor
+        nonlocal input_cursor, pending_input
         print(prompt,end='')
         try: value=next(remaining)
-        except StopIteration: raise EOFError('No input remaining') from None
+        except StopIteration:
+            pending_input={'prompt':str(prompt)[:1000],'index':input_cursor}
+            raise EOFError('No input remaining') from None
+        pending_input=None
         input_cursor+=1
         return value
     env={'__builtins__':dict(SAFE,input=read_input,__build_class__=builtins.__build_class__,__import__=restricted_import),'__name__':'__learner__'}
@@ -228,4 +231,4 @@ def run_trace(source, inputs=(), limit=350):
             try: sys.settrace(trace); exec(compile(tree,filename,'exec'),env,env)
             finally: sys.settrace(old)
     except (Exception,Limit) as exc: error=f'{type(exc).__name__}: {exc}'
-    return {'schemaVersion':'1.0','language':'python','steps':snapshots,'error':error,'stdout':out.getvalue()[:10000],'stdinCursor':input_cursor}
+    return {'schemaVersion':'1.0','language':'python','steps':snapshots,'error':error,'stdout':out.getvalue()[:10000],'stdinCursor':input_cursor,'inputRequest':pending_input if error=='EOFError: No input remaining' else None}

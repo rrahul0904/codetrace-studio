@@ -11,6 +11,7 @@ sys.path.insert(0,str(vendor/'v5-unity'))
 from pg_logger import exec_script_str_local
 sys.path.insert(0,str(root/'public'))
 from engine import run_trace
+from legacy_bridge import to_upstream
 
 def verify_sources():
  for name in ('source-manifest.json','dependency-manifest.json'):
@@ -35,6 +36,8 @@ def main():
  verify_sources()
  fixtures=[('alias','a = [1, 2]\nb = a\nb.append(3)\nprint(a)','[1, 2, 3]\n'),('recursion','def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\nprint(fact(4))','24\n')]
  traces={name:actual_trace(code,expected) for name,code,expected in fixtures}
+ for name,code,expected in fixtures:
+  traces['modern-'+name]=to_upstream(code,run_trace(code))
  assert traces['alias']['trace'][-1]['globals']['a']==traces['alias']['trace'][-1]['globals']['b']
  assert max(len(s['stack_to_render']) for s in traces['recursion']['trace'])>=4
  print('Original logger compatibility passed: 2 trusted executions, stdout comparison, aliasing, recursion.')
@@ -50,20 +53,27 @@ def main():
   (stage/'index.html').write_text("""<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="css/pytutor.css"><link rel="stylesheet" href="js/jquery-ui-1.11.4/jquery-ui.css"><link rel="stylesheet" href="css/jquery.qtip.css">
 <script src="js/d3.v2.min.js"></script><script src="js/jquery-1.8.2.min.js"></script><script src="js/jquery.ba-bbq.min.js"></script><script src="js/jquery.ba-dotimeout.min.js"></script><script src="js/jquery.jsPlumb-1.3.10-all-min.js"></script><script src="js/jquery-ui-1.11.4/jquery-ui.min.js"></script><script src="js/jquery.qtip.min.js"></script><script src="js/pytutor.js"></script><script src="trace.js"></script></head><body><div id="viz"></div><script>
-window.viz = new ExecutionVisualizer('viz', window.traces[location.hash==='#recursion'?'recursion':'alias'], {lang:'py3',arrowLines:true,embeddedMode:false});
+window.viz = new ExecutionVisualizer('viz', window.traces[location.hash.slice(1)], {lang:'py3',arrowLines:true,embeddedMode:false,jumpToEnd:false,startingInstruction:0});
 </script></body></html>""")
   server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(SimpleHTTPRequestHandler,directory=tmp))
   threading.Thread(target=server.serve_forever,daemon=True).start()
   try:
    with sync_playwright() as p:
     browser=p.chromium.launch()
-    for name,code,expected in fixtures:
+    for name,code,expected in fixtures+[(('modern-'+name),code,expected) for name,code,expected in fixtures]:
      page=browser.new_page(viewport={'width':1280,'height':900})
      errors=[]
      page.on('pageerror',lambda e: errors.append(str(e)))
      page.route('**/*',lambda route:route.continue_() if route.request.url.startswith('http://127.0.0.1:'+str(server.server_port)+'/') else route.abort())
      page.goto('http://127.0.0.1:'+str(server.server_port)+'/#'+name)
      expect(page.locator('#dataViz')).to_be_visible()
+     assert not errors,errors
+     assert page.evaluate('window.viz.curTrace.length')>2
+     if page.evaluate('window.viz.curInstr')!=0:
+      page.locator('#jmpFirstInstr').click()
+     assert page.evaluate('window.viz.curInstr')==0
+     expect(page.locator('#jmpFirstInstr')).to_be_disabled()
+     expect(page.locator('#jmpLastInstr')).to_be_enabled()
      page.locator('#jmpLastInstr').click()
      expect(page.locator('#pyStdout')).to_have_value(expected.strip())
      expect(page.locator('#jmpLastInstr')).to_be_disabled()
@@ -75,7 +85,7 @@ window.viz = new ExecutionVisualizer('viz', window.traces[location.hash==='#recu
      page.screenshot(path='legacy-'+name+'.png')
      page.close()
     browser.close()
-   print('Original renderer Chromium acceptance passed: two real upstream traces, output and navigation.')
+   print('Original renderer Chromium acceptance passed: two original traces and two bridged modern traces; output and navigation.')
   finally:
    server.shutdown()
 if __name__=='__main__':
