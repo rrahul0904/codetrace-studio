@@ -1,0 +1,41 @@
+"""Real Chromium smoke checks using the shipped browser worker and Pyodide CDN."""
+import functools, os, pathlib, threading
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from playwright.sync_api import sync_playwright, expect
+root=pathlib.Path(__file__).resolve().parents[1]/'public'
+server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(SimpleHTTPRequestHandler,directory=str(root)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url=os.getenv('BASE_URL',f'http://127.0.0.1:{server.server_port}/')
+try:
+ with sync_playwright() as p:
+  browser=p.chromium.launch()
+  page=browser.new_page()
+  page.goto(url)
+  expect(page.get_by_role('heading',name='See your code think.')).to_be_visible()
+  page.locator('#run').click()
+  expect(page.locator('#status')).to_contain_text('Recorded',timeout=65000)
+  page.locator('#last').click()
+  expect(page.locator('#stdout')).to_have_text('[3, 5, 8]'+chr(10))
+  expect(page.locator('#frames')).to_contain_text('items')
+  expect(page.locator('#heap')).to_contain_text('3, 5, 8')
+  page.locator('#first').click()
+  expect(page.locator('#stdout')).to_have_text('')
+  page.locator('#example').select_option('recursion')
+  page.locator('#run').click()
+  expect(page.locator('#status')).to_contain_text('Recorded',timeout=65000)
+  page.locator('#last').click()
+  expect(page.locator('#stdout')).to_contain_text('10')
+  page.locator('#example').select_option('input')
+  page.locator('#inputs').fill('Ada')
+  page.locator('#run').click()
+  expect(page.locator('#status')).to_contain_text('Recorded',timeout=65000)
+  page.locator('#last').click()
+  expect(page.locator('#stdout')).to_contain_text('Hello Ada')
+  page.set_viewport_size({'width':390,'height':844})
+  expect(page.locator('#run')).to_be_visible()
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  page.screenshot(path='browser-smoke.png')
+  browser.close()
+  print('Browser smoke passed: aliasing, rewind, recursion, stdin, mobile viewport')
+finally:
+ server.shutdown()

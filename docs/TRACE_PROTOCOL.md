@@ -1,0 +1,2 @@
+# Additive trace protocol v1.0
+Each event has language, runtime version, one-based step, previous line, stable frame ID, legacy values plus typedVars, return value, exception details, input cursor and explicit truncation. Backward-compatible with V01 rendering. Native-memory and cross-language adapter contracts not yet implemented. Frame identities are retained until run ends. Limits are educational guardrails, not certified security isolation.

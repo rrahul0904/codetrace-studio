@@ -1,2 +1,2 @@
 # Current status
-V01 restricted Python prototype; 11 original tests passed locally, 5/19 expanded parity probes passed in prior audit. Fourteen failed probes remain unresolved. No native runtime adapters, certified sandbox, or production acceptance. Source is transferred from original V01, with minor UI/text changes. Preview only. V02 common trace protocol is next. Feature ledger is an engineering inventory, not accepted feature parity.
+V01 exact source checkpoint dc16c29: CI passed, Vercel preview READY, authenticated HTTP 200. V02 branch adds the first common trace schema fields and browser CI. Tests and remote preview must be verified at this new SHA. Full Python parity and all other language adapters remain open. No production approval.
