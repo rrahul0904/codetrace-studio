@@ -5,12 +5,59 @@ import contextlib
 import io
 import itertools
 import math
+import dis
+import types
 import sys
 
-ALLOWED = set('Module Expr Assign AugAssign AnnAssign Name Load Store Constant List Tuple Dict Set BinOp UnaryOp BoolOp Compare If IfExp For While Break Continue Pass FunctionDef arguments arg Return Call Attribute Subscript Slice Add Sub Mult Div FloorDiv Mod USub UAdd Not And Or Eq NotEq Lt LtE Gt GtE In NotIn Is IsNot'.split())
+ALLOWED = set('Module Expr Assign AugAssign AnnAssign Name Load Store Constant List Tuple Dict Set BinOp UnaryOp BoolOp Compare If IfExp For While Break Continue Pass FunctionDef arguments arg Return Call Attribute Subscript Slice Add Sub Mult Div FloorDiv Mod USub UAdd Not And Or Eq NotEq Lt LtE Gt GtE In NotIn Is IsNot ClassDef Try ExceptHandler Raise Global Nonlocal Lambda ListComp SetComp DictComp GeneratorExp comprehension FormattedValue JoinedStr Pow keyword Yield YieldFrom With withitem Import ImportFrom alias Starred Delete Del Assert BitAnd BitOr BitXor LShift RShift Invert'.split())
 METHODS = {'append','extend','pop','insert','remove','clear','reverse','sort','get','keys','values','items','count','index','copy','add','discard'}
 SAFE = {name:getattr(builtins,name) for name in ('print','range','len','sum','min','max','abs','int','float','str','bool','list','tuple','dict','set','enumerate','zip','sorted','reversed')}
-class Limit(Exception): pass
+# Educational allowlist; not a security boundary. Never execute this engine on a trusted server.
+MATH_NAMES = frozenset('sqrt sin cos tan asin acos atan atan2 floor ceil trunc fabs factorial gcd lcm log log2 log10 exp isfinite isinf isnan pi e tau inf nan hypot degrees radians isclose comb perm prod fsum'.split())
+SPECIAL_METHODS = frozenset(('__init__','__enter__','__exit__'))
+ERRORS = {n:getattr(builtins,n) for n in ('Exception','ArithmeticError','ZeroDivisionError','ValueError','TypeError','IndexError','KeyError','NameError','RuntimeError','EOFError','AssertionError','StopIteration','OverflowError','AttributeError')}
+SAFE.update(ERRORS)
+SAFE.update({n:getattr(builtins,n) for n in ('all','any','round','next','iter','filter','map','pow','repr','divmod')})
+class Limit(BaseException): pass
+def restricted_import(name, globals=None, locals=None, fromlist=(), level=0):
+    if level or name!='math' or any(x not in MATH_NAMES for x in (fromlist or ())):
+        raise ImportError('Only approved math functions are available')
+    return math
+def validate(tree):
+    fields=set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Attribute) and isinstance(n.ctx,ast.Store) and isinstance(n.value,ast.Name) and n.value.id=='self':
+            fields.add(n.attr)
+        if isinstance(n, ast.FunctionDef) and not n.name.startswith('_'):
+            fields.add(n.name)
+    allowed_attrs=METHODS | MATH_NAMES | fields
+    forbidden_prefixes=('f_','gi_','cr_','ag_','tb_','co_','im_')
+    for n in ast.walk(tree):
+        if type(n).__name__ not in ALLOWED: raise ValueError('Unsupported syntax: '+type(n).__name__)
+        if isinstance(n,(ast.Name,ast.arg,ast.ClassDef)):
+            name=getattr(n,'id',getattr(n,'arg',getattr(n,'name','')))
+            if name.startswith('_'): raise ValueError('Private names are not supported')
+        if isinstance(n,ast.FunctionDef):
+            if n.name.startswith('_') and n.name not in SPECIAL_METHODS: raise ValueError('Private function names are not supported')
+            if n.decorator_list: raise ValueError('Decorators are not supported')
+        if isinstance(n,ast.ClassDef):
+            if n.decorator_list or n.keywords or any(not isinstance(b,ast.Name) for b in n.bases):
+                raise ValueError('Only simple class definitions are supported')
+        if isinstance(n,ast.Attribute):
+            if n.attr.startswith('_') or n.attr.startswith(forbidden_prefixes) or n.attr not in allowed_attrs:
+                raise ValueError('Unsupported attribute: '+n.attr)
+        if isinstance(n,ast.Import):
+            if any(a.name!='math' or (a.asname or '').startswith('_') for a in n.names):
+                raise ValueError('Unsupported import: only math is supported')
+        if isinstance(n,ast.ImportFrom):
+            if n.level or n.module!='math' or any(a.name not in MATH_NAMES or (a.asname or '').startswith('_') for a in n.names):
+                raise ValueError('Unsupported import: only approved math functions are supported')
+        if isinstance(n,ast.ExceptHandler) and n.type is None: raise ValueError('Bare except is not supported; specify an exception type')
+        if isinstance(n,(ast.Global,ast.Nonlocal)) and any(x.startswith('_') for x in n.names):
+            raise ValueError('Private scope names are not supported')
+        if isinstance(n,ast.Call) and any(k.arg is None for k in n.keywords):
+            raise ValueError('Dynamic keyword expansion is not supported')
+
 class BoundedOutput(io.StringIO):
     def write(self, s):
         if self.tell() + len(s) > 10000: raise Limit("Output limit reached")
@@ -26,7 +73,7 @@ def run_trace(source, inputs=(), limit=350):
         except StopIteration: raise EOFError('No input remaining') from None
         input_cursor+=1
         return value
-    env={'__builtins__':dict(SAFE,input=read_input)}
+    env={'__builtins__':dict(SAFE,input=read_input,__build_class__=builtins.__build_class__,__import__=restricted_import),'__name__':'__learner__'}
     def snapshot(frame,event,arg):
         if len(snapshots)>=limit: raise Limit('Execution step limit reached')
         heap={}; frames=[]; truncated=False
@@ -38,18 +85,48 @@ def run_trace(source, inputs=(), limit=350):
                 if type(v) is str and len(v)>390:
                     truncated=True; return repr(v[:390])[:400]
                 return repr(v)[:400]
-            if type(v) not in (list,tuple,dict,set): return '<function>' if callable(v) else '<value>'
+            kind=type(v)
+            learner_class=isinstance(v,type) and getattr(v,'__module__',None)=='__learner__'
+            learner_instance=not isinstance(v,type) and getattr(kind,'__module__',None)=='__learner__'
+            if kind not in (list,tuple,dict,set,types.FunctionType,types.GeneratorType) and not learner_class and not learner_instance:
+                return '<function>' if callable(v) else '<'+kind.__name__+'>'
+            if len(heap)>=150:
+                truncated=True; return '<object limit>'
             ident=id(v)
             if ident not in heap_ids: heap_ids[ident]=f'o{len(heap_ids)+1}'; retained.append(v)
             key=heap_ids[ident]
             if key not in heap:
-                heap[key]={'type':type(v).__name__,'items':[]}
+                node={'type':kind.__name__,'items':[]}
+                heap[key]=node
+                pairs=None
+                if kind is types.FunctionType:
+                    node['type']='function'; node['name']=v.__name__
+                    pairs=[]
+                    for name,cell in zip(v.__code__.co_freevars,v.__closure__ or ()):
+                        try: pairs.append((name,cell.cell_contents))
+                        except ValueError: pass
+                elif kind is types.GeneratorType:
+                    node['type']='generator'; node['name']=v.__name__
+                    node['state']='closed' if v.gi_frame is None else ('running' if v.gi_running else 'suspended or created')
+                    pairs=[] if v.gi_frame is None else [(k,w) for k,w in v.gi_frame.f_locals.items() if not k.startswith('_')]
+                elif learner_class:
+                    node['type']='class'; node['name']=v.__name__
+                    pairs=[(k,w) for k,w in vars(v).items() if not k.startswith('_')]
+                    node['bases']=[b.__name__ for b in v.__bases__]
+                elif learner_instance:
+                    node['type']='instance'; node['name']=kind.__name__
+                    pairs=[(k,w) for k,w in vars(v).items() if not k.startswith('_')]
+                    if depth<5: node['classRef']=encode(kind,depth+1)
+                elif kind is dict:
+                    pairs=list(itertools.islice(v.items(),40))
+                size=len(v) if kind in (list,tuple,dict,set) else len(pairs or ())
+                node['length']=size
                 if depth<5:
-                    if type(v) is dict: heap[key]['items']=[[encode(k,depth+1),encode(w,depth+1)] for k,w in itertools.islice(v.items(),40)]
-                    else: heap[key]['items']=[encode(x,depth+1) for x in itertools.islice(v,40)]
-                heap[key]['length']=len(v)
-                if len(v)>40 or (depth>=5 and len(v)):
-                    heap[key]['truncated']=True; truncated=True
+                    if pairs is not None:
+                        node['items']=[[encode(k,depth+1) if kind is dict else k,encode(w,depth+1)] for k,w in itertools.islice(pairs,40)]
+                    else: node['items']=[encode(x,depth+1) for x in itertools.islice(v,40)]
+                if size>40 or (depth>=5 and size):
+                    node['truncated']=True; truncated=True
             return {'ref':key}
         def typed(v):
             legacy=encode(v)
@@ -70,7 +147,11 @@ def run_trace(source, inputs=(), limit=350):
             frames.append({'id':frame_ids[id(f)],'name':f.f_code.co_name,'vars':{k:encode(v) for k,v in visible},'typedVars':{k:typed(v) for k,v in visible}})
             f=f.f_back
         entry={'schemaVersion':'1.0','language':'python','runtimeVersion':'.'.join(map(str,sys.version_info[:3])),'step':len(snapshots)+1,'line':frame.f_lineno,'previousLine':snapshots[-1]['line'] if snapshots else None,'event':event,'frames':frames[::-1],'heap':heap,'stdout':out.getvalue()[:10000],'stdinCursor':input_cursor}
-        if event=='return': entry['returnValue']=typed(arg)
+        if event=='return':
+            op=dis.opname[frame.f_code.co_code[frame.f_lasti]] if 0<=frame.f_lasti<len(frame.f_code.co_code) else ''
+            if op in ('YIELD_VALUE','YIELD_FROM'):
+                entry['event']='yield'; entry['yieldValue']=typed(arg)
+            else: entry['returnValue']=typed(arg)
         if event=='exception': entry['exception']={'type':arg[0].__name__,'message':str(arg[1])[:400]}
         entry['truncated']=truncated
         snapshots.append(entry)
@@ -81,15 +162,10 @@ def run_trace(source, inputs=(), limit=350):
     try:
         if len(source)>12000: raise ValueError('Source limit is 12000 characters')
         tree=ast.parse(source)
-        funcs={n.name for n in ast.walk(tree) if isinstance(n,ast.FunctionDef)}
-        for n in ast.walk(tree):
-            if type(n).__name__ not in ALLOWED: raise ValueError('Unsupported syntax: '+type(n).__name__)
-            if isinstance(n,(ast.Name,ast.arg,ast.FunctionDef)) and (getattr(n,'id',getattr(n,'arg',getattr(n,'name',''))).startswith('_')): raise ValueError('Private names are not supported')
-            if isinstance(n,ast.Attribute) and n.attr not in METHODS: raise ValueError('Unsupported attribute: '+n.attr)
-            if isinstance(n,ast.Call) and not ((isinstance(n.func,ast.Name) and n.func.id in set(SAFE)|funcs|{'input'}) or (isinstance(n.func,ast.Attribute) and n.func.attr in METHODS)): raise ValueError('Unsupported call')
+        validate(tree)
         old=sys.gettrace()
         with contextlib.redirect_stdout(out):
             try: sys.settrace(trace); exec(compile(tree,filename,'exec'),env,env)
             finally: sys.settrace(old)
-    except Exception as exc: error=f'{type(exc).__name__}: {exc}'
+    except (Exception,Limit) as exc: error=f'{type(exc).__name__}: {exc}'
     return {'schemaVersion':'1.0','language':'python','steps':snapshots,'error':error,'stdout':out.getvalue()[:10000],'stdinCursor':input_cursor}

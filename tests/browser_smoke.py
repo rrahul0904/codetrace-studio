@@ -31,11 +31,21 @@ try:
   expect(page.locator('#status')).to_contain_text('Recorded',timeout=65000)
   page.locator('#last').click()
   expect(page.locator('#stdout')).to_contain_text('Hello Ada')
+  for example,output in [('classes','4'),('closure','1 2'),('generator','0'+chr(10)+'1'+chr(10)+'4')]:
+   page.locator('#example').select_option(example)
+   page.locator('#run').click()
+   expect(page.locator('#status')).to_contain_text('Recorded',timeout=65000)
+   page.locator('#last').click()
+   expect(page.locator('#stdout')).to_contain_text(output)
+   if example=='classes':
+    expect(page.locator('#heap')).to_contain_text('instance Counter')
+   if example=='closure':
+    expect(page.locator('#heap')).to_contain_text('count')
   page.set_viewport_size({'width':390,'height':844})
   expect(page.locator('#run')).to_be_visible()
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
   page.screenshot(path='browser-smoke.png')
   browser.close()
-  print('Browser smoke passed: aliasing, rewind, recursion, stdin, mobile viewport')
+  print('Browser smoke passed: aliasing, rewind, recursion, stdin, classes, closures, generators, mobile viewport')
 finally:
  server.shutdown()
