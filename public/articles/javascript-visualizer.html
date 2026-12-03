@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JavaScript course guide | CodeTrace Studio</title><link rel="stylesheet" href="/site.css"></head><body><header class="site-nav"><a class="brand" href="/">CodeTrace Studio</a><nav aria-label="Languages"><a href="/python-compiler.html">Python</a><a href="/java.html">Java</a><a href="/c.html">C</a><a href="/cpp.html">C++</a><a href="/javascript.html">JavaScript</a></nav><nav aria-label="Resources"><a href="/guides.html">Guides</a><a href="/teacher.html">Teachers</a><a href="/docs.html">Docs</a></nav></header><main class="page"><h1>JavaScript course guide</h1><p>Study recursion and closures. Synchronous JavaScript tracing is not yet integrated.</p><p class="muted">Historical Python Tutor examples reused under the <a href="/licenses/python-tutor-MIT.txt">upstream license</a>. Java examples credited to David Pritchard in the historical catalog.</p><article class="example"><h2>Factorial</h2><pre>function fact(n) {
+  if (n == 0) {
+    return 1;
+  }
+  else {
+    return n * fact(n-1);
+  }
+}
+
+fact(3);
+fact(3);
+</pre><span class="muted">Read-only example; execution adapter pending.</span> · <a href="/examples/upstream/javascript/fact.js">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/js-example-code/fact.js">Upstream source</a></article><article class="example"><h2>Closure</h2><pre>var globalZ = 10;
+
+function foo(y) {
+    function bar(x) {
+        globalZ += 100;
+        return x + y + globalZ;
+    }
+    return bar;
+}
+
+var b = foo(1);
+b(2);
+</pre><span class="muted">Read-only example; execution adapter pending.</span> · <a href="/examples/upstream/javascript/closure1.js">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/js-example-code/closure1.js">Upstream source</a></article></main><footer><b>CodeTrace Studio</b><p>Independent educational visualizer. Not affiliated with Python Tutor.</p><a href="/guides.html">Guides</a> · <a href="/docs.html">Documentation</a> · <a href="/teacher.html">Teaching</a> · <a href="/licenses/python-tutor-MIT.txt">Upstream license</a></footer></body></html>

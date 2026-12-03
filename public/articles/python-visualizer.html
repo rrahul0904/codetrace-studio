@@ -34,4 +34,50 @@ except ZeroDivisionError:
     print('Cannot divide by zero')</pre><a class="action" href="/visualize.html#code=try%3A%0A%20%20%20%20result%20%3D%2010%20%2F%200%0Aexcept%20ZeroDivisionError%3A%0A%20%20%20%20print('Cannot%20divide%20by%20zero')&amp;mode=display&amp;py=311">Visualize example</a> <a href="/visualize.html#code=try%3A%0A%20%20%20%20result%20%3D%2010%20%2F%200%0Aexcept%20ZeroDivisionError%3A%0A%20%20%20%20print('Cannot%20divide%20by%20zero')&amp;mode=edit&amp;py=311">Edit code</a></article><article class="example"><h2>Nested references</h2><p>Two positions can point to the same inner list.</p><pre>row = [1, 2]
 board = [row, row]
 row.append(3)
-print(board)</pre><a class="action" href="/visualize.html#code=row%20%3D%20%5B1%2C%202%5D%0Aboard%20%3D%20%5Brow%2C%20row%5D%0Arow.append(3)%0Aprint(board)&amp;mode=display&amp;py=311">Visualize example</a> <a href="/visualize.html#code=row%20%3D%20%5B1%2C%202%5D%0Aboard%20%3D%20%5Brow%2C%20row%5D%0Arow.append(3)%0Aprint(board)&amp;mode=edit&amp;py=311">Edit code</a></article></main><footer><b>CodeTrace Studio</b><p>Independent educational visualizer. Not affiliated with Python Tutor.</p><a href="/guides.html">Guides</a> · <a href="/docs.html">Documentation</a> · <a href="/teacher.html">Teaching</a></footer></body></html>
+print(board)</pre><a class="action" href="/visualize.html#code=row%20%3D%20%5B1%2C%202%5D%0Aboard%20%3D%20%5Brow%2C%20row%5D%0Arow.append(3)%0Aprint(board)&amp;mode=display&amp;py=311">Visualize example</a> <a href="/visualize.html#code=row%20%3D%20%5B1%2C%202%5D%0Aboard%20%3D%20%5Brow%2C%20row%5D%0Arow.append(3)%0Aprint(board)&amp;mode=edit&amp;py=311">Edit code</a></article><h2>Historical Python Tutor examples</h2><p>Reused with the <a href="/licenses/python-tutor-MIT.txt">upstream copyright and permission notice</a>.</p><article class="example"><h2>Factorial recursion</h2><pre># dumb recursive factorial
+def fact(n):
+    if (n &lt;= 1):
+        return 1
+    else:
+        return n * fact(n - 1)
+
+print(fact(6))
+</pre><a class="action" href="/visualize.html#code=%23%20dumb%20recursive%20factorial%0Adef%20fact(n)%3A%0A%20%20%20%20if%20(n%20%3C%3D%201)%3A%0A%20%20%20%20%20%20%20%20return%201%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20return%20n%20*%20fact(n%20-%201)%0A%0Aprint(fact(6))%0A&amp;py=311&amp;mode=display">Visualize example</a> <a href="/visualize.html#code=%23%20dumb%20recursive%20factorial%0Adef%20fact(n)%3A%0A%20%20%20%20if%20(n%20%3C%3D%201)%3A%0A%20%20%20%20%20%20%20%20return%201%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20return%20n%20*%20fact(n%20-%201)%0A%0Aprint(fact(6))%0A&amp;py=311&amp;mode=edit">Edit code</a> · <a href="/examples/upstream/python/fact.txt">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/example-code/fact.txt">Upstream source</a></article><article class="example"><h2>Nested tuple aliasing</h2><pre>a = (1, (2, (3, None)))
+b = a[1]
+</pre><a class="action" href="/visualize.html#code=a%20%3D%20(1%2C%20(2%2C%20(3%2C%20None)))%0Ab%20%3D%20a%5B1%5D%0A&amp;py=311&amp;mode=display">Visualize example</a> <a href="/visualize.html#code=a%20%3D%20(1%2C%20(2%2C%20(3%2C%20None)))%0Ab%20%3D%20a%5B1%5D%0A&amp;py=311&amp;mode=edit">Edit code</a> · <a href="/examples/upstream/python/aliasing1.txt">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/example-code/aliasing/aliasing1.txt">Upstream source</a></article><article class="example"><h2>Shared tuple references</h2><pre>c = (1, (2, None))
+d = (1, c)
+</pre><a class="action" href="/visualize.html#code=c%20%3D%20(1%2C%20(2%2C%20None))%0Ad%20%3D%20(1%2C%20c)%0A&amp;py=311&amp;mode=display">Visualize example</a> <a href="/visualize.html#code=c%20%3D%20(1%2C%20(2%2C%20None))%0Ad%20%3D%20(1%2C%20c)%0A&amp;py=311&amp;mode=edit">Edit code</a> · <a href="/examples/upstream/python/aliasing2.txt">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/example-code/aliasing/aliasing2.txt">Upstream source</a></article><article class="example"><h2>Closure capture</h2><pre>def foo(y):
+    def bar(x):
+        return x + y
+    return bar
+
+b = foo(1)
+b(2)
+</pre><a class="action" href="/visualize.html#code=def%20foo(y)%3A%0A%20%20%20%20def%20bar(x)%3A%0A%20%20%20%20%20%20%20%20return%20x%20%2B%20y%0A%20%20%20%20return%20bar%0A%0Ab%20%3D%20foo(1)%0Ab(2)%0A&amp;py=311&amp;mode=display">Visualize example</a> <a href="/visualize.html#code=def%20foo(y)%3A%0A%20%20%20%20def%20bar(x)%3A%0A%20%20%20%20%20%20%20%20return%20x%20%2B%20y%0A%20%20%20%20return%20bar%0A%0Ab%20%3D%20foo(1)%0Ab(2)%0A&amp;py=311&amp;mode=edit">Edit code</a> · <a href="/examples/upstream/python/closure1.txt">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/example-code/closures/closure1.txt">Upstream source</a></article><article class="example"><h2>Independent closures</h2><pre>def foo(y):
+    def bar(x):
+        return x + y
+    return bar
+
+def foo_deux(y):
+    def bar_deux(x):
+        return x + y
+    return bar_deux
+
+b = foo(1)
+b_deux = foo_deux(1000)
+
+b(2)    
+b_deux(2000)
+</pre><a class="action" href="/visualize.html#code=def%20foo(y)%3A%0A%20%20%20%20def%20bar(x)%3A%0A%20%20%20%20%20%20%20%20return%20x%20%2B%20y%0A%20%20%20%20return%20bar%0A%0Adef%20foo_deux(y)%3A%0A%20%20%20%20def%20bar_deux(x)%3A%0A%20%20%20%20%20%20%20%20return%20x%20%2B%20y%0A%20%20%20%20return%20bar_deux%0A%0Ab%20%3D%20foo(1)%0Ab_deux%20%3D%20foo_deux(1000)%0A%0Ab(2)%20%20%20%20%0Ab_deux(2000)%0A&amp;py=311&amp;mode=display">Visualize example</a> <a href="/visualize.html#code=def%20foo(y)%3A%0A%20%20%20%20def%20bar(x)%3A%0A%20%20%20%20%20%20%20%20return%20x%20%2B%20y%0A%20%20%20%20return%20bar%0A%0Adef%20foo_deux(y)%3A%0A%20%20%20%20def%20bar_deux(x)%3A%0A%20%20%20%20%20%20%20%20return%20x%20%2B%20y%0A%20%20%20%20return%20bar_deux%0A%0Ab%20%3D%20foo(1)%0Ab_deux%20%3D%20foo_deux(1000)%0A%0Ab(2)%20%20%20%20%0Ab_deux(2000)%0A&amp;py=311&amp;mode=edit">Edit code</a> · <a href="/examples/upstream/python/closure2.txt">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/example-code/closures/closure2.txt">Upstream source</a></article><article class="example"><h2>Nonlocal variables</h2><pre># 'nonlocal' keyword is only in Python 3
+def outer():
+    x = 1
+    def inner():
+        nonlocal x
+        x = 2
+        y = x
+        print(&quot;inner:&quot;, x, y)
+    inner()
+    print(&quot;outer:&quot;, x)
+
+outer()
+</pre><a class="action" href="/visualize.html#code=%23%20'nonlocal'%20keyword%20is%20only%20in%20Python%203%0Adef%20outer()%3A%0A%20%20%20%20x%20%3D%201%0A%20%20%20%20def%20inner()%3A%0A%20%20%20%20%20%20%20%20nonlocal%20x%0A%20%20%20%20%20%20%20%20x%20%3D%202%0A%20%20%20%20%20%20%20%20y%20%3D%20x%0A%20%20%20%20%20%20%20%20print(%22inner%3A%22%2C%20x%2C%20y)%0A%20%20%20%20inner()%0A%20%20%20%20print(%22outer%3A%22%2C%20x)%0A%0Aouter()%0A&amp;py=311&amp;mode=display">Visualize example</a> <a href="/visualize.html#code=%23%20'nonlocal'%20keyword%20is%20only%20in%20Python%203%0Adef%20outer()%3A%0A%20%20%20%20x%20%3D%201%0A%20%20%20%20def%20inner()%3A%0A%20%20%20%20%20%20%20%20nonlocal%20x%0A%20%20%20%20%20%20%20%20x%20%3D%202%0A%20%20%20%20%20%20%20%20y%20%3D%20x%0A%20%20%20%20%20%20%20%20print(%22inner%3A%22%2C%20x%2C%20y)%0A%20%20%20%20inner()%0A%20%20%20%20print(%22outer%3A%22%2C%20x)%0A%0Aouter()%0A&amp;py=311&amp;mode=edit">Edit code</a> · <a href="/examples/upstream/python/nonlocal.txt">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/example-code/nonlocal.txt">Upstream source</a></article></main><footer><b>CodeTrace Studio</b><p>Independent educational visualizer. Not affiliated with Python Tutor.</p><a href="/guides.html">Guides</a> · <a href="/docs.html">Documentation</a> · <a href="/teacher.html">Teaching</a></footer></body></html>

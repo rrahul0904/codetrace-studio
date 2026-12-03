@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java course guide | CodeTrace Studio</title><link rel="stylesheet" href="/site.css"></head><body><header class="site-nav"><a class="brand" href="/">CodeTrace Studio</a><nav aria-label="Languages"><a href="/python-compiler.html">Python</a><a href="/java.html">Java</a><a href="/c.html">C</a><a href="/cpp.html">C++</a><a href="/javascript.html">JavaScript</a></nav><nav aria-label="Resources"><a href="/guides.html">Guides</a><a href="/teacher.html">Teachers</a><a href="/docs.html">Docs</a></nav></header><main class="page"><h1>Java course guide</h1><p>Explore primitive variables, control flow, method calls and recursion. Java 25 execution is not yet implemented.</p><p class="muted">Historical Python Tutor examples reused under the <a href="/licenses/python-tutor-MIT.txt">upstream license</a>. Java examples credited to David Pritchard in the historical catalog.</p><article class="example"><h2>Variables and swapping</h2><pre>public class Variables {
+   public static void main(String[] args) {
+      String me = &quot;me&quot;;
+      String you = &quot;you&quot;;
+      String tmp = me;
+      me = you;
+      you = tmp;
+
+      int x = 5;
+      int y = 10;
+      int t = x;
+      x = y;
+      y = t;
+   }
+}</pre><span class="muted">Read-only example; execution adapter pending.</span> · <a href="/examples/upstream/java/Variables.java">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/java-example-code/Variables.java">Upstream source</a></article><article class="example"><h2>Recursion</h2><pre>public class Recursion {
+   public static void ruler(int n) {
+      if (n&gt;0) ruler(n-1);
+      System.out.println(n);
+      if (n&gt;0) ruler(n-1);
+   }
+   public static void main(String[] args) {
+      ruler(2);
+   }
+}</pre><span class="muted">Read-only example; execution adapter pending.</span> · <a href="/examples/upstream/java/Recursion.java">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/java-example-code/Recursion.java">Upstream source</a></article></main><footer><b>CodeTrace Studio</b><p>Independent educational visualizer. Not affiliated with Python Tutor.</p><a href="/guides.html">Guides</a> · <a href="/docs.html">Documentation</a> · <a href="/teacher.html">Teaching</a> · <a href="/licenses/python-tutor-MIT.txt">Upstream license</a></footer></body></html>

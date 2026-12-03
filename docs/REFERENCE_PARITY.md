@@ -1,20 +1,2 @@
-# Reference-site parity reset
-User wants full page, content and feature parity before original enhancements. Sources inspected: https://pythontutor.com/ , /visualize.html, /python-compiler.html, /java.html, /c.html, /cpp.html, /javascript.html, /llms.txt, /for-ai-assistants.html, /articles/python-visualizer.html, public teacher form. Static documentation only; interactive audit outstanding.
-
-| Surface | Current checkpoint |
-|---|---|
-| Home/navigation | Original site content implemented |
-| Python editor and replay | Existing tested subset |
-| Java/C/C++/JS | Status pages only; runtime missing |
-| Python guide | 8 original examples |
-| Java, AP CS A, C/C++, JavaScript teaching guides | Pending |
-| Teacher | Resource page only; gated reference behavior unknown |
-| Documentation | Initial original content |
-| Deep links | Python-only initial mode and step support |
-| Embed route and full options | Pending |
-| Impact statistics/testimonials/donations | Not copied; require own evidence |
-| Terms/privacy/bug reporting | Pending |
-| Exact layout and control parity | Pending interactive audit |
-| Licensing | Historical open-source copies exist; current canonical reuse license not verified; no copied prose, branding, images |
-
-No public production promotion. This is NOT a full clone.
+# Reference parity — licensed content checkpoint
+User confirmed permission/licensing for recreation. Historical MIT-style license retained; see docs/UPSTREAM_REUSE.md and public/examples/upstream/manifest.json. Current 2026 source package not supplied. Twelve actual upstream examples, six runnable Python and six read-only for other languages. Five guide routes, native feature roadmap, link documentation and machine-readable summary, embed route, raw JSON inputs, replay step clamping, unsupported language fail-closed, textual/vertical display toggles, link and embed generation implemented. Complete content corpus, exact visual layout, full original engine integration, current Java/C/C++/JS adapters, gated teacher mode, policies/security and independent live deployed browser verification remain open. No production promotion.

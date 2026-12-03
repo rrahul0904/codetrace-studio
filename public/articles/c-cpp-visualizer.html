@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C and C++ course guide | CodeTrace Studio</title><link rel="stylesheet" href="/site.css"></head><body><header class="site-nav"><a class="brand" href="/">CodeTrace Studio</a><nav aria-label="Languages"><a href="/python-compiler.html">Python</a><a href="/java.html">Java</a><a href="/c.html">C</a><a href="/cpp.html">C++</a><a href="/javascript.html">JavaScript</a></nav><nav aria-label="Resources"><a href="/guides.html">Guides</a><a href="/teacher.html">Teachers</a><a href="/docs.html">Docs</a></nav></header><main class="page"><h1>C and C++ course guide</h1><p>Explore global variables and pass-by-reference behavior. Native runtime instrumentation is not yet implemented.</p><p class="muted">Historical Python Tutor examples reused under the <a href="/licenses/python-tutor-MIT.txt">upstream license</a>. Java examples credited to David Pritchard in the historical catalog.</p><article class="example"><h2>Global variables</h2><pre>// Example C code for OPT
+// adapted from pg's meng thesis
+
+int globalInt = 42;
+char* globalStr = &quot;hello\nworld\tagain!\n\n\n&quot;;
+char globalChar = 'x';
+double globalDouble = 3.14159;
+int globalIntArray[7];
+
+int main() {
+  int *a = &amp;globalInt;
+  char* aliasGlobalStr = globalStr;
+
+  globalIntArray[0] = 100;
+  globalIntArray[2] = 200;
+  globalIntArray[4] = 300;
+  globalIntArray[6] = 400;
+
+  // increment it!
+  aliasGlobalStr++;
+  aliasGlobalStr++;
+  aliasGlobalStr++;
+  aliasGlobalStr++;
+  aliasGlobalStr++;
+
+  return 0;
+}
+</pre><span class="muted">Read-only example; execution adapter pending.</span> · <a href="/examples/upstream/c/globals.c">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/c-example-code/globals.c">Upstream source</a></article><article class="example"><h2>Pass by reference</h2><pre>// Example C++ code for OPT
+// From: http://www.inference.phy.cam.ac.uk/teaching/comput/C++/examples/SortReference2.shtml
+
+// SortReference2.cc
+// Program to sort two numbers using call by reference. 
+// Smallest number is output first.
+
+#include &lt;iostream&gt;
+using namespace std;
+
+// Function prototype for call by reference using pointers
+// see http://www-h.eng.cam.ac.uk/help/tpl/languages/C++/argsC++.html
+// for further advice.
+void swap(float &amp;x, float &amp;y);
+void swap2(float *px, float *py);
+void swap2b(float *px, float *py);
+
+int main()
+{
+   float a, b;
+
+   a = 2.71;
+   b = 3.14;
+   
+   swap(a, b);
+   swap2(&amp;a, &amp;b);
+   swap2b(&amp;a, &amp;b);
+
+   return 0;
+}
+
+// A function definition for call by reference
+// The variables x and y will have their values changed.
+
+void swap(float &amp;x, float &amp;y)
+// Swaps x and y data of calling function
+{
+   float temp;
+
+   temp = x;
+   x = y;
+   y = temp;
+}
+
+void swap2(float *px, float *py) // Here the arguments are pointers
+// Swaps x and y data of calling function
+{
+   float temp;
+
+   temp = *px;  // to find the value associated with the pointer px, use *px
+   *px = *py;
+   *py = temp;
+}
+
+void swap2b(float *px, float *py)
+// Swaps x and y data of calling function
+{
+   float temp;
+
+   temp = px[0];  // A synonym for *px is px[0]
+   px[0] = py[0];
+   py[0] = temp;
+}
+</pre><span class="muted">Read-only example; execution adapter pending.</span> · <a href="/examples/upstream/cpp/cpp-pass-by-ref.cpp">Source file</a> · <a href="https://github.com/pathrise-eng/pathrise-python-tutor/blob/master/v3/cpp-example-code/cpp-pass-by-ref.cpp">Upstream source</a></article></main><footer><b>CodeTrace Studio</b><p>Independent educational visualizer. Not affiliated with Python Tutor.</p><a href="/guides.html">Guides</a> · <a href="/docs.html">Documentation</a> · <a href="/teacher.html">Teaching</a> · <a href="/licenses/python-tutor-MIT.txt">Upstream license</a></footer></body></html>
