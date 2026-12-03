@@ -18,6 +18,14 @@ try:
   expect(page.locator('#stdout')).to_have_text('[3, 5, 8]'+chr(10))
   expect(page.locator('#frames')).to_contain_text('items')
   expect(page.locator('#heap')).to_contain_text('3, 5, 8')
+  expect(page.locator('#memory-graph [data-edge="f1→o1"]')).to_have_count(2)
+  page.locator('#memory-graph [data-node="o1"]').click()
+  expect(page.locator('#graph-selection')).to_contain_text('o1')
+  slot=page.locator('#memory-graph [data-node="o1"]').get_attribute('data-slot-y')
+  page.locator('#prev').click()
+  expect(page.locator('#memory-graph [data-node="o1"]')).to_have_attribute('data-slot-y',slot)
+  page.locator('#clear-selection').click()
+  expect(page.locator('#graph-selection')).to_contain_text('Select a node')
   page.locator('#first').click()
   expect(page.locator('#stdout')).to_have_text('')
   page.locator('#example').select_option('recursion')
@@ -41,11 +49,12 @@ try:
     expect(page.locator('#heap')).to_contain_text('instance Counter')
    if example=='closure':
     expect(page.locator('#heap')).to_contain_text('count')
+    assert page.locator('#memory-graph [data-kind="closure"]').count()>0
   page.set_viewport_size({'width':390,'height':844})
   expect(page.locator('#run')).to_be_visible()
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
   page.screenshot(path='browser-smoke.png')
   browser.close()
-  print('Browser smoke passed: aliasing, rewind, recursion, stdin, classes, closures, generators, mobile viewport')
+  print('Browser smoke passed: aliasing, rewind, recursion, stdin, classes, closures, generators, connected references, stable slots, closure edges, mobile viewport')
 finally:
  server.shutdown()

@@ -63,9 +63,55 @@ class BoundedOutput(io.StringIO):
         if self.tell() + len(s) > 10000: raise Limit("Output limit reached")
         return super().write(s)
 
+def attach_graph(entry, previous):
+    """Observed references and adjacent snapshot differences, not a GC/lifetime oracle."""
+    edges=[]
+    def add(source,target,kind,label):
+        edges.append({'source':source,'target':target,'kind':kind,'label':label})
+    def refs(value,source,label):
+        if isinstance(value,dict) and value.get('ref') in entry['heap']:
+            add(source,value['ref'],'reference',label)
+        elif isinstance(value,list):
+            for i,v in enumerate(value): refs(v,source,label+'.'+str(i))
+    for frame in entry['frames']:
+        for name,value in frame['vars'].items(): refs(value,frame['id'],name)
+        if frame.get('callerId'): add(frame['id'],frame['callerId'],'caller','caller')
+    for oid,obj in entry['heap'].items():
+        for i,value in enumerate(obj['items']):
+            refs(value,oid,str(i))
+        refs(obj.get('classRef'),oid,'class')
+        for i,value in enumerate(obj.get('baseRefs',[])): refs(value,oid,'base '+str(i))
+        for cell in obj.get('closureCells',[]):
+            if cell['id'] in entry['cells']: add(oid,cell['id'],'closure',cell['name'])
+    for cid,cell in entry['cells'].items(): refs(cell['value'],cid,'cell value')
+    # Return/yield references are visible on the current frame.
+    if entry['frames']:
+        for field in ('returnValue','yieldValue'):
+            refs(entry.get(field),entry['frames'][-1]['id'],field)
+    entry['references']=edges
+    old=previous or {'frames':[],'heap':{},'cells':{}}
+    old_frames={f['id']:f for f in old['frames']}
+    changes=[]
+    for frame in entry['frames']:
+        before=old_frames.get(frame['id'],{}).get('typedVars',{})
+        after=frame['typedVars']
+        for name in sorted(set(before)|set(after)):
+            if name not in before: kind='added'
+            elif name not in after: kind='removed'
+            elif before[name]!=after[name]: kind='changed'
+            else: continue
+            changes.append({'frameId':frame['id'],'name':name,'kind':kind})
+    entry['changes']={'variables':changes,
+        'objectsAppeared':sorted(set(entry['heap'])-set(old['heap'])),
+        'objectsDisappeared':sorted(set(old['heap'])-set(entry['heap'])),
+        'objectsChanged':sorted(k for k in set(entry['heap'])&set(old['heap']) if entry['heap'][k]!=old['heap'][k]),
+        'framesEntered':sorted(set(f['id'] for f in entry['frames'])-set(old_frames)),
+        'framesExited':sorted(set(old_frames)-set(f['id'] for f in entry['frames']))}
+    entry['visibilityComplete']=not entry['truncated'] and not old.get('truncated',False)
+
 def run_trace(source, inputs=(), limit=350):
     snapshots=[]; heap_ids={}; retained=[]; out=BoundedOutput(); remaining=iter(inputs); filename='<learner>'; error=None
-    frame_ids={}; retained_frames=[]; input_cursor=0
+    frame_ids={}; retained_frames=[]; input_cursor=0; cell_ids={}; retained_cells=[]
     def read_input(prompt=''):
         nonlocal input_cursor
         print(prompt,end='')
@@ -76,7 +122,7 @@ def run_trace(source, inputs=(), limit=350):
     env={'__builtins__':dict(SAFE,input=read_input,__build_class__=builtins.__build_class__,__import__=restricted_import),'__name__':'__learner__'}
     def snapshot(frame,event,arg):
         if len(snapshots)>=limit: raise Limit('Execution step limit reached')
-        heap={}; frames=[]; truncated=False
+        heap={}; frames=[]; cells={}; truncated=False
         def encode(v,depth=0):
             nonlocal truncated
             if type(v) in (type(None),bool,int,float,str):
@@ -90,21 +136,31 @@ def run_trace(source, inputs=(), limit=350):
             learner_instance=not isinstance(v,type) and getattr(kind,'__module__',None)=='__learner__'
             if kind not in (list,tuple,dict,set,types.FunctionType,types.GeneratorType) and not learner_class and not learner_instance:
                 return '<function>' if callable(v) else '<'+kind.__name__+'>'
-            if len(heap)>=150:
-                truncated=True; return '<object limit>'
             ident=id(v)
             if ident not in heap_ids: heap_ids[ident]=f'o{len(heap_ids)+1}'; retained.append(v)
             key=heap_ids[ident]
             if key not in heap:
+                if len(heap)>=150:
+                    truncated=True; return '<object limit>'
                 node={'type':kind.__name__,'items':[]}
                 heap[key]=node
                 pairs=None
                 if kind is types.FunctionType:
                     node['type']='function'; node['name']=v.__name__
-                    pairs=[]
+                    pairs=[]; node['closureCells']=[]
                     for name,cell in zip(v.__code__.co_freevars,v.__closure__ or ()):
-                        try: pairs.append((name,cell.cell_contents))
-                        except ValueError: pass
+                        try: value=cell.cell_contents
+                        except ValueError: continue
+                        pairs.append((name,value))
+                        if depth>=5 or len(cells)>=100:
+                            truncated=True; continue
+                        if id(cell) not in cell_ids:
+                            cell_ids[id(cell)]=f'c{len(cell_ids)+1}'; retained_cells.append(cell)
+                        cid=cell_ids[id(cell)]
+                        node['closureCells'].append({'name':name,'id':cid})
+                        if cid not in cells:
+                            cells[cid]={'value':'<pending>'}
+                            cells[cid]['value']=encode(value,depth+1)
                 elif kind is types.GeneratorType:
                     node['type']='generator'; node['name']=v.__name__
                     node['state']='closed' if v.gi_frame is None else ('running' if v.gi_running else 'suspended or created')
@@ -113,6 +169,7 @@ def run_trace(source, inputs=(), limit=350):
                     node['type']='class'; node['name']=v.__name__
                     pairs=[(k,w) for k,w in vars(v).items() if not k.startswith('_')]
                     node['bases']=[b.__name__ for b in v.__bases__]
+                    if depth<5: node['baseRefs']=[encode(b,depth+1) for b in v.__bases__ if getattr(b,'__module__',None)=='__learner__']
                 elif learner_instance:
                     node['type']='instance'; node['name']=kind.__name__
                     pairs=[(k,w) for k,w in vars(v).items() if not k.startswith('_')]
@@ -144,9 +201,11 @@ def run_trace(source, inputs=(), limit=350):
             visible=[(k,v) for k,v in f.f_locals.items() if not k.startswith('_')]
             if len(visible)>80: truncated=True
             visible=visible[:80]
-            frames.append({'id':frame_ids[id(f)],'name':f.f_code.co_name,'vars':{k:encode(v) for k,v in visible},'typedVars':{k:typed(v) for k,v in visible}})
+            frames.append({'id':frame_ids[id(f)],'name':f.f_code.co_name,'vars':{k:encode(v) for k,v in visible},'typedVars':{k:typed(v) for k,v in visible},'scopeKind':'global' if f.f_code.co_name=='<module>' else 'local','freeVariables':list(f.f_code.co_freevars),'cellVariables':list(f.f_code.co_cellvars)})
             f=f.f_back
-        entry={'schemaVersion':'1.0','language':'python','runtimeVersion':'.'.join(map(str,sys.version_info[:3])),'step':len(snapshots)+1,'line':frame.f_lineno,'previousLine':snapshots[-1]['line'] if snapshots else None,'event':event,'frames':frames[::-1],'heap':heap,'stdout':out.getvalue()[:10000],'stdinCursor':input_cursor}
+        for i, item in enumerate(reversed(frames)):
+            item['callerId']=frames[len(frames)-i]['id'] if i else None
+        entry={'schemaVersion':'1.0','language':'python','runtimeVersion':'.'.join(map(str,sys.version_info[:3])),'step':len(snapshots)+1,'line':frame.f_lineno,'previousLine':snapshots[-1]['line'] if snapshots else None,'event':event,'frames':frames[::-1],'heap':heap,'cells':cells,'stdout':out.getvalue()[:10000],'stdinCursor':input_cursor}
         if event=='return':
             op=dis.opname[frame.f_code.co_code[frame.f_lasti]] if 0<=frame.f_lasti<len(frame.f_code.co_code) else ''
             if op in ('YIELD_VALUE','YIELD_FROM'):
@@ -154,6 +213,7 @@ def run_trace(source, inputs=(), limit=350):
             else: entry['returnValue']=typed(arg)
         if event=='exception': entry['exception']={'type':arg[0].__name__,'message':str(arg[1])[:400]}
         entry['truncated']=truncated
+        attach_graph(entry,snapshots[-1] if snapshots else None)
         snapshots.append(entry)
     def trace(frame,event,arg):
         if frame.f_code.co_filename!=filename: return None
