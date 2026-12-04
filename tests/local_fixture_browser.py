@@ -1,3 +1,4 @@
+import os
 import pathlib,sys,threading
 from playwright.sync_api import sync_playwright,expect
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -8,7 +9,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f"http://127.0.0.1:{server.server_port}"
 try:
  with sync_playwright() as p:
-  browser=p.chromium.launch();page=browser.new_page()
+  browser=p.chromium.launch(**({'executable_path':os.environ['CT_CHROMIUM']} if os.getenv('CT_CHROMIUM') else {}));page=browser.new_page()
   page.goto(url+"/java.html")
   page.locator('article[data-example="java-array"]').get_by_role('link',name='Open native lesson replay').click()
   expect(page.locator('#local-fixture-panel')).to_be_visible()

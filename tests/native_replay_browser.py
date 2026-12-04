@@ -1,3 +1,4 @@
+import os
 import functools,pathlib,threading,json
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright,expect
@@ -7,8 +8,8 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/native-replay.html'
 try:
  with sync_playwright() as p:
-  browser=p.chromium.launch();page=browser.new_page();page.goto(url)
-  traces=ROOT/'artifacts/native-traces'
+  browser=p.chromium.launch(**({'executable_path':os.environ['CT_CHROMIUM']} if os.getenv('CT_CHROMIUM') else {}));page=browser.new_page();page.goto(url)
+  traces=pathlib.Path(os.getenv('CT_TRACE_ARTIFACT_DIR',str(ROOT/'artifacts/native-traces')))
   for lesson,output in [('java-array','9'),('java-method','24'),('java-object','3'),('java-static','2'),('java-collections','5'),('java-values','true'),('c-pointer','9'),('c-array','18'),('c-struct','15'),('cpp-reference','15')]:
    file=traces/(lesson+'.json');assert file.is_file(),file
    receipt=json.loads(file.read_text());assert receipt['error'] is None

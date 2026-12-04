@@ -1,2 +1,2 @@
-# Verification
-76a5ca019f9438f13b91be63d30efd6dd8db3b55: 82 Python and 26 Node passed, both CI jobs successful (47195327846). Candidate adds actual JVM collection field reads and string/boxed reference modes, ragged Java grids, two original fixtures, and browser checks. New exact-revision tests required. No source interactive parity or hosted execution acceptance.
+# Baseline
+b086acb4e8d14dbe6ce4dd151db2fa7fe6a6d55a: 87 Python and 27 Node passed, all four browser suites passed in CI 47200039054. New local pipeline, packaged runtime and network-denial browser check pending exact-revision execution. No local full-parity certification or production deployment.

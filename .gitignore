@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 browser-smoke.png
 js-browser.png
+
+artifacts/
+.venv/
+native-replay.png
+local-fixture-browser.png

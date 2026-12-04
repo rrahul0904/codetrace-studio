@@ -19,16 +19,21 @@
       "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required; Candidate local loopback fixture service with checked-in lesson ID only and integrated native replay. Hosted arbitrary-source execution still missing.",
+      "evidence": "Previous local fixture API and Chromium verification passed. Candidate packages pinned browser runtimes, adds shared local/CI verification runner and health endpoint; direct source acceptance and license review pending.",
       "blockers": "",
       "nextAction": "Run exact-revision tests and close remaining scope",
       "implementationFiles": [
         "scripts/serve_local.py",
-        "public/native-replay.js"
+        "public/native-replay.js",
+        "scripts/local_ci.py",
+        "scripts/build.cjs",
+        "public/worker.js"
       ],
       "tests": [
         "tests/test_local_fixture_api.py",
-        "tests/local_fixture_browser.py"
+        "tests/local_fixture_browser.py",
+        "tests/test_local_pipeline.py",
+        "tests/browser_smoke.py"
       ]
     },
     {
@@ -46,16 +51,21 @@
       "implementationStatus": "PARTIALLY IMPLEMENTED",
       "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required; Candidate local loopback fixture service with checked-in lesson ID only and integrated native replay. Hosted arbitrary-source execution still missing.",
+      "evidence": "Previous local fixture API and Chromium verification passed. Candidate packages pinned browser runtimes, adds shared local/CI verification runner and health endpoint; direct source acceptance and license review pending.",
       "blockers": "",
       "nextAction": "Run exact-revision tests and close remaining scope",
       "implementationFiles": [
         "scripts/serve_local.py",
-        "public/native-replay.js"
+        "public/native-replay.js",
+        "scripts/local_ci.py",
+        "scripts/build.cjs",
+        "public/worker.js"
       ],
       "tests": [
         "tests/test_local_fixture_api.py",
-        "tests/local_fixture_browser.py"
+        "tests/local_fixture_browser.py",
+        "tests/test_local_pipeline.py",
+        "tests/browser_smoke.py"
       ]
     },
     {
@@ -2591,11 +2601,21 @@
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required",
+      "evidence": "Previous local fixture API and Chromium verification passed. Candidate packages pinned browser runtimes, adds shared local/CI verification runner and health endpoint; direct source acceptance and license review pending.",
       "blockers": "",
-      "nextAction": "Run exact-revision tests and close remaining scope"
+      "nextAction": "Run exact-revision tests and close remaining scope",
+      "implementationFiles": [
+        "scripts/local_ci.py",
+        "scripts/build.cjs",
+        "public/worker.js",
+        "scripts/serve_local.py"
+      ],
+      "tests": [
+        "tests/test_local_pipeline.py",
+        "tests/browser_smoke.py"
+      ]
     },
     {
       "id": "SEC-02",
@@ -2871,13 +2891,21 @@
       "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
       "targetCoverage": "PARTIAL",
       "implementationStatus": "PARTIALLY IMPLEMENTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "Existing baseline or newly coded subset; exact new-revision CI required",
+      "evidence": "Previous local fixture API and Chromium verification passed. Candidate packages pinned browser runtimes, adds shared local/CI verification runner and health endpoint; direct source acceptance and license review pending.",
       "blockers": "",
       "nextAction": "Run active-tree fingerprint scan; check build and deployed assets; historical privacy remediation remains open",
       "tests": [
-        "tests/test_shipping_tree.py"
+        "tests/test_shipping_tree.py",
+        "tests/test_local_pipeline.py",
+        "tests/browser_smoke.py"
+      ],
+      "implementationFiles": [
+        "scripts/local_ci.py",
+        "scripts/build.cjs",
+        "public/worker.js",
+        "scripts/serve_local.py"
       ]
     },
     {
@@ -2986,6 +3014,12 @@
       "unit": "82 Python and 26 Node passed",
       "browser": "All three Chromium suites passed, CI 47195327846",
       "release": "NO-GO; native hosting and exact deployment outstanding"
+    },
+    {
+      "revision": "b086acb4e8d14dbe6ce4dd151db2fa7fe6a6d55a",
+      "unit": "87 Python, 27 Node passed",
+      "browser": "Four Chromium suites passed; CI 47200039054",
+      "release": "NO-GO"
     }
   ]
 }

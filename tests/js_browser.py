@@ -1,3 +1,4 @@
+import os
 import functools,pathlib,threading
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright,expect
@@ -7,7 +8,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/'
 try:
  with sync_playwright() as p:
-  browser=p.chromium.launch()
+  browser=p.chromium.launch(**({'executable_path':os.environ['CT_CHROMIUM']} if os.getenv('CT_CHROMIUM') else {}))
   page=browser.new_page()
   page.goto(url+'javascript.html')
   expect(page.get_by_role('heading',name='Visualize JavaScript execution')).to_be_visible()

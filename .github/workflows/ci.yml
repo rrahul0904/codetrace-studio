@@ -1,10 +1,14 @@
 name: Engine checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+concurrency:
+  group: engine-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  test:
+  local-verification:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,56 +21,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - name: Ensure trusted native fixture debugger is available
+      - name: Ensure native debugger
         run: command -v gdb || (sudo apt-get update && sudo apt-get install -y gdb)
-      - run: python -m unittest discover -s tests -v
-        env:
-          CT_TRACE_ARTIFACT_DIR: artifacts/native-traces
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: native-debugger-receipts
-          path: artifacts/native-traces
-          if-no-files-found: error
       - run: npm install --ignore-scripts --no-audit --no-fund
-      - run: npm run build
-      - run: node --check public/js-engine.js && node --check public/js-worker.js && node --check public/app.js && node --check public/worker.js && node --check public/graph.js && node --check public/library.js && node --check public/native-replay.js && node --check public/lesson-replay.js
-      - run: node --test tests/*.test.cjs
-  browser:
-    needs: test
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm install --ignore-scripts --no-audit --no-fund
-      - run: npm run build
       - run: pip install playwright==1.65.3
       - run: python -m playwright install --with-deps chromium
-      - run: python tests/browser_smoke.py
-      - run: python tests/js_browser.py
-      - uses: actions/download-artifact@v4
-        with:
-          name: native-debugger-receipts
-          path: artifacts/native-traces
-      - run: python tests/native_replay_browser.py
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '25'
-      - run: python tests/local_fixture_browser.py
+      - run: python scripts/local_ci.py --profile full
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: browser-smoke
-          path: |
-            browser-smoke.png
-            js-browser.png
-            native-replay.png
-            local-fixture-browser.png
-
+          name: local-verification
+          path: artifacts/local-verification
+          if-no-files-found: error

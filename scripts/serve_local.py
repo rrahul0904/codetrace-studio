@@ -50,6 +50,10 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if not self.allowed_host():return self.reply(403,{"error":"Loopback Host required"})
         path=urlsplit(self.path).path
+        if path=="/api/health":
+            runtime=(PUBLIC/"vendor/pyodide/runtime-manifest.json").is_file()
+            parser=(PUBLIC/"vendor/acorn.js").is_file()
+            return self.reply(200 if runtime and parser else 503,{"status":"ready" if runtime and parser else "build-required","mode":"trusted-local-fixtures","pythonRuntimePackaged":runtime,"javascriptParserPackaged":parser,"nativeFixtureCount":len(capabilities())})
         if path=="/api/local-fixtures":
             return self.reply(200,{"mode":"trusted-local-fixtures","fixtures":capabilities()})
         if path.startswith("/api/"):return self.reply(404,{"error":"Unknown route"})

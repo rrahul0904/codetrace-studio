@@ -1,4 +1,4 @@
-"""Real Chromium smoke checks using the shipped browser worker and Pyodide CDN."""
+"""Real Chromium smoke checks using the packaged browser runtime."""
 import functools, os, pathlib, threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright, expect
@@ -8,8 +8,15 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 url=os.getenv('BASE_URL',f'http://127.0.0.1:{server.server_port}/')
 try:
  with sync_playwright() as p:
-  browser=p.chromium.launch()
+  browser=p.chromium.launch(**({'executable_path':os.environ['CT_CHROMIUM']} if os.getenv('CT_CHROMIUM') else {}))
   page=browser.new_page()
+  external=[]
+  def route_request(route):
+   from urllib.parse import urlsplit
+   host=urlsplit(route.request.url).hostname
+   if host in ('127.0.0.1','localhost') or route.request.url.startswith(('data:','blob:')):route.continue_()
+   else:external.append(route.request.url);route.abort()
+  if os.getenv('CT_LOCAL_ONLY')=='1':page.context.route('**/*',route_request)
   page.goto(url)
   expect(page.get_by_role('heading',name='See what your code does.')).to_be_visible()
   page.get_by_role('link',name='Start visualizing').click()
@@ -165,6 +172,7 @@ try:
   expect(page.locator('#run')).to_be_visible()
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
   page.screenshot(path='browser-smoke.png')
+  if os.getenv('CT_LOCAL_ONLY')=='1':assert not external,external
   browser.close()
   print('Browser smoke passed: aliasing, rewind, recursion, stdin, classes, closures, generators, connected references, stable slots, closure edges, mobile viewport')
 finally:
