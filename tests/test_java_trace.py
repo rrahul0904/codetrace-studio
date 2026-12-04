@@ -6,12 +6,12 @@ from java_trace_fixture import run_fixture
 class JavaTraceTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
-  cls.traces={k:run_fixture(k) for k in ("java-array","java-method","java-object","java-static","java-collections","java-values")}
+  cls.traces={k:run_fixture(k) for k in ("java-array","java-method","java-object","java-static","java-collections","java-values","java-input","java-exception")}
   if os.getenv("CT_TRACE_ARTIFACT_DIR"):
    dest=pathlib.Path(os.environ["CT_TRACE_ARTIFACT_DIR"]);dest.mkdir(parents=True,exist_ok=True)
    for k,r in cls.traces.items():(dest/(k+".json")).write_text(json.dumps(r,ensure_ascii=False))
  def test_real_output_and_trace(self):
-  for k,expected in (("java-array","9\n"),("java-method","24\n"),("java-object","3\n"),("java-static","1\n3\n2\n"),("java-collections","2\n3\n5\n1\n"),("java-values","9\ntrue\ntrue\n")):
+  for k,expected in (("java-array","9\n"),("java-method","24\n"),("java-object","3\n"),("java-static","1\n3\n2\n"),("java-collections","2\n3\n5\n1\n"),("java-values","9\ntrue\ntrue\n"),("java-input","Enter two quantities:\n10\n"),("java-exception","Recovered\n6\n")):
    r=self.traces[k];self.assertIsNone(r["error"],r);self.assertEqual(r["exitCode"],0);self.assertEqual(r["stdout"],expected);self.assertGreater(len(r["steps"]),2)
    self.assertTrue(all(s["language"]=="java" and s["stdoutComplete"] is True for s in r["steps"]))
  def test_array_alias(self):
@@ -79,3 +79,16 @@ class JavaTraceTests(unittest.TestCase):
   self.assertEqual(grid[0],grid[1])
   self.assertEqual(s["heap"][grid[0]["ref"]]["items"],["9","5"])
   self.assertEqual(s["heap"][grid[2]["ref"]]["items"],["7"])
+
+ def test_scanner_input_and_actual_exception(self):
+  r=self.traces["java-input"];self.assertEqual(r["stdin"]["byteLength"],4)
+  self.assertEqual(r["steps"][0]["stdinBytesRead"],0)
+  self.assertEqual(r["steps"][-1]["stdinBytesRead"],4)
+  self.assertTrue(all(a["stdinBytesRead"]<=b["stdinBytesRead"] for a,b in zip(r["steps"],r["steps"][1:])))
+  events=[s["exception"] for s in self.traces["java-exception"]["steps"] if "exception" in s]
+  self.assertTrue(any(e["type"]=="java.lang.ArithmeticException" and e["caught"] and "zero" in e["message"] for e in events),events)
+ def test_different_input_changes_real_result(self):
+  r=run_fixture("java-input","12\n8\n");self.assertIsNone(r["error"],r);self.assertEqual(r["stdout"],"Enter two quantities:\n20\n")
+  bad=run_fixture("java-input","12\nwrong\n");self.assertIsNone(bad["error"],bad);self.assertEqual(bad["stdout"],"Enter two quantities:\nSecond quantity must be an integer.\n")
+  with self.assertRaises(ValueError):run_fixture("java-array","1")
+  with self.assertRaises(ValueError):run_fixture("java-input","a"*4097)

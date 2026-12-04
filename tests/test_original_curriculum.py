@@ -13,8 +13,8 @@ class Links(HTMLParser):
     if k=='href': self.links.append(v)
 class CurriculumTests(unittest.TestCase):
  def test_original_python(self):
-  self.assertEqual(len(lessons),45)
-  self.assertEqual(len({x['id'] for x in lessons}),45)
+  self.assertEqual(len(lessons),47)
+  self.assertEqual(len({x['id'] for x in lessons}),47)
   for l in lessons:
    self.assertEqual(l['author'],'CodeTrace Studio')
    self.assertTrue(l['question'] and l['answer'])

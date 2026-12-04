@@ -25,3 +25,6 @@ python scripts/local_ci.py --profile full
 Set CT_CHROMIUM to a known installed Chromium executable if desired. Receipts, logs, debugger traces and browser screenshots are in artifacts/local-verification/. Core does not certify missing native workflows. Full fails on missing prerequisites. CI invokes the same pipeline with one job to avoid duplicated setup and redundant concurrent runs. The pipeline records SHA, environment, exit codes and logs, not independent source parity. Initial install needs network or populated cache; direct dependencies pinned; transitive lock and complete redistribution notices remain release tasks.
 
 Python and JavaScript are restricted browser workers, not certified sandboxes. Arbitrary Java/C/C++ execution, native memory validity, direct source comparison, complete local parity and production release remain outstanding.
+
+## Portable local bundle
+After successful verification, download the CI artifact `local-verification` and extract `codetrace-local.zip`. Open its `codetrace-studio` folder and run `python3 scripts/serve_local.py --port 4173`. No Node install is necessary to run that packaged browser build. Java input is supported for the designated trusted Scanner lesson; the receipt reports bytes actually read, not token consumption. The bundle does not replace a Git checkout for engineering tests.

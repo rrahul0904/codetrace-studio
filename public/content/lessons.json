@@ -586,6 +586,32 @@
       "answer": "number stores an int value. boxed and alias share an Integer object; label and same share a String object. Both first and second matrix rows point to row, so changing row[0] also changes grid[1][0]. The shorter third row has no second element. Toggle the grid and string/box display options to compare representations.",
       "executable": false,
       "author": "CodeTrace Studio"
+    },
+    {
+      "id": "java-input",
+      "language": "java",
+      "title": "Read two shipment quantities",
+      "level": "Beginner",
+      "concept": "Scanner input, validation and computed output",
+      "code": "import java.util.Scanner;\nimport java.util.Locale;\nclass Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in).useLocale(Locale.ROOT);\n        System.out.println(\"Enter two quantities:\");\n        if (!in.hasNextInt()) {\n            System.out.println(\"First quantity must be an integer.\");\n            return;\n        }\n        int first = in.nextInt();\n        if (!in.hasNextInt()) {\n            System.out.println(\"Second quantity must be an integer.\");\n            return;\n        }\n        int second = in.nextInt();\n        int total = first + second;\n        System.out.println(total);\n    }\n}",
+      "expectedStdout": "Enter two quantities:\n10\n",
+      "question": "How does the result change when you supply different quantities?",
+      "answer": "Scanner reads actual input and converts tokens to int values. The variables and sum are observed in the JVM. Scanner may buffer bytes before consuming a token, so the input panel reports bytes fetched from System.in rather than token consumption. Try two different integers or a non-integer.",
+      "executable": false,
+      "author": "CodeTrace Studio"
+    },
+    {
+      "id": "java-exception",
+      "language": "java",
+      "title": "Recover from an invalid division",
+      "level": "Intermediate",
+      "concept": "Thrown exception, catch location and recovery",
+      "code": "class Main {\n    public static void main(String[] args) {\n        int divisor = 0;\n        int answer = 0;\n        try {\n            answer = 24 / divisor;\n        } catch (ArithmeticException e) {\n            answer = 6;\n            System.out.println(\"Recovered\");\n        }\n        System.out.println(answer);\n    }\n}",
+      "expectedStdout": "Recovered\n6\n",
+      "question": "Which line throws the exception, and which line recovers?",
+      "answer": "Integer division by zero throws ArithmeticException. The debugger records the actual exception type and message, and whether a catch location exists. The catch block assigns 6 and execution proceeds to the final print.",
+      "executable": false,
+      "author": "CodeTrace Studio"
     }
   ]
 }

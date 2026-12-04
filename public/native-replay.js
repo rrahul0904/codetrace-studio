@@ -9,6 +9,7 @@ const integer=(v,low,high)=>Number.isInteger(v)&&v>=low&&v<=high;
 function validate(doc){
  requireThat(record(doc)&&['java','c','cpp'].includes(doc.language),'Unsupported trace language.');
  const java=doc.language==='java';
+ if(doc.stdin!==undefined)requireThat(java&&record(doc.stdin)&&str(doc.stdin.text,4096)&&integer(doc.stdin.byteLength,0,4096)&&new TextEncoder().encode(doc.stdin.text).length===doc.stdin.byteLength,'Invalid standard input receipt.');
  requireThat(doc.schemaVersion===(java?'1.0':'native-observation-1'),'Unsupported trace schema.');
  requireThat(Array.isArray(doc.steps)&&doc.steps.length>0&&doc.steps.length<=350,'Trace must contain 1–350 steps.');
  requireThat(str(doc.stdout,10000),'Invalid final output.');
@@ -19,6 +20,8 @@ function validate(doc){
   const frameIds=new Set();
   for(const f of s.frames){requireThat(record(f)&&id(f.id,'f')&&!frameIds.has(f.id)&&str(f.name,500)&&record(f.vars)&&Object.keys(f.vars).length<=80,'Invalid frame');frameIds.add(f.id);}
   if(java){
+   if(s.stdinBytesRead!==undefined&&s.stdinBytesRead!==null)requireThat(integer(s.stdinBytesRead,0,doc.stdin?.byteLength??4096),'Invalid input cursor.');
+   if(s.exception!==undefined)requireThat(record(s.exception)&&str(s.exception.type,500)&&str(s.exception.message,400)&&typeof s.exception.caught==='boolean','Invalid exception event.');
    if(s.stdoutComplete===true)requireThat(str(s.stdout,10000),'Invalid step output.');
    requireThat(record(s.heap)&&Object.keys(s.heap).length<=150&&record(s.cells)&&Object.keys(s.cells).length===0&&Array.isArray(s.references)&&s.references.length<=12000,'Invalid Java graph.');
    const objects=new Set(Object.keys(s.heap));const all=new Set([...frameIds,...objects]);
@@ -51,6 +54,9 @@ function render(){
  const raw=trace.steps[index],java=trace.language==='java';const s=java?javaDisplay(raw,$('java-boxes').checked):raw;
  const hasStepOutput=java&&s.stdoutComplete===true;
  $('native-output-label').textContent=hasStepOutput?'Output at this step':'Final process output (not synchronized)';$('native-output').textContent=(hasStepOutput?s.stdout:trace.stdout)+(trace.error?'\nRecorded error: '+trace.error:'');
+ $('native-input-history').hidden=!trace.stdin;
+ if(trace.stdin){$('native-input-text').textContent=trace.stdin.text;$('native-input-cursor').textContent=s.stdinBytesRead===null||s.stdinBytesRead===undefined?'Input read state unavailable':s.stdinBytesRead+' of '+trace.stdin.byteLength+' bytes fetched from System.in (Scanner may read ahead).';}
+ $('native-exception').hidden=!s.exception;if(s.exception)$('native-exception').textContent=s.exception.type+': '+s.exception.message+(s.exception.caught?' (caught)':' (uncaught)');
  $('native-position').textContent='Step '+(index+1)+' / '+trace.steps.length+' · line '+s.line;
  $('native-step').value=index;$('native-first').disabled=$('native-prev').disabled=index===0;$('native-next').disabled=$('native-last').disabled=index===trace.steps.length-1;
  $('native-source').replaceChildren();const src=trace.fixture?.source;
@@ -92,6 +98,9 @@ $('trace-file').onchange=async()=>{
  try{requireThat(file.size<=5000000,'Trace file exceeds 5 MB.');const candidate=JSON.parse(await file.text());if(seq!==loadSequence)return;loadReceipt(candidate,'Recorded trace loaded. No source executed.');}
  catch(e){if(seq!==loadSequence)return;clearTrace();$('trace-status').textContent='Cannot load trace: '+String(e.message||e);}
 };
+const fixtureInputs=new Map();
+function updateLocalInput(){const input=fixtureInputs.get($('local-fixture').value);$('local-input-panel').hidden=input===undefined;$('local-stdin').value=input??'';}
+$('local-fixture').onchange=updateLocalInput;
 async function initializeLocal(){
  const desired=new URLSearchParams(location.search).get('fixture');
  try{
@@ -99,10 +108,10 @@ async function initializeLocal(){
   if(!response.ok)throw Error('Local service not available');
   const info=await response.json();requireThat(info.mode==='trusted-local-fixtures'&&Array.isArray(info.fixtures),'Not a local fixture service');
   const select=$('local-fixture');select.replaceChildren();
-  for(const f of info.fixtures){if(!str(f.id,100)||!str(f.title,200)||!['java','c','cpp'].includes(f.language))continue;const opt=el('option',f.language.toUpperCase()+' · '+f.title);opt.value=f.id;select.append(opt);}
+  for(const f of info.fixtures){if(!str(f.id,100)||!str(f.title,200)||!['java','c','cpp'].includes(f.language))continue;const opt=el('option',f.language.toUpperCase()+' · '+f.title);opt.value=f.id;select.append(opt);if(f.acceptsInput===true&&str(f.defaultInput,4096))fixtureInputs.set(f.id,f.defaultInput);}
   if(!select.options.length)throw Error('No local toolchains detected');
   if(desired&&Array.from(select.options).some(o=>o.value===desired))select.value=desired;
-  $('local-fixture-panel').hidden=false;$('local-fixture-run').disabled=false;
+  updateLocalInput();$('local-fixture-panel').hidden=false;$('local-fixture-run').disabled=false;
   if(desired&&select.value!==desired)$('local-fixture-status').textContent='Requested fixture is not available with the local toolchain.';
  }catch(e){$('local-fixture-unavailable').hidden=false;}
 }
@@ -110,7 +119,7 @@ $('local-fixture-run').onclick=async()=>{
  const seq=++loadSequence,button=$('local-fixture-run'),select=$('local-fixture');const fixture=select.value;
  clearTrace();button.disabled=true;select.disabled=true;$('trace-file').value='';$('local-fixture-status').textContent='Compiling and recording the trusted local lesson…';$('trace-status').textContent='Running locally.';
  try{
-  const r=await fetch('/api/local-fixtures/run',{method:'POST',headers:{'Content-Type':'application/json','X-CodeTrace-Local':'1'},body:JSON.stringify({id:fixture}),cache:'no-store'});
+  const r=await fetch('/api/local-fixtures/run',{method:'POST',headers:{'Content-Type':'application/json','X-CodeTrace-Local':'1'},body:JSON.stringify(fixtureInputs.has(fixture)?{id:fixture,stdin:$('local-stdin').value}:{id:fixture}),cache:'no-store'});
   const text=await r.text();requireThat(text.length<=5000000,'Trace response too large');const receipt=JSON.parse(text);
   if(!r.ok)throw Error(receipt.error||'Local execution failed');
   requireThat(receipt.fixture?.id===fixture,'Returned fixture does not match selection');

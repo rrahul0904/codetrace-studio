@@ -137,6 +137,17 @@ public final class TraceFixture {
    return m("stdout",new String(copy,StandardCharsets.UTF_8),"stdoutComplete",!clipped);
   }catch(Exception e){return m("stdout",null,"stdoutComplete",false);}
  }
+ static Integer captureInputCursor(VirtualMachine vm){
+  try{
+   List<ReferenceType> ts=vm.classesByName("TraceLauncher");if(ts.size()!=1)return null;
+   ReferenceType t=ts.get(0);return ((IntegerValue)t.getValue(t.fieldByName("stdinBytesRead"))).value();
+  }catch(Exception e){return null;}
+ }
+ static Map<String,Object> exceptionInfo(ExceptionEvent e){
+  ObjectReference ex=e.exception();String msg="";
+  try{Field f=ex.referenceType().fieldByName("detailMessage");if(f!=null&&ex.getValue(f) instanceof StringReference sr)msg=trim(sr.value(),400);}catch(Exception ignored){}
+  return m("type",ex.referenceType().name(),"message",msg,"caught",e.catchLocation()!=null);
+ }
  static void snapshot(LocatableEvent event,String kind,Value returnValue,boolean hasReturn)throws IncompatibleThreadStateException{
   Capture c=new Capture();List<StackFrame> frames=new ArrayList<>(event.thread().frames().stream().filter(f->isLearner(f.location().declaringType())).toList());Collections.reverse(frames);
   List<String> keys=frames.stream().map(f->f.location().declaringType().name()+"."+f.location().method().name()+f.location().method().signature()).toList();
@@ -159,6 +170,8 @@ public final class TraceFixture {
   for(var entry:c.heap.entrySet()){Map<?,?> o=(Map<?,?>)entry.getValue();List<?> items=(List<?>)o.get("items");for(int i=0;i<items.size();i++)edge(items.get(i),entry.getKey(),Integer.toString(i),c.heap,refs);edge(o.get("classRef"),entry.getKey(),"class",c.heap,refs);if(o.get("baseRefs") instanceof List<?> bases)for(int i=0;i<bases.size();i++)edge(bases.get(i),entry.getKey(),"base "+i,c.heap,refs);}
   Map<String,Object> record=m("schemaVersion","1.0","language","java","runtimeVersion",event.virtualMachine().version(),"step",steps.size()+1,"line",Math.max(1,event.location().lineNumber()),"previousLine",steps.isEmpty()?null:steps.getLast().get("line"),"event",kind,"frames",out,"heap",c.heap,"cells",m(),"references",refs,"stdout",null,"stdoutComplete",false,"stdinCursor",0,"truncated",c.truncated,"visibilityComplete",!c.truncated,"changes",m());
   record.putAll(captureOutput(event.virtualMachine()));
+  record.put("stdinBytesRead",captureInputCursor(event.virtualMachine()));
+  if(event instanceof ExceptionEvent e)record.put("exception",exceptionInfo(e));
   if(rv!=null)record.put("returnValue",rv);steps.add(record);
   if(kind.equals("return")&&!stackIds.isEmpty()){stackIds.removeLast();stackKeys.removeLast();}
  }
@@ -170,13 +183,16 @@ public final class TraceFixture {
  }
  public static void main(String[] args)throws Exception{
   if(args.length!=1)throw new IllegalArgumentException("Trusted compiled fixture directory required");
+  byte[] input=System.in.readNBytes(4097);if(input.length>4096)throw new IllegalArgumentException("Input byte limit");
   Path cp=Path.of(args[0]).toAbsolutePath().normalize();if(cp.toString().contains("\"")||cp.toString().contains("\n"))throw new IllegalArgumentException("Invalid path");
   LaunchingConnector connector=Bootstrap.virtualMachineManager().defaultConnector();var a=connector.defaultArguments();a.get("main").setValue("TraceLauncher");a.get("options").setValue("-Xmx64m -cp \""+cp+"\"");a.get("suspend").setValue("true");
   VirtualMachine vm=connector.launch(a);Process proc=vm.process();Drain stdout=new Drain(proc.getInputStream()),stderr=new Drain(proc.getErrorStream());stdout.start();stderr.start();String error=null;String version=vm.version();
   try{
+   try(OutputStream in=proc.getOutputStream()){in.write(input);in.flush();}
    EventRequestManager rm=vm.eventRequestManager();ClassPrepareRequest prepare=rm.createClassPrepareRequest();prepare.addClassFilter("Main*");prepare.setSuspendPolicy(EventRequest.SUSPEND_ALL);prepare.enable();
    MethodEntryRequest entry=rm.createMethodEntryRequest();entry.addClassFilter("Main*");entry.setSuspendPolicy(EventRequest.SUSPEND_ALL);entry.enable();
    MethodExitRequest exit=rm.createMethodExitRequest();exit.addClassFilter("Main*");exit.setSuspendPolicy(EventRequest.SUSPEND_ALL);exit.enable();
+   ExceptionRequest exception=rm.createExceptionRequest(null,true,true);exception.addClassFilter("Main*");exception.setSuspendPolicy(EventRequest.SUSPEND_ALL);exception.enable();
    long deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(12);boolean done=false;
    while(!done){
     if(System.nanoTime()>deadline){error="Debugger deadline";break;}
@@ -190,6 +206,7 @@ public final class TraceFixture {
       if(steps.size()>=STEP_LIMIT){error="Step budget";done=true;break;}
       if(ev instanceof MethodEntryEvent)snapshot(loc,"call",null,false);
       else if(ev instanceof MethodExitEvent e)snapshot(loc,"return",vm.canGetMethodReturnValues()?e.returnValue():null,vm.canGetMethodReturnValues());
+      else if(ev instanceof ExceptionEvent)snapshot(loc,"exception",null,false);
       else if(ev instanceof BreakpointEvent)snapshot(loc,"line",null,false);
      }
     }

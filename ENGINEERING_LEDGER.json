@@ -1200,14 +1200,27 @@
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Scanner/BufferedReader/System.in in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
-      "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "sourceCoverage": "DOCUMENTED_PUBLIC",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Candidate trusted Scanner input with real bounded stdin, byte cursor observed from JVM, and actual caught exception events. Arbitrary Java source and interactive prompt parity remain unavailable.",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify exact-revision tests and extend interactive input semantics and isolated runtime",
+      "implementationFiles": [
+        "native/java/TraceLauncher.java",
+        "native/java/TraceFixture.java",
+        "scripts/java_trace_fixture.py",
+        "scripts/serve_local.py",
+        "public/native-replay.js"
+      ],
+      "tests": [
+        "tests/test_java_trace.py",
+        "tests/test_local_fixture_api.py",
+        "tests/local_fixture_browser.py",
+        "tests/native_replay_browser.py"
+      ]
     },
     {
       "id": "JAVA-11",
@@ -1247,14 +1260,27 @@
       "userWorkflow": "Exercise capability on relevant workspace and inspect actual result",
       "dependencies": "Isolated native runtime and trace adapter",
       "acceptanceCriteria": "Demonstrate Exceptions and messages in real workflow; positive and negative tests; exact commit, browser evidence and independent review",
-      "sourceCoverage": "PROVISIONAL_OR_NOT_INTERACTIVELY_INSPECTED",
-      "targetCoverage": "MISSING",
-      "implementationStatus": "NOT STARTED",
-      "testStatus": "UNVERIFIED_AT_NEW_REVISION",
+      "sourceCoverage": "DOCUMENTED_PUBLIC",
+      "targetCoverage": "PARTIAL",
+      "implementationStatus": "PARTIALLY IMPLEMENTED",
+      "testStatus": "CANDIDATE_UNVERIFIED",
       "visualParity": "UNVERIFIED",
-      "evidence": "None",
+      "evidence": "Candidate trusted Scanner input with real bounded stdin, byte cursor observed from JVM, and actual caught exception events. Arbitrary Java source and interactive prompt parity remain unavailable.",
       "blockers": "Approved isolated runtime required",
-      "nextAction": "Implement and test full capability"
+      "nextAction": "Verify exact-revision tests and extend interactive input semantics and isolated runtime",
+      "implementationFiles": [
+        "native/java/TraceLauncher.java",
+        "native/java/TraceFixture.java",
+        "scripts/java_trace_fixture.py",
+        "scripts/serve_local.py",
+        "public/native-replay.js"
+      ],
+      "tests": [
+        "tests/test_java_trace.py",
+        "tests/test_local_fixture_api.py",
+        "tests/local_fixture_browser.py",
+        "tests/native_replay_browser.py"
+      ]
     },
     {
       "id": "JAVA-13",
@@ -3019,6 +3045,12 @@
       "revision": "b086acb4e8d14dbe6ce4dd151db2fa7fe6a6d55a",
       "unit": "87 Python, 27 Node passed",
       "browser": "Four Chromium suites passed; CI 47200039054",
+      "release": "NO-GO"
+    },
+    {
+      "revision": "78ec5d2476a6c1c422f562a60635ca0e1585d04d",
+      "unit": "Local-first pipeline passed",
+      "browser": "All four Chromium suites passed; CI 47254074941, artifact 15803517859",
       "release": "NO-GO"
     }
   ]

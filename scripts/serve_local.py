@@ -6,13 +6,13 @@ Never expose this server through a tunnel, reverse proxy or external interface.
 import argparse, functools, json, pathlib, shutil, threading, sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
-from java_trace_fixture import TRUSTED as JAVA_IDS, run_fixture as java_trace
+from java_trace_fixture import TRUSTED as JAVA_IDS, INPUT_DEFAULTS, normalize_input, run_fixture as java_trace
 from native_trace_fixture import TRUSTED as NATIVE_IDS, run_fixture as native_trace
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 PUBLIC=ROOT/"public"
 MAX_RESPONSE=5_000_000
-MAX_REQUEST=256
+MAX_REQUEST=8192
 LOCK=threading.Lock()
 
 def capabilities():
@@ -25,7 +25,7 @@ def capabilities():
         if shutil.which("g++"):
             available.update(i for i in NATIVE_IDS if i.startswith("cpp-"))
     catalog=json.loads((PUBLIC/"content/lessons.json").read_text())["lessons"]
-    return [{"id":l["id"],"title":l["title"],"language":l["language"]} for l in catalog if l["id"] in available]
+    return [{"id":l["id"],"title":l["title"],"language":l["language"],"acceptsInput":l["id"] in INPUT_DEFAULTS,**({"defaultInput":INPUT_DEFAULTS[l["id"]]} if l["id"] in INPUT_DEFAULTS else {})} for l in catalog if l["id"] in available]
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):
@@ -80,15 +80,21 @@ class Handler(SimpleHTTPRequestHandler):
             data=json.loads(self.rfile.read(n))
         except (ValueError,OSError):
             return self.reply(400,{"error":"Invalid request"})
-        if not isinstance(data,dict) or set(data)!={"id"} or not isinstance(data["id"],str):
+        if not isinstance(data,dict) or set(data) not in ({"id"},{"id","stdin"}) or not isinstance(data.get("id"),str):
             return self.reply(400,{"error":"Only a trusted fixture ID is accepted"})
         lesson_id=data["id"]
+        if len(lesson_id)>100:return self.reply(413,{"error":"Fixture ID too long"})
+        supplied=data.get("stdin")
+        if "stdin" in data:
+            if not isinstance(supplied,str) or lesson_id not in INPUT_DEFAULTS:return self.reply(400,{"error":"Input accepted only for designated trusted lessons"})
+            try:normalize_input(lesson_id,supplied)
+            except (ValueError,UnicodeError):return self.reply(413,{"error":"Input exceeds allowed byte length"})
         if lesson_id not in JAVA_IDS|NATIVE_IDS:return self.reply(404,{"error":"Unknown trusted fixture"})
         if lesson_id not in {x["id"] for x in capabilities()}:
             return self.reply(503,{"error":"Required local compiler/debugger toolchain unavailable"})
         if not LOCK.acquire(blocking=False):return self.reply(429,{"error":"Another fixture is running"})
         try:
-            result=(java_trace if lesson_id in JAVA_IDS else native_trace)(lesson_id)
+            result=java_trace(lesson_id,supplied) if lesson_id in JAVA_IDS else native_trace(lesson_id)
             if result.get("error") or result.get("exitCode")!=0:
                 return self.reply(422,{"error":"Fixture debugger did not complete successfully"})
             return self.reply(200,result)

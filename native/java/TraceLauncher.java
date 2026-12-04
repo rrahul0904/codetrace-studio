@@ -7,8 +7,20 @@ public final class TraceLauncher {
  static final byte[] captured=new byte[10000];
  static int length=0;
  static boolean truncated=false;
+ static int stdinBytesRead=0;
  static final PrintStream original=System.out;
  public static void main(String[] args) throws Exception {
+  System.setIn(new FilterInputStream(System.in){
+   @Override public synchronized int read() throws IOException {
+    int n=in.read();if(n>=0)stdinBytesRead++;return n;
+   }
+   @Override public synchronized int read(byte[] b,int off,int len)throws IOException {
+    int n=in.read(b,off,len);if(n>0)stdinBytesRead+=n;return n;
+   }
+   @Override public synchronized long skip(long n)throws IOException {
+    long skipped=in.skip(n);stdinBytesRead+=(int)skipped;return skipped;
+   }
+  });
   System.setOut(new PrintStream(new OutputStream(){
    @Override public synchronized void write(int b){
     if(length<captured.length)captured[length++]=(byte)b;

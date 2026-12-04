@@ -75,13 +75,16 @@ def main():
         run("javascript-browser",[sys.executable,"tests/js_browser.py"],timeout=180)
         if not native_missing:
             run("native-replay-browser",[sys.executable,"tests/native_replay_browser.py"],timeout=180)
-            run("native-local-browser",[sys.executable,"tests/local_fixture_browser.py"],timeout=180)
         else:
             mark("native-browser","BLOCKED","Native toolchain incomplete; fixture receipts unavailable")
+        if info.get("java") and info.get("javac") and "JDK >=21" not in native_missing and "JDK version unverified" not in native_missing:
+            run("native-local-browser",[sys.executable,"tests/local_fixture_browser.py"],timeout=180)
     else:mark("browser-suites","BLOCKED","Build or browser preflight failed")
     for name in ("browser-smoke.png","js-browser.png","native-replay.png","local-fixture-browser.png"):
         src=ROOT/name
         if src.is_file() and src.stat().st_mtime>=datetime.datetime.fromisoformat(receipt["started"]).timestamp():shutil.copy2(src,dest/name)
+    if built and not any(x["status"]=="FAIL" for x in receipt["checks"]):
+        run("portable-bundle",[sys.executable,"scripts/package_local.py",str(dest/"codetrace-local.zip")],timeout=180)
     failed=any(x["status"]=="FAIL" for x in receipt["checks"])
     blocked=any(x["status"]=="BLOCKED" for x in receipt["checks"])
     receipt["finished"]=datetime.datetime.now(datetime.timezone.utc).isoformat()

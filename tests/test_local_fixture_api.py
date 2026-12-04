@@ -36,3 +36,10 @@ class LocalFixtureAPI(unittest.TestCase):
   status,body=self.request("POST","/api/local-fixtures/run",json.dumps({"id":"java-array"}),self.headers())
   self.assertEqual(status,200,body);self.assertEqual(body["fixture"]["id"],"java-array")
   self.assertEqual(body["stdout"],"9\n");self.assertGreater(len(body["steps"]),2)
+
+ def test_input_contract(self):
+  if "java-input" not in {x["id"] for x in capabilities()}:self.skipTest("JDK missing")
+  status,body=self.request("POST","/api/local-fixtures/run",json.dumps({"id":"java-input","stdin":"9\n11\n"}),self.headers())
+  self.assertEqual(status,200,body);self.assertEqual(body["stdout"],"Enter two quantities:\n20\n")
+  self.assertEqual(self.request("POST","/api/local-fixtures/run",json.dumps({"id":"java-array","stdin":"1"}),self.headers())[0],400)
+  self.assertEqual(self.request("POST","/api/local-fixtures/run",json.dumps({"id":"java-input","stdin":"x"*4097}),self.headers())[0],413)

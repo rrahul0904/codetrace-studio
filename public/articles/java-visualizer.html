@@ -89,4 +89,39 @@ class Main {
 }</pre><p><strong>Predict:</strong> Which values are primitives, and which references point to the same heap object?</p><details><summary>Explanation and expected output</summary><p>number stores an int value. boxed and alias share an Integer object; label and same share a String object. Both first and second matrix rows point to row, so changing row[0] also changes grid[1][0]. The shorter third row has no second element. Toggle the grid and string/box display options to compare representations.</p><pre>9
 true
 true
-</pre></details><div class="lesson-actions"><a class="action" href="/native-replay.html?fixture=java-values">Open native lesson replay</a> <span class="muted">Run with the trusted local service or import a debugger receipt. Hosted arbitrary-code execution remains unavailable.</span></div></article></main><footer class="site-footer"><div><b>CodeTrace Studio</b><p>Understand code from the inside out.</p></div><nav aria-label="Footer"><a href="/docs.html">Documentation</a> · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a> · <a href="/about.html">About</a></nav></footer></body></html>
+</pre></details><div class="lesson-actions"><a class="action" href="/native-replay.html?fixture=java-values">Open native lesson replay</a> <span class="muted">Run with the trusted local service or import a debugger receipt. Hosted arbitrary-code execution remains unavailable.</span></div></article><article class="example" data-example="java-input" data-language="java" data-level="Beginner"><div class="lesson-meta"><span>Beginner</span> · Scanner input, validation and computed output</div><h2>Read two shipment quantities</h2><pre>import java.util.Scanner;
+import java.util.Locale;
+class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in).useLocale(Locale.ROOT);
+        System.out.println(&quot;Enter two quantities:&quot;);
+        if (!in.hasNextInt()) {
+            System.out.println(&quot;First quantity must be an integer.&quot;);
+            return;
+        }
+        int first = in.nextInt();
+        if (!in.hasNextInt()) {
+            System.out.println(&quot;Second quantity must be an integer.&quot;);
+            return;
+        }
+        int second = in.nextInt();
+        int total = first + second;
+        System.out.println(total);
+    }
+}</pre><p><strong>Predict:</strong> How does the result change when you supply different quantities?</p><details><summary>Explanation and expected output</summary><p>Scanner reads actual input and converts tokens to int values. The variables and sum are observed in the JVM. Scanner may buffer bytes before consuming a token, so the input panel reports bytes fetched from System.in rather than token consumption. Try two different integers or a non-integer.</p><pre>Enter two quantities:
+10
+</pre></details><div class="lesson-actions"><a class="action" href="/native-replay.html?fixture=java-input">Open native lesson replay</a> <span class="muted">Trusted local execution or recorded trace import.</span></div></article><article class="example" data-example="java-exception" data-language="java" data-level="Intermediate"><div class="lesson-meta"><span>Intermediate</span> · Thrown exception, catch location and recovery</div><h2>Recover from an invalid division</h2><pre>class Main {
+    public static void main(String[] args) {
+        int divisor = 0;
+        int answer = 0;
+        try {
+            answer = 24 / divisor;
+        } catch (ArithmeticException e) {
+            answer = 6;
+            System.out.println(&quot;Recovered&quot;);
+        }
+        System.out.println(answer);
+    }
+}</pre><p><strong>Predict:</strong> Which line throws the exception, and which line recovers?</p><details><summary>Explanation and expected output</summary><p>Integer division by zero throws ArithmeticException. The debugger records the actual exception type and message, and whether a catch location exists. The catch block assigns 6 and execution proceeds to the final print.</p><pre>Recovered
+6
+</pre></details><div class="lesson-actions"><a class="action" href="/native-replay.html?fixture=java-exception">Open native lesson replay</a> <span class="muted">Trusted local execution or recorded trace import.</span></div></article></main><footer class="site-footer"><div><b>CodeTrace Studio</b><p>Understand code from the inside out.</p></div><nav aria-label="Footer"><a href="/docs.html">Documentation</a> · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a> · <a href="/about.html">About</a></nav></footer></body></html>
